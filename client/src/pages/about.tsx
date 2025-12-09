@@ -1,66 +1,14 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation, useParallax, useMousePosition, useCountUp } from "@/hooks/use-scroll-animation";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { 
-  Eye, Target, Gem, Users, Award, TrendingUp, Building2, 
-  MapPin, Phone, Mail, ArrowRight, Shield, CheckCircle,
-  Clock, Zap, HeartHandshake, Globe, Briefcase, GraduationCap,
-  Factory, Landmark, Wrench, Calendar
+  Eye, Target, Gem, Users, Award, TrendingUp, 
+  MapPin, ArrowRight, Shield, CheckCircle,
+  Clock, Zap, HeartHandshake, Calendar
 } from "lucide-react";
 import { Link } from "wouter";
 import aboutHeroImage from "@assets/3_1765259068712.jpg";
-
-const milestones = [
-  { year: "1991", title: "Company Founded", description: "Bravo Trading & Contracting established in Riyadh" },
-  { year: "1995", title: "First Major Contract", description: "Awarded government facility maintenance contract" },
-  { year: "2000", title: "ISO Certification", description: "Achieved ISO 9001 quality management certification" },
-  { year: "2005", title: "Regional Expansion", description: "Extended operations across Saudi Arabia" },
-  { year: "2010", title: "1000+ Employees", description: "Major workforce expansion milestone reached" },
-  { year: "2015", title: "Security Division", description: "Launched specialized security services unit" },
-  { year: "2018", title: "Ministry Contracts", description: "Awarded multiple government ministry contracts" },
-  { year: "2020", title: "Digital Transformation", description: "Implemented smart building technologies" },
-  { year: "2023", title: "Vision 2030 Alignment", description: "Strategic realignment with national goals" },
-  { year: "2024", title: "3000+ Team", description: "Over 3000 skilled professionals" },
-];
-
-const values = [
-  { icon: Gem, title: "Integrity", description: "We uphold the highest ethical standards in all our dealings" },
-  { icon: Users, title: "Teamwork", description: "Collaboration and unity drive our success" },
-  { icon: Award, title: "Excellence", description: "We strive for superior quality in every project" },
-  { icon: TrendingUp, title: "Innovation", description: "Embracing new technologies and methods" },
-  { icon: HeartHandshake, title: "Client Focus", description: "Our clients' success is our priority" },
-  { icon: Shield, title: "Safety", description: "Zero-incident commitment across all operations" },
-];
-
-const leadership = [
-  { name: "Ahmed Al-Rashid", role: "Chairman & CEO", description: "30+ years in contracting industry" },
-  { name: "Mohammed Al-Harbi", role: "Chief Operations Officer", description: "Expert in facility management" },
-  { name: "Khalid Al-Saud", role: "Chief Financial Officer", description: "Strategic financial planning" },
-  { name: "Fahad Al-Otaibi", role: "Head of Projects", description: "Large-scale project execution" },
-];
-
-const locations = [
-  { city: "Riyadh", type: "Headquarters", address: "Al-Olaya District" },
-  { city: "Jeddah", type: "Regional Office", address: "Al-Rawdah District" },
-  { city: "Dammam", type: "Regional Office", address: "Al-Faisaliah District" },
-  { city: "Madinah", type: "Branch Office", address: "Al-Haram District" },
-];
-
-const stats = [
-  { value: 33, suffix: "+", label: "Years of Excellence" },
-  { value: 3000, suffix: "+", label: "Team Members" },
-  { value: 500, suffix: "+", label: "Projects Completed" },
-  { value: 98, suffix: "%", label: "Client Satisfaction" },
-];
-
-const certifications = [
-  "ISO 9001:2015 Quality Management",
-  "ISO 45001:2018 Health & Safety",
-  "ISO 14001:2015 Environmental",
-  "Saudi Aramco Approved",
-  "MOMRA Grade A",
-  "GACA Certified",
-];
 
 function StatItem({ value, suffix, label, isVisible, index }: { value: number; suffix: string; label: string; isVisible: boolean; index: number }) {
   const count = useCountUp(value, 2000, isVisible);
@@ -82,6 +30,59 @@ export default function About() {
   const { ref: leadershipRef, isVisible: leadershipVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.08);
   const mouse = useMousePosition();
+  const { language, isRTL } = useLanguage();
+
+  const milestones = [
+    { year: "1991", title: language === "ar" ? "تأسيس الشركة" : "Company Founded", description: language === "ar" ? "تأسيس شركة برافو للتجارة والمقاولات في الرياض" : "Bravo Trading & Contracting established in Riyadh" },
+    { year: "1995", title: language === "ar" ? "أول عقد كبير" : "First Major Contract", description: language === "ar" ? "الحصول على عقد صيانة منشآت حكومية" : "Awarded government facility maintenance contract" },
+    { year: "2000", title: language === "ar" ? "شهادة الآيزو" : "ISO Certification", description: language === "ar" ? "الحصول على شهادة ISO 9001 لإدارة الجودة" : "Achieved ISO 9001 quality management certification" },
+    { year: "2005", title: language === "ar" ? "التوسع الإقليمي" : "Regional Expansion", description: language === "ar" ? "توسيع العمليات في جميع أنحاء المملكة" : "Extended operations across Saudi Arabia" },
+    { year: "2010", title: language === "ar" ? "1000+ موظف" : "1000+ Employees", description: language === "ar" ? "تحقيق إنجاز توسع القوى العاملة الكبير" : "Major workforce expansion milestone reached" },
+    { year: "2015", title: language === "ar" ? "قسم الأمن" : "Security Division", description: language === "ar" ? "إطلاق وحدة خدمات الأمن المتخصصة" : "Launched specialized security services unit" },
+    { year: "2018", title: language === "ar" ? "عقود الوزارات" : "Ministry Contracts", description: language === "ar" ? "الحصول على عقود وزارات حكومية متعددة" : "Awarded multiple government ministry contracts" },
+    { year: "2020", title: language === "ar" ? "التحول الرقمي" : "Digital Transformation", description: language === "ar" ? "تطبيق تقنيات المباني الذكية" : "Implemented smart building technologies" },
+    { year: "2023", title: language === "ar" ? "التوافق مع رؤية 2030" : "Vision 2030 Alignment", description: language === "ar" ? "إعادة التوجيه الاستراتيجي مع الأهداف الوطنية" : "Strategic realignment with national goals" },
+    { year: "2024", title: language === "ar" ? "3000+ فريق" : "3000+ Team", description: language === "ar" ? "أكثر من 3000 متخصص ماهر" : "Over 3000 skilled professionals" },
+  ];
+
+  const values = [
+    { icon: Gem, title: language === "ar" ? "النزاهة" : "Integrity", description: language === "ar" ? "نلتزم بأعلى المعايير الأخلاقية في جميع تعاملاتنا" : "We uphold the highest ethical standards in all our dealings" },
+    { icon: Users, title: language === "ar" ? "العمل الجماعي" : "Teamwork", description: language === "ar" ? "التعاون والوحدة يقودان نجاحنا" : "Collaboration and unity drive our success" },
+    { icon: Award, title: language === "ar" ? "التميز" : "Excellence", description: language === "ar" ? "نسعى لتحقيق جودة فائقة في كل مشروع" : "We strive for superior quality in every project" },
+    { icon: TrendingUp, title: language === "ar" ? "الابتكار" : "Innovation", description: language === "ar" ? "تبني التقنيات والأساليب الجديدة" : "Embracing new technologies and methods" },
+    { icon: HeartHandshake, title: language === "ar" ? "التركيز على العميل" : "Client Focus", description: language === "ar" ? "نجاح عملائنا هو أولويتنا" : "Our clients' success is our priority" },
+    { icon: Shield, title: language === "ar" ? "السلامة" : "Safety", description: language === "ar" ? "التزام بعدم وقوع حوادث في جميع العمليات" : "Zero-incident commitment across all operations" },
+  ];
+
+  const leadership = [
+    { name: language === "ar" ? "أحمد الراشد" : "Ahmed Al-Rashid", role: language === "ar" ? "رئيس مجلس الإدارة والرئيس التنفيذي" : "Chairman & CEO", description: language === "ar" ? "30+ سنة في صناعة المقاولات" : "30+ years in contracting industry" },
+    { name: language === "ar" ? "محمد الحربي" : "Mohammed Al-Harbi", role: language === "ar" ? "الرئيس التنفيذي للعمليات" : "Chief Operations Officer", description: language === "ar" ? "خبير في إدارة المرافق" : "Expert in facility management" },
+    { name: language === "ar" ? "خالد آل سعود" : "Khalid Al-Saud", role: language === "ar" ? "المدير المالي" : "Chief Financial Officer", description: language === "ar" ? "التخطيط المالي الاستراتيجي" : "Strategic financial planning" },
+    { name: language === "ar" ? "فهد العتيبي" : "Fahad Al-Otaibi", role: language === "ar" ? "رئيس المشاريع" : "Head of Projects", description: language === "ar" ? "تنفيذ المشاريع الكبيرة" : "Large-scale project execution" },
+  ];
+
+  const locations = [
+    { city: language === "ar" ? "الرياض" : "Riyadh", type: language === "ar" ? "المقر الرئيسي" : "Headquarters", address: language === "ar" ? "حي العليا" : "Al-Olaya District" },
+    { city: language === "ar" ? "جدة" : "Jeddah", type: language === "ar" ? "مكتب إقليمي" : "Regional Office", address: language === "ar" ? "حي الروضة" : "Al-Rawdah District" },
+    { city: language === "ar" ? "الدمام" : "Dammam", type: language === "ar" ? "مكتب إقليمي" : "Regional Office", address: language === "ar" ? "حي الفيصلية" : "Al-Faisaliah District" },
+    { city: language === "ar" ? "المدينة المنورة" : "Madinah", type: language === "ar" ? "مكتب فرعي" : "Branch Office", address: language === "ar" ? "حي الحرم" : "Al-Haram District" },
+  ];
+
+  const stats = [
+    { value: 33, suffix: "+", label: language === "ar" ? "سنوات من التميز" : "Years of Excellence" },
+    { value: 3000, suffix: "+", label: language === "ar" ? "أعضاء الفريق" : "Team Members" },
+    { value: 500, suffix: "+", label: language === "ar" ? "مشاريع مكتملة" : "Projects Completed" },
+    { value: 98, suffix: "%", label: language === "ar" ? "رضا العملاء" : "Client Satisfaction" },
+  ];
+
+  const certifications = [
+    "ISO 9001:2015 Quality Management",
+    "ISO 45001:2018 Health & Safety",
+    "ISO 14001:2015 Environmental",
+    "Saudi Aramco Approved",
+    "MOMRA Grade A",
+    "GACA Certified",
+  ];
 
   return (
     <main className="pt-20">
@@ -112,14 +113,16 @@ export default function About() {
           className={`relative z-10 max-w-7xl mx-auto px-4 lg:px-8 text-center reveal-on-scroll ${heroVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            About Bravo
+            {language === "ar" ? "عن برافو" : "About Bravo"}
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Building Excellence Since 1991
+            {language === "ar" ? "نبني التميز منذ 1991" : "Building Excellence Since 1991"}
           </h1>
           <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto">
-            A leading Saudi national company operating in maintenance, operation, 
-            contracting, and specialized services with over 30 years of proven excellence.
+            {language === "ar" 
+              ? "شركة سعودية وطنية رائدة تعمل في مجال الصيانة والتشغيل والمقاولات والخدمات المتخصصة مع أكثر من 30 عاماً من التميز المثبت."
+              : "A leading Saudi national company operating in maintenance, operation, contracting, and specialized services with over 30 years of proven excellence."
+            }
           </p>
         </div>
       </section>
@@ -159,59 +162,66 @@ export default function About() {
         />
         
         <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div>
+          <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${isRTL ? 'direction-rtl' : ''}`}>
+            <div className={isRTL ? 'text-right' : ''}>
               <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-                Who We Are
+                {language === "ar" ? "من نحن" : "Who We Are"}
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                A Legacy of Quality & Trust
+                {language === "ar" ? "إرث من الجودة والثقة" : "A Legacy of Quality & Trust"}
               </h2>
               <div className="space-y-5 text-muted-foreground">
                 <p className="text-lg leading-relaxed">
-                  Bravo Trading & Contracting Company was established in 1412 AH / 1991 AD, 
-                  emerging as a leading Saudi national company operating in maintenance, operation, 
-                  cleaning, contracting, and private security services.
+                  {language === "ar"
+                    ? "تأسست شركة برافو للتجارة والمقاولات في عام 1412 هـ / 1991 م، وبرزت كشركة سعودية وطنية رائدة تعمل في مجال الصيانة والتشغيل والتنظيف والمقاولات وخدمات الأمن الخاص."
+                    : "Bravo Trading & Contracting Company was established in 1412 AH / 1991 AD, emerging as a leading Saudi national company operating in maintenance, operation, cleaning, contracting, and private security services."
+                  }
                 </p>
                 <p className="leading-relaxed">
-                  Our comprehensive scope of work includes civil, mechanical, electrical work, 
-                  landscape development, generators, HVAC systems, sewage station work, water 
-                  desalination, fencing, and much more.
+                  {language === "ar"
+                    ? "يشمل نطاق عملنا الشامل الأعمال المدنية والميكانيكية والكهربائية وتطوير المناظر الطبيعية والمولدات وأنظمة التكييف وأعمال محطات الصرف الصحي وتحلية المياه والسياج وغير ذلك الكثير."
+                    : "Our comprehensive scope of work includes civil, mechanical, electrical work, landscape development, generators, HVAC systems, sewage station work, water desalination, fencing, and much more."
+                  }
                 </p>
                 <p className="leading-relaxed">
-                  With a team of over 3,000 skilled professionals, we have successfully completed 
-                  more than 500 projects across the Kingdom, serving government ministries, 
-                  educational institutions, healthcare facilities, and major corporations.
+                  {language === "ar"
+                    ? "مع فريق يضم أكثر من 3000 متخصص ماهر، أنجزنا بنجاح أكثر من 500 مشروع في جميع أنحاء المملكة، لخدمة الوزارات الحكومية والمؤسسات التعليمية والمرافق الصحية والشركات الكبرى."
+                    : "With a team of over 3,000 skilled professionals, we have successfully completed more than 500 projects across the Kingdom, serving government ministries, educational institutions, healthcare facilities, and major corporations."
+                  }
                 </p>
               </div>
             </div>
 
             <div className="grid gap-5">
-              <Card className="p-6 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2">
-                <div className="flex items-start gap-4">
+              <Card className={`p-6 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2 ${isRTL ? 'text-right' : ''}`}>
+                <div className={`flex items-start gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 transition-all duration-500 group-hover:scale-110">
                     <Eye className="h-7 w-7 text-primary" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold mb-2">Our Vision</h3>
+                    <h3 className="text-lg font-semibold mb-2">{language === "ar" ? "رؤيتنا" : "Our Vision"}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Leadership and innovation in the service sector, delivering qualitative operational 
-                      works, and continuously elevating the standards of the industry.
+                      {language === "ar"
+                        ? "الريادة والابتكار في قطاع الخدمات، وتقديم أعمال تشغيلية نوعية، ورفع معايير القطاع باستمرار."
+                        : "Leadership and innovation in the service sector, delivering qualitative operational works, and continuously elevating the standards of the industry."
+                      }
                     </p>
                   </div>
                 </div>
               </Card>
               
-              <Card className="p-6 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2">
-                <div className="flex items-start gap-4">
+              <Card className={`p-6 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2 ${isRTL ? 'text-right' : ''}`}>
+                <div className={`flex items-start gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <div className="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center shrink-0 transition-all duration-500 group-hover:scale-110">
                     <Target className="h-7 w-7 text-blue-500" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold mb-2">Our Mission</h3>
+                    <h3 className="text-lg font-semibold mb-2">{language === "ar" ? "مهمتنا" : "Our Mission"}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Empowering capabilities and talents to work on qualitative operational models, 
-                      aligned with Saudi Vision 2030 and national development goals.
+                      {language === "ar"
+                        ? "تمكين القدرات والمواهب للعمل على نماذج تشغيلية نوعية، متوافقة مع رؤية السعودية 2030 وأهداف التنمية الوطنية."
+                        : "Empowering capabilities and talents to work on qualitative operational models, aligned with Saudi Vision 2030 and national development goals."
+                      }
                     </p>
                   </div>
                 </div>
@@ -231,13 +241,13 @@ export default function About() {
             className={`text-center mb-16 reveal-on-scroll ${valuesVisible ? 'visible' : ''}`}
           >
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-              What Drives Us
+              {language === "ar" ? "ما يدفعنا" : "What Drives Us"}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
-              Our Core Values
+              {language === "ar" ? "قيمنا الأساسية" : "Our Core Values"}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              The principles that guide our work and define our company culture
+              {language === "ar" ? "المبادئ التي توجه عملنا وتحدد ثقافة شركتنا" : "The principles that guide our work and define our company culture"}
             </p>
           </div>
 
@@ -268,13 +278,13 @@ export default function About() {
             className={`text-center mb-16 reveal-on-scroll ${historyVisible ? 'visible' : ''}`}
           >
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-              Our Journey
+              {language === "ar" ? "رحلتنا" : "Our Journey"}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
-              30+ Years of Growth
+              {language === "ar" ? "30+ سنة من النمو" : "30+ Years of Growth"}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              From our founding in 1991 to becoming a leader in the industry
+              {language === "ar" ? "من تأسيسنا في 1991 إلى أن أصبحنا رواداً في الصناعة" : "From our founding in 1991 to becoming a leader in the industry"}
             </p>
           </div>
 
@@ -320,13 +330,13 @@ export default function About() {
             className={`text-center mb-16 reveal-on-scroll ${leadershipVisible ? 'visible' : ''}`}
           >
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-              Our Team
+              {language === "ar" ? "فريقنا" : "Our Team"}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
-              Leadership
+              {language === "ar" ? "القيادة" : "Leadership"}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Experienced professionals guiding our vision and operations
+              {language === "ar" ? "محترفون ذوو خبرة يوجهون رؤيتنا وعملياتنا" : "Experienced professionals guiding our vision and operations"}
             </p>
           </div>
 
@@ -353,24 +363,26 @@ export default function About() {
         <div className="absolute bottom-1/3 -left-48 w-[500px] h-[500px] rounded-full bg-blue-500/5 blur-[120px]" />
         
         <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+          <div className={`grid lg:grid-cols-2 gap-12 items-center ${isRTL ? 'direction-rtl' : ''}`}>
+            <div className={isRTL ? 'text-right' : ''}>
               <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-                Quality Assured
+                {language === "ar" ? "ضمان الجودة" : "Quality Assured"}
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Certifications & Accreditations
+                {language === "ar" ? "الشهادات والاعتمادات" : "Certifications & Accreditations"}
               </h2>
               <p className="text-lg text-muted-foreground mb-8">
-                Our commitment to quality is validated through internationally recognized 
-                certifications and local industry accreditations.
+                {language === "ar"
+                  ? "التزامنا بالجودة مصدق من خلال شهادات معترف بها دولياً واعتمادات صناعية محلية."
+                  : "Our commitment to quality is validated through internationally recognized certifications and local industry accreditations."
+                }
               </p>
               
               <div className="space-y-3">
                 {certifications.map((cert, index) => (
                   <div 
                     key={cert}
-                    className={`flex items-center gap-3 p-3 rounded-lg bg-muted/50 stagger-${(index % 5) + 1}`}
+                    className={`flex items-center gap-3 p-3 rounded-lg bg-muted/50 stagger-${(index % 5) + 1} ${isRTL ? 'flex-row-reverse' : ''}`}
                   >
                     <CheckCircle className="h-5 w-5 text-primary shrink-0" />
                     <span className="text-sm font-medium">{cert}</span>
@@ -381,10 +393,10 @@ export default function About() {
 
             <div className="grid grid-cols-2 gap-4">
               {[
-                { icon: Shield, label: "Safety Commitment", value: "Zero Incidents" },
-                { icon: Clock, label: "Response Time", value: "< 2 Hours" },
-                { icon: Zap, label: "Uptime", value: "99.9%" },
-                { icon: Users, label: "Staff Trained", value: "100%" },
+                { icon: Shield, label: language === "ar" ? "التزام السلامة" : "Safety Commitment", value: language === "ar" ? "صفر حوادث" : "Zero Incidents" },
+                { icon: Clock, label: language === "ar" ? "وقت الاستجابة" : "Response Time", value: "< 2 Hours" },
+                { icon: Zap, label: language === "ar" ? "وقت التشغيل" : "Uptime", value: "99.9%" },
+                { icon: Users, label: language === "ar" ? "الموظفون المدربون" : "Staff Trained", value: "100%" },
               ].map((item, index) => (
                 <Card 
                   key={item.label}
@@ -409,13 +421,13 @@ export default function About() {
         <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-16">
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-              Our Presence
+              {language === "ar" ? "تواجدنا" : "Our Presence"}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
-              Locations Across the Kingdom
+              {language === "ar" ? "مواقع في جميع أنحاء المملكة" : "Locations Across the Kingdom"}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Strategic offices throughout Saudi Arabia for rapid response
+              {language === "ar" ? "مكاتب استراتيجية في جميع أنحاء السعودية للاستجابة السريعة" : "Strategic offices throughout Saudi Arabia for rapid response"}
             </p>
           </div>
 
@@ -423,9 +435,9 @@ export default function About() {
             {locations.map((location, index) => (
               <Card 
                 key={location.city}
-                className={`p-6 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2 stagger-${index + 1}`}
+                className={`p-6 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2 stagger-${index + 1} ${isRTL ? 'text-right' : ''}`}
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 transition-all duration-500 group-hover:scale-110">
+                <div className={`w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 transition-all duration-500 group-hover:scale-110 ${isRTL ? 'mr-auto' : ''}`}>
                   <MapPin className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-semibold text-lg mb-1">{location.city}</h3>
@@ -447,20 +459,21 @@ export default function About() {
         
         <div className="relative max-w-4xl mx-auto px-4 lg:px-8 text-center">
           <span className="inline-block text-white/70 font-semibold text-sm uppercase tracking-widest mb-4">
-            From Our Chairman
+            {language === "ar" ? "من رئيس مجلس الإدارة" : "From Our Chairman"}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
-            A Message of Commitment
+            {language === "ar" ? "رسالة التزام" : "A Message of Commitment"}
           </h2>
           <blockquote className="text-lg md:text-xl text-white/90 leading-relaxed italic mb-8">
-            "At Bravo, we are committed to delivering excellence in every project. 
-            Our journey of over 30 years reflects our dedication to quality, innovation, 
-            and client satisfaction. As we align with Vision 2030, we continue to raise 
-            the standards of the contracting and maintenance sector in the Kingdom. 
-            Our success is built on the trust of our clients and the dedication of our team."
+            {language === "ar"
+              ? '"في برافو، نحن ملتزمون بتقديم التميز في كل مشروع. رحلتنا التي تمتد لأكثر من 30 عاماً تعكس تفانينا في الجودة والابتكار ورضا العملاء. ومع توافقنا مع رؤية 2030، نستمر في رفع معايير قطاع المقاولات والصيانة في المملكة. نجاحنا مبني على ثقة عملائنا وتفاني فريقنا."'
+              : '"At Bravo, we are committed to delivering excellence in every project. Our journey of over 30 years reflects our dedication to quality, innovation, and client satisfaction. As we align with Vision 2030, we continue to raise the standards of the contracting and maintenance sector in the Kingdom. Our success is built on the trust of our clients and the dedication of our team."'
+            }
           </blockquote>
           <div className="pt-6 border-t border-white/20">
-            <span className="text-white font-semibold text-lg">Chairman, Bravo Group</span>
+            <span className="text-white font-semibold text-lg">
+              {language === "ar" ? "رئيس مجلس الإدارة، مجموعة برافو" : "Chairman, Bravo Group"}
+            </span>
           </div>
         </div>
       </section>
@@ -476,26 +489,28 @@ export default function About() {
         
         <div className="relative max-w-4xl mx-auto px-4 lg:px-8 text-center">
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Get Started
+            {language === "ar" ? "ابدأ الآن" : "Get Started"}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-            Ready to Work Together?
+            {language === "ar" ? "مستعدون للعمل معاً؟" : "Ready to Work Together?"}
           </h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Partner with a company that has 30+ years of proven excellence 
-            in contracting and maintenance services.
+            {language === "ar"
+              ? "شارك مع شركة لديها 30+ سنة من التميز المثبت في خدمات المقاولات والصيانة."
+              : "Partner with a company that has 30+ years of proven excellence in contracting and maintenance services."
+            }
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/contact">
-              <Button size="lg" className="group">
-                Contact Us
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <Button size="lg" className="group" data-testid="button-contact-about">
+                {language === "ar" ? "تواصل معنا" : "Contact Us"}
+                <ArrowRight className={`h-5 w-5 transition-transform group-hover:translate-x-1 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
               </Button>
             </Link>
             <Link href="/projects">
-              <Button size="lg" variant="outline" className="group">
-                View Our Projects
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <Button size="lg" variant="outline" className="group" data-testid="button-projects-about">
+                {language === "ar" ? "عرض مشاريعنا" : "View Our Projects"}
+                <ArrowRight className={`h-5 w-5 transition-transform group-hover:translate-x-1 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
               </Button>
             </Link>
           </div>
