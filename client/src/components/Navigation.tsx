@@ -55,7 +55,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
           <Link href="/" data-testid="link-logo">
             <img
               src={(isScrolled || !isHomePage) ? logoImage : logoWhite}
-              alt="Bravo Contracting"
+              alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"}
               className="h-9 lg:h-11 w-auto transition-all duration-500 hover:scale-105"
             />
           </Link>
@@ -138,7 +138,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
               </SheetTrigger>
               <SheetContent side="right" className="w-80 bg-sidebar/95 backdrop-blur-2xl border-l-white/10">
                 <div className="flex flex-col gap-6 pt-8">
-                  <img src={logoWhite} alt="Bravo" className="h-10 w-auto" />
+                  <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className="h-10 w-auto" />
                   <nav className="flex flex-col gap-2">
                     {navItems.map((item, index) => (
                       <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)}>

@@ -46,7 +46,7 @@ export default function Footer() {
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-16 md:py-20">
         <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 ${isRTL ? 'text-right' : ''}`}>
           <div className="lg:col-span-1">
-            <img src={logoWhite} alt="Bravo" className="h-12 w-auto mb-6 transition-transform hover:scale-105" />
+            <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className="h-12 w-auto mb-6 transition-transform hover:scale-105" />
             <p className="text-sidebar-foreground/60 text-sm leading-relaxed mb-6">
               {t("footer.description")}
             </p>
@@ -127,7 +127,7 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-sidebar-border/20 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-sidebar-foreground/40">
-            © {new Date().getFullYear()} Bravo Contracting & Maintenance. {t("footer.rights")}.
+            © {new Date().getFullYear()} {language === "ar" ? "شركة برافو للمقاولات والصيانة" : "Bravo Contracting & Maintenance"}. {t("footer.rights")}.
           </p>
           <Button
             variant="ghost"
