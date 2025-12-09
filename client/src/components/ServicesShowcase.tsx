@@ -1,24 +1,26 @@
 import { useState } from "react";
 import { useScrollAnimation, useParallax, useMousePosition } from "@/hooks/use-scroll-animation";
 import { Wrench, Zap, Building, Droplets, Wind, TreePine, Shield, Settings, Cog } from "lucide-react";
-
-const services = [
-  { icon: Zap, title: "Electrical Works", description: "Complete electrical installations, panels, and power distribution systems", color: "from-yellow-500/20 to-orange-500/10" },
-  { icon: Wrench, title: "Mechanical Works", description: "Industrial machinery, pumps, generators, and mechanical systems", color: "from-blue-500/20 to-cyan-500/10" },
-  { icon: Building, title: "Civil Works", description: "Construction, renovation, and structural engineering projects", color: "from-slate-500/20 to-gray-500/10" },
-  { icon: Wind, title: "HVAC Systems", description: "Heating, ventilation, and air conditioning solutions", color: "from-cyan-500/20 to-teal-500/10" },
-  { icon: Droplets, title: "Plumbing", description: "Water supply, drainage, and sewage treatment systems", color: "from-blue-400/20 to-blue-600/10" },
-  { icon: TreePine, title: "Landscaping", description: "Garden design, irrigation, and outdoor space development", color: "from-green-500/20 to-emerald-500/10" },
-  { icon: Shield, title: "Security Systems", description: "CCTV, access control, and integrated security solutions", color: "from-red-500/20 to-rose-500/10" },
-  { icon: Settings, title: "Generators", description: "Power backup systems and generator maintenance", color: "from-purple-500/20 to-violet-500/10" },
-  { icon: Cog, title: "Maintenance", description: "Preventive and corrective maintenance programs", color: "from-indigo-500/20 to-blue-500/10" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ServicesShowcase() {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.1);
   const mouse = useMousePosition();
   const [hoveredService, setHoveredService] = useState<number | null>(null);
+  const { language } = useLanguage();
+
+  const services = [
+    { icon: Zap, title: language === "ar" ? "الأعمال الكهربائية" : "Electrical Works", description: language === "ar" ? "تركيبات كهربائية كاملة، لوحات، وأنظمة توزيع الطاقة" : "Complete electrical installations, panels, and power distribution systems", color: "from-yellow-500/20 to-orange-500/10" },
+    { icon: Wrench, title: language === "ar" ? "الأعمال الميكانيكية" : "Mechanical Works", description: language === "ar" ? "آلات صناعية، مضخات، مولدات، وأنظمة ميكانيكية" : "Industrial machinery, pumps, generators, and mechanical systems", color: "from-blue-500/20 to-cyan-500/10" },
+    { icon: Building, title: language === "ar" ? "الأعمال المدنية" : "Civil Works", description: language === "ar" ? "البناء والتجديد ومشاريع الهندسة الإنشائية" : "Construction, renovation, and structural engineering projects", color: "from-slate-500/20 to-gray-500/10" },
+    { icon: Wind, title: language === "ar" ? "أنظمة التكييف" : "HVAC Systems", description: language === "ar" ? "حلول التدفئة والتهوية وتكييف الهواء" : "Heating, ventilation, and air conditioning solutions", color: "from-cyan-500/20 to-teal-500/10" },
+    { icon: Droplets, title: language === "ar" ? "السباكة" : "Plumbing", description: language === "ar" ? "أنظمة إمداد المياه والصرف ومعالجة المياه" : "Water supply, drainage, and sewage treatment systems", color: "from-blue-400/20 to-blue-600/10" },
+    { icon: TreePine, title: language === "ar" ? "تنسيق الحدائق" : "Landscaping", description: language === "ar" ? "تصميم الحدائق والري وتطوير المساحات الخارجية" : "Garden design, irrigation, and outdoor space development", color: "from-green-500/20 to-emerald-500/10" },
+    { icon: Shield, title: language === "ar" ? "أنظمة الأمان" : "Security Systems", description: language === "ar" ? "كاميرات المراقبة والتحكم بالدخول والحلول الأمنية المتكاملة" : "CCTV, access control, and integrated security solutions", color: "from-red-500/20 to-rose-500/10" },
+    { icon: Settings, title: language === "ar" ? "المولدات" : "Generators", description: language === "ar" ? "أنظمة الطاقة الاحتياطية وصيانة المولدات" : "Power backup systems and generator maintenance", color: "from-purple-500/20 to-violet-500/10" },
+    { icon: Cog, title: language === "ar" ? "الصيانة" : "Maintenance", description: language === "ar" ? "برامج الصيانة الوقائية والتصحيحية" : "Preventive and corrective maintenance programs", color: "from-indigo-500/20 to-blue-500/10" },
+  ];
 
   return (
     <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-services-showcase">
@@ -37,13 +39,13 @@ export default function ServicesShowcase() {
           className={`text-center mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Comprehensive Solutions
+            {language === "ar" ? "حلول شاملة" : "Comprehensive Solutions"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
-            Our <span className="text-gradient">Technical Services</span>
+            {language === "ar" ? "خدماتنا " : "Our "}<span className="text-gradient">{language === "ar" ? "الفنية" : "Technical Services"}</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            End-to-end solutions covering every aspect of facility management
+            {language === "ar" ? "حلول متكاملة تغطي كل جوانب إدارة المرافق" : "End-to-end solutions covering every aspect of facility management"}
           </p>
         </div>
 

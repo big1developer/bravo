@@ -1,20 +1,22 @@
 import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
 import { Award, CheckCircle, FileCheck, Shield, BadgeCheck, Medal } from "lucide-react";
 import { useState } from "react";
-
-const certifications = [
-  { icon: Award, title: "ISO 9001:2015", description: "Quality Management System", color: "bg-blue-500" },
-  { icon: Shield, title: "ISO 45001:2018", description: "Occupational Health & Safety", color: "bg-green-500" },
-  { icon: FileCheck, title: "ISO 14001:2015", description: "Environmental Management", color: "bg-emerald-500" },
-  { icon: BadgeCheck, title: "Saudi Aramco", description: "Approved Contractor", color: "bg-cyan-500" },
-  { icon: Medal, title: "MOMRA", description: "Grade A Classification", color: "bg-purple-500" },
-  { icon: CheckCircle, title: "GACA Approved", description: "Aviation Sector Certified", color: "bg-indigo-500" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function CertificationsSection() {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.08);
   const [hoveredCert, setHoveredCert] = useState<number | null>(null);
+  const { language } = useLanguage();
+
+  const certifications = [
+    { icon: Award, title: "ISO 9001:2015", description: language === "ar" ? "نظام إدارة الجودة" : "Quality Management System", color: "bg-blue-500" },
+    { icon: Shield, title: "ISO 45001:2018", description: language === "ar" ? "الصحة والسلامة المهنية" : "Occupational Health & Safety", color: "bg-green-500" },
+    { icon: FileCheck, title: "ISO 14001:2015", description: language === "ar" ? "الإدارة البيئية" : "Environmental Management", color: "bg-emerald-500" },
+    { icon: BadgeCheck, title: language === "ar" ? "أرامكو السعودية" : "Saudi Aramco", description: language === "ar" ? "مقاول معتمد" : "Approved Contractor", color: "bg-cyan-500" },
+    { icon: Medal, title: language === "ar" ? "وزارة الشؤون البلدية" : "MOMRA", description: language === "ar" ? "تصنيف الدرجة الأولى" : "Grade A Classification", color: "bg-purple-500" },
+    { icon: CheckCircle, title: language === "ar" ? "معتمد من هيئة الطيران" : "GACA Approved", description: language === "ar" ? "معتمد لقطاع الطيران" : "Aviation Sector Certified", color: "bg-indigo-500" },
+  ];
 
   return (
     <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-certifications">
@@ -29,13 +31,13 @@ export default function CertificationsSection() {
           className={`text-center mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Quality Assured
+            {language === "ar" ? "ضمان الجودة" : "Quality Assured"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
-            Certifications & <span className="text-gradient">Accreditations</span>
+            {language === "ar" ? "الشهادات و" : "Certifications & "}<span className="text-gradient">{language === "ar" ? "الاعتمادات" : "Accreditations"}</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Recognized excellence through international standards and local approvals
+            {language === "ar" ? "تميز معترف به من خلال المعايير الدولية والاعتمادات المحلية" : "Recognized excellence through international standards and local approvals"}
           </p>
         </div>
 

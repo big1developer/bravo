@@ -1,26 +1,28 @@
 import { Building, Shield, Scale, BookOpen, Landmark, Plane, GraduationCap, Trophy } from "lucide-react";
 import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
 import { useState } from "react";
-
-const clients = [
-  { id: 1, name: "Ministry of Interior", icon: Shield },
-  { id: 2, name: "Ministry of Defense", icon: Shield },
-  { id: 3, name: "Ministry of Justice", icon: Scale },
-  { id: 4, name: "Ministry of Higher Education", icon: BookOpen },
-  { id: 5, name: "Ministry of Finance", icon: Landmark },
-  { id: 6, name: "Royal Saudi Air Force", icon: Plane },
-  { id: 7, name: "King Saud University", icon: GraduationCap },
-  { id: 8, name: "Al-Nassr FC", icon: Trophy },
-  { id: 9, name: "Al-Hilal FC", icon: Trophy },
-  { id: 10, name: "Al-Riyadh FC", icon: Trophy },
-  { id: 11, name: "Princess Noura University", icon: GraduationCap },
-  { id: 12, name: "King Abdulaziz University", icon: GraduationCap },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ClientsSection() {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.08);
   const [hoveredClient, setHoveredClient] = useState<number | null>(null);
+  const { language } = useLanguage();
+
+  const clients = [
+    { id: 1, name: language === "ar" ? "وزارة الداخلية" : "Ministry of Interior", icon: Shield },
+    { id: 2, name: language === "ar" ? "وزارة الدفاع" : "Ministry of Defense", icon: Shield },
+    { id: 3, name: language === "ar" ? "وزارة العدل" : "Ministry of Justice", icon: Scale },
+    { id: 4, name: language === "ar" ? "وزارة التعليم العالي" : "Ministry of Higher Education", icon: BookOpen },
+    { id: 5, name: language === "ar" ? "وزارة المالية" : "Ministry of Finance", icon: Landmark },
+    { id: 6, name: language === "ar" ? "القوات الجوية الملكية السعودية" : "Royal Saudi Air Force", icon: Plane },
+    { id: 7, name: language === "ar" ? "جامعة الملك سعود" : "King Saud University", icon: GraduationCap },
+    { id: 8, name: language === "ar" ? "نادي النصر" : "Al-Nassr FC", icon: Trophy },
+    { id: 9, name: language === "ar" ? "نادي الهلال" : "Al-Hilal FC", icon: Trophy },
+    { id: 10, name: language === "ar" ? "نادي الرياض" : "Al-Riyadh FC", icon: Trophy },
+    { id: 11, name: language === "ar" ? "جامعة الأميرة نورة" : "Princess Noura University", icon: GraduationCap },
+    { id: 12, name: language === "ar" ? "جامعة الملك عبدالعزيز" : "King Abdulaziz University", icon: GraduationCap },
+  ];
 
   return (
     <section ref={parallaxRef as any} className="py-20 md:py-32 bg-muted/20 relative overflow-hidden" data-testid="section-clients">
@@ -40,13 +42,13 @@ export default function ClientsSection() {
           className={`text-center mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Trusted By
+            {language === "ar" ? "ثقة عملائنا" : "Trusted By"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
-            Our Valued <span className="text-gradient">Clients</span>
+            {language === "ar" ? "عملاؤنا " : "Our Valued "}<span className="text-gradient">{language === "ar" ? "الكرام" : "Clients"}</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Serving government institutions and private organizations across Saudi Arabia
+            {language === "ar" ? "نخدم المؤسسات الحكومية والمنظمات الخاصة في جميع أنحاء المملكة" : "Serving government institutions and private organizations across Saudi Arabia"}
           </p>
         </div>
 

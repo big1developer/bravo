@@ -7,9 +7,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Briefcase, Upload, CheckCircle, Users, Award, TrendingUp } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function CareersSection() {
   const { toast } = useToast();
+  const { language, isRTL } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -24,12 +26,11 @@ export default function CareersSection() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // todo: implement actual form submission
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     toast({
-      title: "Application Submitted!",
-      description: "Thank you for your interest. Our HR team will review your application.",
+      title: language === "ar" ? "تم تقديم الطلب!" : "Application Submitted!",
+      description: language === "ar" ? "شكراً لاهتمامك. سيراجع فريق الموارد البشرية طلبك." : "Thank you for your interest. Our HR team will review your application.",
     });
     
     setFormData({ name: "", email: "", phone: "", position: "", message: "" });
@@ -43,7 +44,17 @@ export default function CareersSection() {
     }
   };
 
-  const positions = [
+  const positions = language === "ar" ? [
+    "مهندس مدني",
+    "مهندس ميكانيكي",
+    "مهندس كهربائي",
+    "مدير مشروع",
+    "مشرف موقع",
+    "فني تكييف",
+    "ضابط أمن",
+    "موظف إداري",
+    "أخرى",
+  ] : [
     "Civil Engineer",
     "Mechanical Engineer",
     "Electrical Engineer",
@@ -56,9 +67,9 @@ export default function CareersSection() {
   ];
 
   const benefits = [
-    { icon: Users, title: "Great Team", description: "Work with 3000+ professionals" },
-    { icon: TrendingUp, title: "Growth", description: "Career advancement opportunities" },
-    { icon: Award, title: "Recognition", description: "Performance-based rewards" },
+    { icon: Users, title: language === "ar" ? "فريق رائع" : "Great Team", description: language === "ar" ? "اعمل مع أكثر من 3000 متخصص" : "Work with 3000+ professionals" },
+    { icon: TrendingUp, title: language === "ar" ? "النمو" : "Growth", description: language === "ar" ? "فرص التقدم الوظيفي" : "Career advancement opportunities" },
+    { icon: Award, title: language === "ar" ? "التقدير" : "Recognition", description: language === "ar" ? "مكافآت بناءً على الأداء" : "Performance-based rewards" },
   ];
 
   return (
@@ -69,13 +80,13 @@ export default function CareersSection() {
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
         <div className="text-center mb-12">
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
-            Join Our Team
+            {language === "ar" ? "انضم لفريقنا" : "Join Our Team"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Build Your Career With Bravo
+            {language === "ar" ? "ابنِ مستقبلك مع برافو" : "Build Your Career With Bravo"}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Join a team of professionals dedicated to excellence and innovation
+            {language === "ar" ? "انضم لفريق من المحترفين الملتزمين بالتميز والابتكار" : "Join a team of professionals dedicated to excellence and innovation"}
           </p>
         </div>
 
@@ -95,24 +106,24 @@ export default function CareersSection() {
           ))}
         </div>
 
-        <Card className="max-w-2xl mx-auto p-6 md:p-8 bg-card/50 backdrop-blur-sm border-border/50">
-          <div className="flex items-center gap-3 mb-6">
+        <Card className={`max-w-2xl mx-auto p-6 md:p-8 bg-card/50 backdrop-blur-sm border-border/50 ${isRTL ? 'text-right' : ''}`}>
+          <div className={`flex items-center gap-3 mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center">
               <Briefcase className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h3 className="text-xl font-semibold">Apply Now</h3>
-              <p className="text-sm text-muted-foreground">Submit your application</p>
+              <h3 className="text-xl font-semibold">{language === "ar" ? "تقدم الآن" : "Apply Now"}</h3>
+              <p className="text-sm text-muted-foreground">{language === "ar" ? "قدم طلبك" : "Submit your application"}</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Full Name</Label>
+                <Label htmlFor="name">{language === "ar" ? "الاسم الكامل" : "Full Name"}</Label>
                 <Input
                   id="name"
-                  placeholder="Enter your name"
+                  placeholder={language === "ar" ? "أدخل اسمك" : "Enter your name"}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
@@ -121,11 +132,11 @@ export default function CareersSection() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email">Email Address</Label>
+                <Label htmlFor="email">{language === "ar" ? "البريد الإلكتروني" : "Email Address"}</Label>
                 <Input
                   id="email"
                   type="email"
-                  placeholder="your@email.com"
+                  placeholder={language === "ar" ? "بريدك@email.com" : "your@email.com"}
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
@@ -137,7 +148,7 @@ export default function CareersSection() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number</Label>
+                <Label htmlFor="phone">{language === "ar" ? "رقم الهاتف" : "Phone Number"}</Label>
                 <Input
                   id="phone"
                   type="tel"
@@ -150,13 +161,13 @@ export default function CareersSection() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="position">Position</Label>
+                <Label htmlFor="position">{language === "ar" ? "الوظيفة" : "Position"}</Label>
                 <Select
                   value={formData.position}
                   onValueChange={(value) => setFormData({ ...formData, position: value })}
                 >
                   <SelectTrigger className="bg-background/50 backdrop-blur-sm border-border/50" data-testid="select-position">
-                    <SelectValue placeholder="Select position" />
+                    <SelectValue placeholder={language === "ar" ? "اختر الوظيفة" : "Select position"} />
                   </SelectTrigger>
                   <SelectContent>
                     {positions.map((pos) => (
@@ -168,7 +179,7 @@ export default function CareersSection() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="cv">Upload CV</Label>
+              <Label htmlFor="cv">{language === "ar" ? "رفع السيرة الذاتية" : "Upload CV"}</Label>
               <div className="relative">
                 <input
                   id="cv"
@@ -178,20 +189,20 @@ export default function CareersSection() {
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   data-testid="input-cv"
                 />
-                <div className="flex items-center gap-3 p-4 border border-dashed border-border/50 rounded-lg bg-background/30 backdrop-blur-sm hover:bg-background/50 hover:border-primary/30 transition-all duration-300">
+                <div className={`flex items-center gap-3 p-4 border border-dashed border-border/50 rounded-lg bg-background/30 backdrop-blur-sm hover:bg-background/50 hover:border-primary/30 transition-all duration-300 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <Upload className="h-5 w-5 text-muted-foreground" />
                   <span className="text-sm text-muted-foreground">
-                    {fileName || "Drop your CV here or click to upload (PDF, DOC)"}
+                    {fileName || (language === "ar" ? "اسحب سيرتك الذاتية هنا أو انقر للرفع (PDF, DOC)" : "Drop your CV here or click to upload (PDF, DOC)")}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="message">Cover Letter (Optional)</Label>
+              <Label htmlFor="message">{language === "ar" ? "رسالة تغطية (اختياري)" : "Cover Letter (Optional)"}</Label>
               <Textarea
                 id="message"
-                placeholder="Tell us about yourself..."
+                placeholder={language === "ar" ? "أخبرنا عن نفسك..." : "Tell us about yourself..."}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 rows={4}
@@ -208,11 +219,11 @@ export default function CareersSection() {
               data-testid="button-submit-application"
             >
               {isSubmitting ? (
-                <>Processing...</>
+                <>{language === "ar" ? "جاري المعالجة..." : "Processing..."}</>
               ) : (
                 <>
-                  <CheckCircle className="mr-2 h-5 w-5" />
-                  Submit Application
+                  <CheckCircle className={`h-5 w-5 ${isRTL ? 'ml-2' : 'mr-2'}`} />
+                  {language === "ar" ? "إرسال الطلب" : "Submit Application"}
                 </>
               )}
             </Button>

@@ -1,18 +1,20 @@
 import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
 import { Building2, Award, Users, Rocket, Target, Star } from "lucide-react";
-
-const milestones = [
-  { year: "1991", icon: Building2, title: "Foundation", description: "Bravo Trading & Contracting established in Riyadh" },
-  { year: "2000", icon: Award, title: "ISO Certification", description: "Achieved first ISO quality management certification" },
-  { year: "2010", icon: Users, title: "1000+ Employees", description: "Workforce expansion milestone reached" },
-  { year: "2018", icon: Rocket, title: "Major Contracts", description: "Awarded key government ministry contracts" },
-  { year: "2023", icon: Target, title: "Vision 2030", description: "Strategic alignment with Saudi Vision 2030" },
-  { year: "2024", icon: Star, title: "3000+ Team", description: "Over 3000 skilled professionals" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function TimelineSection() {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.08);
+  const { language, isRTL } = useLanguage();
+
+  const milestones = [
+    { year: "1991", icon: Building2, title: language === "ar" ? "التأسيس" : "Foundation", description: language === "ar" ? "تأسيس شركة برافو للتجارة والمقاولات في الرياض" : "Bravo Trading & Contracting established in Riyadh" },
+    { year: "2000", icon: Award, title: language === "ar" ? "شهادة الآيزو" : "ISO Certification", description: language === "ar" ? "الحصول على أول شهادة آيزو لإدارة الجودة" : "Achieved first ISO quality management certification" },
+    { year: "2010", icon: Users, title: language === "ar" ? "1000+ موظف" : "1000+ Employees", description: language === "ar" ? "تحقيق إنجاز توسع القوى العاملة" : "Workforce expansion milestone reached" },
+    { year: "2018", icon: Rocket, title: language === "ar" ? "عقود كبرى" : "Major Contracts", description: language === "ar" ? "الحصول على عقود وزارات حكومية رئيسية" : "Awarded key government ministry contracts" },
+    { year: "2023", icon: Target, title: language === "ar" ? "رؤية 2030" : "Vision 2030", description: language === "ar" ? "التوافق الاستراتيجي مع رؤية السعودية 2030" : "Strategic alignment with Saudi Vision 2030" },
+    { year: "2024", icon: Star, title: language === "ar" ? "3000+ فريق" : "3000+ Team", description: language === "ar" ? "أكثر من 3000 متخصص ماهر" : "Over 3000 skilled professionals" },
+  ];
 
   return (
     <section ref={parallaxRef as any} className="py-20 md:py-32 bg-muted/20 relative overflow-hidden" data-testid="section-timeline">
@@ -28,13 +30,13 @@ export default function TimelineSection() {
           className={`text-center mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Our Journey
+            {language === "ar" ? "رحلتنا" : "Our Journey"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
-            30+ Years of <span className="text-gradient">Growth</span>
+            {language === "ar" ? "30+ سنة من " : "30+ Years of "}<span className="text-gradient">{language === "ar" ? "النمو" : "Growth"}</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            From humble beginnings to becoming a leader in the industry
+            {language === "ar" ? "من بدايات متواضعة إلى أن أصبحنا رواداً في الصناعة" : "From humble beginnings to becoming a leader in the industry"}
           </p>
         </div>
 

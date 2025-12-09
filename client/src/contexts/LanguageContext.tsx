@@ -38,6 +38,7 @@ const translations: Record<Language, Record<string, string>> = {
     "stats.clients": "Satisfied Clients",
     "stats.employees": "Skilled Employees",
     "stats.sqm": "Sq.m Managed",
+    "stats.revenue": "SAR (5 Years)",
 
     // Sectors
     "sectors.title": "Our Core Sectors",
@@ -223,6 +224,7 @@ const translations: Record<Language, Record<string, string>> = {
     "stats.clients": "عملاء راضون",
     "stats.employees": "موظفين مهرة",
     "stats.sqm": "متر مربع مُدار",
+    "stats.revenue": "ريال (5 سنوات)",
 
     // Sectors
     "sectors.title": "قطاعاتنا الرئيسية",

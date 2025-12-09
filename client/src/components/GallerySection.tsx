@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 import constructionImage from "@assets/generated_images/construction_equipment_action_shot.png";
 import electricalImage from "@assets/generated_images/electrical_panel_installation.png";
@@ -10,15 +11,6 @@ import landscapingImage from "@assets/generated_images/landscaping_project_showc
 import sportsImage from "@assets/generated_images/sports_facility_maintenance.png";
 import hvacImage from "@assets/generated_images/hvac_installation_project.png";
 import heroImage from "@assets/generated_images/riyadh_skyline_hero_image.png";
-
-const galleryImages = [
-  { id: 1, src: constructionImage, category: "equipment", title: "Heavy Equipment Operations" },
-  { id: 2, src: electricalImage, category: "electrical", title: "Electrical Panel Installation" },
-  { id: 3, src: landscapingImage, category: "landscaping", title: "Landscaping Projects" },
-  { id: 4, src: sportsImage, category: "sports", title: "Sports Facility Works" },
-  { id: 5, src: hvacImage, category: "hvac", title: "HVAC Installation" },
-  { id: 6, src: heroImage, category: "infrastructure", title: "Infrastructure Development" },
-];
 
 interface GallerySectionProps {
   showFilters?: boolean;
@@ -30,14 +22,24 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
   const [hoveredImage, setHoveredImage] = useState<number | null>(null);
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.08);
+  const { language, isRTL } = useLanguage();
+
+  const galleryImages = [
+    { id: 1, src: constructionImage, category: "equipment", title: language === "ar" ? "عمليات المعدات الثقيلة" : "Heavy Equipment Operations" },
+    { id: 2, src: electricalImage, category: "electrical", title: language === "ar" ? "تركيب اللوحات الكهربائية" : "Electrical Panel Installation" },
+    { id: 3, src: landscapingImage, category: "landscaping", title: language === "ar" ? "مشاريع تنسيق الحدائق" : "Landscaping Projects" },
+    { id: 4, src: sportsImage, category: "sports", title: language === "ar" ? "أعمال المرافق الرياضية" : "Sports Facility Works" },
+    { id: 5, src: hvacImage, category: "hvac", title: language === "ar" ? "تركيب التكييف" : "HVAC Installation" },
+    { id: 6, src: heroImage, category: "infrastructure", title: language === "ar" ? "تطوير البنية التحتية" : "Infrastructure Development" },
+  ];
 
   const categories = [
-    { key: "all", label: "All" },
-    { key: "equipment", label: "Equipment" },
-    { key: "electrical", label: "Electrical" },
-    { key: "landscaping", label: "Landscaping" },
-    { key: "sports", label: "Sports" },
-    { key: "hvac", label: "HVAC" },
+    { key: "all", label: language === "ar" ? "الكل" : "All" },
+    { key: "equipment", label: language === "ar" ? "المعدات" : "Equipment" },
+    { key: "electrical", label: language === "ar" ? "الكهرباء" : "Electrical" },
+    { key: "landscaping", label: language === "ar" ? "تنسيق الحدائق" : "Landscaping" },
+    { key: "sports", label: language === "ar" ? "الرياضة" : "Sports" },
+    { key: "hvac", label: language === "ar" ? "التكييف" : "HVAC" },
   ];
 
   const filteredImages = galleryImages.filter(
@@ -73,18 +75,18 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
           className={`text-center mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Our Work
+            {language === "ar" ? "أعمالنا" : "Our Work"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
-            Project <span className="text-gradient">Gallery</span>
+            {language === "ar" ? "معرض " : "Project "}<span className="text-gradient">{language === "ar" ? "المشاريع" : "Gallery"}</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Visual showcase of our expertise across various sectors
+            {language === "ar" ? "عرض بصري لخبرتنا عبر مختلف القطاعات" : "Visual showcase of our expertise across various sectors"}
           </p>
         </div>
 
         {showFilters && (
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+          <div className={`flex flex-wrap justify-center gap-3 mb-12 ${isRTL ? 'flex-row-reverse' : ''}`}>
             {categories.map((cat) => (
               <Button
                 key={cat.key}
@@ -145,7 +147,7 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
 
       <Dialog open={selectedImage !== null} onOpenChange={() => setSelectedImage(null)}>
         <DialogContent className="max-w-6xl p-0 bg-black/95 backdrop-blur-2xl border-white/10 overflow-hidden">
-          <DialogTitle className="sr-only">Gallery Image View</DialogTitle>
+          <DialogTitle className="sr-only">{language === "ar" ? "عرض صورة المعرض" : "Gallery Image View"}</DialogTitle>
           <button
             onClick={() => setSelectedImage(null)}
             className="absolute top-4 right-4 z-50 w-12 h-12 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
@@ -158,17 +160,17 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
             <>
               <button
                 onClick={() => navigateImage("prev")}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
+                className={`absolute ${isRTL ? 'right-4' : 'left-4'} top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300`}
                 data-testid="button-prev-image"
               >
-                <ChevronLeft className="h-7 w-7" />
+                <ChevronLeft className={`h-7 w-7 ${isRTL ? 'rotate-180' : ''}`} />
               </button>
               <button
                 onClick={() => navigateImage("next")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
+                className={`absolute ${isRTL ? 'left-4' : 'right-4'} top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300`}
                 data-testid="button-next-image"
               >
-                <ChevronRight className="h-7 w-7" />
+                <ChevronRight className={`h-7 w-7 ${isRTL ? 'rotate-180' : ''}`} />
               </button>
               
               <img

@@ -6,9 +6,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, MapPin, Clock, Send, Building } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ContactSection() {
   const { toast } = useToast();
+  const { language, isRTL } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -22,12 +24,11 @@ export default function ContactSection() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // todo: implement actual form submission
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We'll respond shortly.",
+      title: language === "ar" ? "تم إرسال الرسالة!" : "Message Sent!",
+      description: language === "ar" ? "شكراً لتواصلك معنا. سنرد عليك قريباً." : "Thank you for contacting us. We'll respond shortly.",
     });
     
     setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
@@ -35,10 +36,10 @@ export default function ContactSection() {
   };
 
   const contactInfo = [
-    { icon: Phone, label: "Telephone", value: "4777536 / 2060703", href: "tel:4777536" },
-    { icon: Phone, label: "Unified Number", value: "920003552", href: "tel:920003552" },
-    { icon: MapPin, label: "Address", value: "Riyadh, P.O Box 59611, 11535" },
-    { icon: Clock, label: "Working Hours", value: "Sun - Thu: 8AM - 5PM" },
+    { icon: Phone, label: language === "ar" ? "الهاتف" : "Telephone", value: "4777536 / 2060703", href: "tel:4777536" },
+    { icon: Phone, label: language === "ar" ? "الرقم الموحد" : "Unified Number", value: "920003552", href: "tel:920003552" },
+    { icon: MapPin, label: language === "ar" ? "العنوان" : "Address", value: language === "ar" ? "الرياض، ص.ب 59611، 11535" : "Riyadh, P.O Box 59611, 11535" },
+    { icon: Clock, label: language === "ar" ? "ساعات العمل" : "Working Hours", value: language === "ar" ? "الأحد - الخميس: 8ص - 5م" : "Sun - Thu: 8AM - 5PM" },
   ];
 
   return (
@@ -50,25 +51,28 @@ export default function ContactSection() {
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
         <div className="text-center mb-12">
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
-            Get In Touch
+            {language === "ar" ? "تواصل معنا" : "Get In Touch"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Contact Us
+            {language === "ar" ? "اتصل بنا" : "Contact Us"}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Have questions or need a quote? We're here to help
+            {language === "ar" ? "لديك أسئلة أو تحتاج عرض سعر؟ نحن هنا للمساعدة" : "Have questions or need a quote? We're here to help"}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-8">
+        <div className={`grid lg:grid-cols-5 gap-8 ${isRTL ? 'direction-rtl' : ''}`}>
           <div className="lg:col-span-2 space-y-6">
             <Card className="p-6 bg-gradient-to-br from-primary via-primary to-blue-600 text-primary-foreground overflow-hidden relative">
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent" />
-              <div className="relative">
+              <div className={`relative ${isRTL ? 'text-right' : ''}`}>
                 <Building className="h-10 w-10 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">Bravo Contracting</h3>
+                <h3 className="text-xl font-semibold mb-2">{language === "ar" ? "شركة برافو للمقاولات" : "Bravo Contracting"}</h3>
                 <p className="opacity-80 text-sm">
-                  A Saudi company with more than 30 years of leadership in maintenance, operation, and contracting services.
+                  {language === "ar" 
+                    ? "شركة سعودية بأكثر من 30 عاماً من الريادة في خدمات الصيانة والتشغيل والمقاولات."
+                    : "A Saudi company with more than 30 years of leadership in maintenance, operation, and contracting services."
+                  }
                 </p>
               </div>
             </Card>
@@ -77,7 +81,7 @@ export default function ContactSection() {
               {contactInfo.map((item, index) => (
                 <Card 
                   key={item.label} 
-                  className="p-4 flex items-start gap-4 bg-card/50 backdrop-blur-sm border-border/50 hover:bg-card hover:shadow-lg hover:shadow-primary/5 transition-all duration-500 group"
+                  className={`p-4 flex items-start gap-4 bg-card/50 backdrop-blur-sm border-border/50 hover:bg-card hover:shadow-lg hover:shadow-primary/5 transition-all duration-500 group ${isRTL ? 'flex-row-reverse text-right' : ''}`}
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-500 group-hover:scale-110">
@@ -102,15 +106,15 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <Card className="lg:col-span-3 p-6 md:p-8 bg-card/50 backdrop-blur-sm border-border/50">
-            <h3 className="text-xl font-semibold mb-6">Send Us a Message</h3>
+          <Card className={`lg:col-span-3 p-6 md:p-8 bg-card/50 backdrop-blur-sm border-border/50 ${isRTL ? 'text-right' : ''}`}>
+            <h3 className="text-xl font-semibold mb-6">{language === "ar" ? "أرسل لنا رسالة" : "Send Us a Message"}</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="contact-name">Full Name</Label>
+                  <Label htmlFor="contact-name">{language === "ar" ? "الاسم الكامل" : "Full Name"}</Label>
                   <Input
                     id="contact-name"
-                    placeholder="Your name"
+                    placeholder={language === "ar" ? "اسمك" : "Your name"}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
@@ -119,11 +123,11 @@ export default function ContactSection() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="contact-email">Email</Label>
+                  <Label htmlFor="contact-email">{language === "ar" ? "البريد الإلكتروني" : "Email"}</Label>
                   <Input
                     id="contact-email"
                     type="email"
-                    placeholder="your@email.com"
+                    placeholder={language === "ar" ? "بريدك@email.com" : "your@email.com"}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
@@ -135,7 +139,7 @@ export default function ContactSection() {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="contact-phone">Phone</Label>
+                  <Label htmlFor="contact-phone">{language === "ar" ? "الهاتف" : "Phone"}</Label>
                   <Input
                     id="contact-phone"
                     type="tel"
@@ -147,10 +151,10 @@ export default function ContactSection() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="contact-subject">Subject</Label>
+                  <Label htmlFor="contact-subject">{language === "ar" ? "الموضوع" : "Subject"}</Label>
                   <Input
                     id="contact-subject"
-                    placeholder="How can we help?"
+                    placeholder={language === "ar" ? "كيف يمكننا مساعدتك؟" : "How can we help?"}
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     required
@@ -161,10 +165,10 @@ export default function ContactSection() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="contact-message">Message</Label>
+                <Label htmlFor="contact-message">{language === "ar" ? "الرسالة" : "Message"}</Label>
                 <Textarea
                   id="contact-message"
-                  placeholder="Tell us about your project..."
+                  placeholder={language === "ar" ? "أخبرنا عن مشروعك..." : "Tell us about your project..."}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={5}
@@ -182,11 +186,11 @@ export default function ContactSection() {
                 data-testid="button-send-message"
               >
                 {isSubmitting ? (
-                  <>Sending...</>
+                  <>{language === "ar" ? "جاري الإرسال..." : "Sending..."}</>
                 ) : (
                   <>
-                    <Send className="mr-2 h-5 w-5" />
-                    Send Message
+                    <Send className={`h-5 w-5 ${isRTL ? 'ml-2' : 'mr-2'}`} />
+                    {language === "ar" ? "إرسال الرسالة" : "Send Message"}
                   </>
                 )}
               </Button>

@@ -62,7 +62,7 @@ export default function StatsBar() {
   
   const stats = [
     { icon: Building2, value: 30, suffix: "+", label: t("stats.years") },
-    { icon: Wallet, value: 500, suffix: "M+", label: "SAR (5 Years)" },
+    { icon: Wallet, value: 500, suffix: "M+", label: t("stats.revenue") },
     { icon: Users, value: 3000, suffix: "+", label: t("stats.employees") },
     { icon: Layers, value: 5, suffix: "", label: t("whyBravo.coreSectors") },
   ];
