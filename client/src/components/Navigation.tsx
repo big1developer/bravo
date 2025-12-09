@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Phone, Moon, Sun } from "lucide-react";
+import { Menu, Phone, Moon, Sun, Languages } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import logoImage from "@assets/logo_1765256619359.png";
 import logoWhite from "@assets/logo-white_1765256619360.png";
 
@@ -26,6 +27,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -100,6 +102,17 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
               </div>
             </Button>
 
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+              className={`relative transition-all duration-500 ${(isScrolled || !isHomePage) ? "hover:bg-primary/10" : "text-white hover:bg-white/10"}`}
+              data-testid="button-language-toggle"
+              title={language === "en" ? "العربية" : "English"}
+            >
+              <Languages className="h-5 w-5" />
+            </Button>
+
             <a href="tel:920003552" className="hidden md:block">
               <Button
                 variant={(isScrolled || !isHomePage) ? "default" : "outline"}
@@ -143,7 +156,16 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                       </Link>
                     ))}
                   </nav>
-                  <div className="pt-4 border-t border-sidebar-border/30">
+                  <div className="pt-4 border-t border-sidebar-border/30 space-y-3">
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start text-sidebar-foreground/70 hover:text-white border-white/20"
+                      onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+                      data-testid="button-mobile-language-toggle"
+                    >
+                      <Languages className="h-4 w-4 mr-2" />
+                      {language === "en" ? "العربية" : "English"}
+                    </Button>
                     <a href="tel:920003552">
                       <Button variant="default" className="w-full group">
                         <Phone className="h-4 w-4 mr-2 transition-transform group-hover:rotate-12" />
