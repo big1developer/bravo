@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { useMousePosition } from "@/hooks/use-scroll-animation";
-import heroImage from "@assets/generated_images/riyadh_skyline_hero_image.png";
+import heroImage from "@assets/3_1765259068712.jpg";
 
 interface HeroSectionProps {
   onExploreServices?: () => void;
