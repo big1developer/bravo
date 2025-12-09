@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
 
 import constructionImage from "@assets/generated_images/construction_equipment_action_shot.png";
 import electricalImage from "@assets/generated_images/electrical_panel_installation.png";
@@ -10,7 +11,6 @@ import sportsImage from "@assets/generated_images/sports_facility_maintenance.pn
 import hvacImage from "@assets/generated_images/hvac_installation_project.png";
 import heroImage from "@assets/generated_images/riyadh_skyline_hero_image.png";
 
-// todo: remove mock functionality
 const galleryImages = [
   { id: 1, src: constructionImage, category: "equipment", title: "Heavy Equipment Operations" },
   { id: 2, src: electricalImage, category: "electrical", title: "Electrical Panel Installation" },
@@ -27,6 +27,9 @@ interface GallerySectionProps {
 export default function GallerySection({ showFilters = true }: GallerySectionProps) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const [hoveredImage, setHoveredImage] = useState<number | null>(null);
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
+  const { ref: parallaxRef, offset } = useParallax(0.08);
 
   const categories = [
     { key: "all", label: "All" },
@@ -54,17 +57,26 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
   };
 
   return (
-    <section className="py-16 md:py-24 bg-background relative overflow-hidden" data-testid="section-gallery">
-      <div className="absolute top-1/4 -right-32 w-64 h-64 rounded-full bg-primary/5 blur-3xl" />
-      <div className="absolute bottom-1/4 -left-32 w-64 h-64 rounded-full bg-blue-500/5 blur-3xl" />
+    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-gallery">
+      <div 
+        className="absolute top-1/4 -right-48 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px]"
+        style={{ transform: `translateY(${offset * 0.25}px)` }}
+      />
+      <div 
+        className="absolute bottom-1/4 -left-48 w-[400px] h-[400px] rounded-full bg-blue-500/5 blur-[100px]"
+        style={{ transform: `translateY(${offset * -0.2}px)` }}
+      />
       
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="text-center mb-12">
-          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+        <div 
+          ref={titleRef as any}
+          className={`text-center mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
+        >
+          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
             Our Work
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Project Gallery
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
+            Project <span className="text-gradient">Gallery</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Visual showcase of our expertise across various sectors
@@ -72,14 +84,18 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
         </div>
 
         {showFilters && (
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
             {categories.map((cat) => (
               <Button
                 key={cat.key}
                 variant={activeFilter === cat.key ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveFilter(cat.key)}
-                className={`transition-all duration-300 ${activeFilter !== cat.key ? "bg-card/50 backdrop-blur-sm border-border/50 hover:bg-card" : ""}`}
+                className={`transition-all duration-500 ${
+                  activeFilter !== cat.key 
+                    ? "bg-card/30 backdrop-blur-xl border-border/30 hover:bg-card/60 hover:border-primary/30" 
+                    : "shadow-lg shadow-primary/20"
+                }`}
                 data-testid={`button-gallery-filter-${cat.key}`}
               >
                 {cat.label}
@@ -92,36 +108,47 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
           {filteredImages.map((image, index) => (
             <div
               key={image.id}
-              className={`group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10 ${
+              className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-700 ${
                 index === 0 ? "md:col-span-2 md:row-span-2" : ""
-              }`}
+              } stagger-${(index % 5) + 1}`}
               onClick={() => setSelectedImage(image.id)}
+              onMouseEnter={() => setHoveredImage(image.id)}
+              onMouseLeave={() => setHoveredImage(null)}
               data-testid={`gallery-image-${image.id}`}
             >
               <div className={`aspect-square ${index === 0 ? "md:aspect-auto md:h-full" : ""}`}>
                 <img
                   src={image.src}
                   alt={image.title}
-                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-all duration-1000"
+                  style={{
+                    transform: hoveredImage === image.id ? 'scale(1.15)' : 'scale(1)',
+                  }}
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-4 md:p-6">
-                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <span className="text-white font-semibold text-lg">{image.title}</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500" />
+              
+              <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+                <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center mb-4 transform scale-75 group-hover:scale-100 transition-transform duration-500">
+                  <ZoomIn className="h-6 w-6 text-white" />
                 </div>
+                <span className="text-white font-semibold text-lg px-4 text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  {image.title}
+                </span>
               </div>
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-white/20 transition-all duration-500 rounded-xl" />
+              
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-white/20 transition-all duration-500 rounded-2xl pointer-events-none" />
             </div>
           ))}
         </div>
       </div>
 
       <Dialog open={selectedImage !== null} onOpenChange={() => setSelectedImage(null)}>
-        <DialogContent className="max-w-5xl p-0 bg-black/95 backdrop-blur-xl border-white/10">
+        <DialogContent className="max-w-6xl p-0 bg-black/95 backdrop-blur-2xl border-white/10 overflow-hidden">
           <DialogTitle className="sr-only">Gallery Image View</DialogTitle>
           <button
             onClick={() => setSelectedImage(null)}
-            className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
+            className="absolute top-4 right-4 z-50 w-12 h-12 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
             data-testid="button-close-lightbox"
           >
             <X className="h-5 w-5" />
@@ -131,24 +158,30 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
             <>
               <button
                 onClick={() => navigateImage("prev")}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
                 data-testid="button-prev-image"
               >
-                <ChevronLeft className="h-6 w-6" />
+                <ChevronLeft className="h-7 w-7" />
               </button>
               <button
                 onClick={() => navigateImage("next")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-50 w-14 h-14 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
                 data-testid="button-next-image"
               >
-                <ChevronRight className="h-6 w-6" />
+                <ChevronRight className="h-7 w-7" />
               </button>
               
               <img
                 src={filteredImages.find(img => img.id === selectedImage)?.src}
                 alt={filteredImages.find(img => img.id === selectedImage)?.title}
-                className="w-full h-auto max-h-[85vh] object-contain"
+                className="w-full h-auto max-h-[90vh] object-contain animate-scale-in"
               />
+              
+              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+                <p className="text-white text-xl font-semibold text-center">
+                  {filteredImages.find(img => img.id === selectedImage)?.title}
+                </p>
+              </div>
             </>
           )}
         </DialogContent>

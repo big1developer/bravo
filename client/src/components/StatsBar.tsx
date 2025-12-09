@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Building2, Users, Wallet, Layers } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 interface StatItemProps {
   icon: typeof Building2;
@@ -7,25 +8,12 @@ interface StatItemProps {
   suffix: string;
   label: string;
   delay?: number;
+  index: number;
 }
 
-function StatItem({ icon: Icon, value, suffix, label, delay = 0 }: StatItemProps) {
+function StatItem({ icon: Icon, value, suffix, label, delay = 0, index }: StatItemProps) {
   const [count, setCount] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, isVisible } = useScrollAnimation(0.3);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -50,17 +38,20 @@ function StatItem({ icon: Icon, value, suffix, label, delay = 0 }: StatItemProps
 
   return (
     <div 
-      ref={ref} 
-      className="flex flex-col items-center text-center p-6 md:p-8 group transition-all duration-500 hover:bg-primary/5 rounded-lg" 
+      ref={ref as any}
+      className={`flex flex-col items-center text-center p-6 md:p-8 group transition-all duration-700 hover:bg-primary/5 rounded-2xl reveal-on-scroll ${isVisible ? 'visible' : ''} stagger-${index + 1}`}
       data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`}
     >
-      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 backdrop-blur-sm border border-primary/10 flex items-center justify-center mb-4 transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20">
-        <Icon className="h-8 w-8 text-primary transition-transform duration-500 group-hover:scale-110" />
+      <div className="relative w-18 h-18 mb-4">
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 blur-xl opacity-0 group-hover:opacity-100 transition-all duration-500" />
+        <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/15 to-primary/5 backdrop-blur-sm border border-primary/10 flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 group-hover:shadow-lg group-hover:shadow-primary/20">
+          <Icon className="h-8 w-8 text-primary transition-all duration-500 group-hover:scale-110" />
+        </div>
       </div>
-      <div className="font-display text-3xl md:text-4xl font-bold text-foreground mb-1 transition-all duration-300">
-        {count}{suffix}
+      <div className="font-display text-4xl md:text-5xl font-bold text-foreground mb-2 transition-all duration-300 group-hover:text-primary">
+        <span className="tabular-nums">{count}</span>{suffix}
       </div>
-      <div className="text-sm text-muted-foreground font-medium">{label}</div>
+      <div className="text-sm text-muted-foreground font-medium tracking-wide">{label}</div>
     </div>
   );
 }
@@ -74,12 +65,14 @@ export default function StatsBar() {
   ];
 
   return (
-    <section className="relative bg-card/50 backdrop-blur-md border-y border-border/50" data-testid="section-stats">
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5" />
+    <section className="relative py-8 bg-card/30 backdrop-blur-xl border-y border-border/30" data-testid="section-stats">
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-blue-500/5" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+      
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           {stats.map((stat, i) => (
-            <StatItem key={stat.label} {...stat} delay={i * 200} />
+            <StatItem key={stat.label} {...stat} delay={i * 150} index={i} />
           ))}
         </div>
       </div>

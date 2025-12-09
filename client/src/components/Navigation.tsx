@@ -25,6 +25,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,9 +39,9 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-black/5"
+          ? "bg-background/70 backdrop-blur-2xl border-b border-border/30 shadow-lg shadow-black/5"
           : "bg-transparent"
       }`}
       data-testid="navigation-header"
@@ -51,50 +52,60 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
             <img
               src={isScrolled ? logoImage : logoWhite}
               alt="Bravo Contracting"
-              className="h-10 lg:h-12 w-auto transition-all duration-500"
+              className="h-10 lg:h-12 w-auto transition-all duration-700 hover:scale-105"
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1" data-testid="nav-desktop">
+          <nav className="hidden lg:flex items-center gap-1 relative" data-testid="nav-desktop">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href}>
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={`font-medium transition-all duration-300 ${
+                  onMouseEnter={() => setHoveredNav(item.href)}
+                  onMouseLeave={() => setHoveredNav(null)}
+                  className={`relative font-medium transition-all duration-300 overflow-hidden ${
                     isActive(item.href)
-                      ? "text-primary bg-primary/10"
+                      ? "text-primary"
                       : isScrolled
-                      ? "text-foreground hover:text-primary hover:bg-primary/5"
-                      : "text-white/80 hover:text-white hover:bg-white/10"
+                      ? "text-foreground hover:text-primary"
+                      : "text-white/80 hover:text-white"
                   }`}
                   data-testid={`link-nav-${item.label.toLowerCase()}`}
                 >
-                  {item.label}
+                  <span className="relative z-10">{item.label}</span>
+                  {(isActive(item.href) || hoveredNav === item.href) && (
+                    <span 
+                      className="absolute inset-0 bg-primary/10 rounded-md animate-scale-in"
+                      style={{ animationDuration: '0.2s' }}
+                    />
+                  )}
                 </Button>
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Button
               variant="ghost"
               size="icon"
               onClick={onToggleTheme}
-              className={`transition-all duration-300 ${isScrolled ? "hover:bg-primary/10" : "text-white hover:bg-white/10"}`}
+              className={`relative transition-all duration-500 overflow-hidden ${isScrolled ? "hover:bg-primary/10" : "text-white hover:bg-white/10"}`}
               data-testid="button-theme-toggle"
             >
-              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              <div className="relative transition-transform duration-500" style={{ transform: isDark ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+                {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              </div>
             </Button>
 
             <a href="tel:920003552" className="hidden md:block">
               <Button
                 variant={isScrolled ? "default" : "outline"}
                 size="sm"
-                className={`transition-all duration-300 ${!isScrolled ? "glass border-white/20 text-white hover:bg-white/20" : ""}`}
+                className={`relative overflow-hidden group transition-all duration-500 ${!isScrolled ? "glass border-white/20 text-white hover:bg-white/20" : "hover:shadow-lg hover:shadow-primary/20"}`}
                 data-testid="button-call"
               >
-                <Phone className="h-4 w-4 mr-2" />
+                <Phone className="h-4 w-4 mr-2 transition-transform group-hover:rotate-12" />
                 920003552
               </Button>
             </a>
@@ -110,18 +121,18 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-80 bg-sidebar/95 backdrop-blur-xl border-l-white/10">
+              <SheetContent side="right" className="w-80 bg-sidebar/95 backdrop-blur-2xl border-l-white/10">
                 <div className="flex flex-col gap-6 pt-8">
                   <img src={logoWhite} alt="Bravo" className="h-10 w-auto" />
                   <nav className="flex flex-col gap-2">
-                    {navItems.map((item) => (
+                    {navItems.map((item, index) => (
                       <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)}>
                         <Button
                           variant="ghost"
-                          className={`w-full justify-start text-lg transition-all duration-300 ${
+                          className={`w-full justify-start text-lg transition-all duration-500 stagger-${index + 1} ${
                             isActive(item.href)
                               ? "bg-white/10 text-white"
-                              : "text-sidebar-foreground/80 hover:text-white hover:bg-white/5"
+                              : "text-sidebar-foreground/70 hover:text-white hover:bg-white/5"
                           }`}
                           data-testid={`link-mobile-${item.label.toLowerCase()}`}
                         >
@@ -130,10 +141,10 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                       </Link>
                     ))}
                   </nav>
-                  <div className="pt-4 border-t border-sidebar-border/50">
+                  <div className="pt-4 border-t border-sidebar-border/30">
                     <a href="tel:920003552">
-                      <Button variant="default" className="w-full">
-                        <Phone className="h-4 w-4 mr-2" />
+                      <Button variant="default" className="w-full group">
+                        <Phone className="h-4 w-4 mr-2 transition-transform group-hover:rotate-12" />
                         Call Now: 920003552
                       </Button>
                     </a>

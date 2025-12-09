@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import { Link } from "wouter";
+import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
 
 import constructionImage from "@assets/generated_images/construction_equipment_action_shot.png";
 import electricalImage from "@assets/generated_images/electrical_panel_installation.png";
@@ -10,7 +11,6 @@ import landscapingImage from "@assets/generated_images/landscaping_project_showc
 import sportsImage from "@assets/generated_images/sports_facility_maintenance.png";
 import hvacImage from "@assets/generated_images/hvac_installation_project.png";
 
-// todo: remove mock functionality
 const projects = [
   {
     id: 1,
@@ -75,6 +75,8 @@ interface ProjectsSectionProps {
 
 export default function ProjectsSection({ showFilters = false, limit }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState("all");
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
+  const { ref: parallaxRef, offset } = useParallax(0.08);
   
   const filteredProjects = projects.filter(
     (p) => activeFilter === "all" || p.type === activeFilter
@@ -83,14 +85,29 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
   const displayProjects = limit ? filteredProjects.slice(0, limit) : filteredProjects;
 
   return (
-    <section className="py-16 md:py-24 bg-muted/30" data-testid="section-projects">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="text-center mb-12 md:mb-16">
-          <span className="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-3">
+    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-muted/20 relative overflow-hidden" data-testid="section-projects">
+      <div 
+        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent"
+      />
+      <div 
+        className="absolute top-1/3 -left-32 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px]"
+        style={{ transform: `translateY(${offset * 0.2}px)` }}
+      />
+      <div 
+        className="absolute bottom-1/3 -right-32 w-[500px] h-[500px] rounded-full bg-blue-500/5 blur-[120px]"
+        style={{ transform: `translateY(${offset * -0.15}px)` }}
+      />
+      
+      <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
+        <div 
+          ref={titleRef as any}
+          className={`text-center mb-16 md:mb-20 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
+        >
+          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
             Our Portfolio
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Featured Projects
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
+            Featured <span className="text-gradient">Projects</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Excellence delivered across government and private sectors
@@ -98,7 +115,7 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
         </div>
 
         {showFilters && (
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
             {[
               { key: "all", label: "All Projects" },
               { key: "government", label: "Government" },
@@ -109,6 +126,11 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
                 variant={activeFilter === filter.key ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveFilter(filter.key)}
+                className={`transition-all duration-500 ${
+                  activeFilter !== filter.key 
+                    ? "bg-card/30 backdrop-blur-xl border-border/30 hover:bg-card/60 hover:border-primary/30" 
+                    : "shadow-lg shadow-primary/20"
+                }`}
                 data-testid={`button-filter-${filter.key}`}
               >
                 {filter.label}
@@ -118,21 +140,27 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {displayProjects.map((project) => (
+          {displayProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
               {...project}
+              index={index}
               onClick={() => console.log(`Project clicked: ${project.title}`)}
             />
           ))}
         </div>
 
         {limit && (
-          <div className="text-center mt-12">
+          <div className="text-center mt-14">
             <Link href="/projects">
-              <Button size="lg" variant="outline" data-testid="button-view-all-projects">
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="group glass border-border/50 hover:border-primary/50 hover:bg-primary/5 transition-all duration-500"
+                data-testid="button-view-all-projects"
+              >
                 View All Projects
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>
           </div>
