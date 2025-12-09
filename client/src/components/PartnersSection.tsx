@@ -1,19 +1,21 @@
 import { useScrollAnimation, useParallax, useMousePosition } from "@/hooks/use-scroll-animation";
 import { Handshake, Globe, Building2, Factory, Landmark, Truck } from "lucide-react";
-
-const partners = [
-  { icon: Building2, name: "Saudi Aramco" },
-  { icon: Landmark, name: "SABIC" },
-  { icon: Factory, name: "Ma'aden" },
-  { icon: Globe, name: "NEOM" },
-  { icon: Truck, name: "Saudi Railways" },
-  { icon: Handshake, name: "Red Sea Global" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function PartnersSection() {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.06);
   const mouse = useMousePosition();
+  const { language } = useLanguage();
+
+  const partners = [
+    { icon: Building2, name: language === "ar" ? "أرامكو السعودية" : "Saudi Aramco" },
+    { icon: Landmark, name: language === "ar" ? "سابك" : "SABIC" },
+    { icon: Factory, name: language === "ar" ? "معادن" : "Ma'aden" },
+    { icon: Globe, name: language === "ar" ? "نيوم" : "NEOM" },
+    { icon: Truck, name: language === "ar" ? "الخطوط الحديدية السعودية" : "Saudi Railways" },
+    { icon: Handshake, name: language === "ar" ? "البحر الأحمر العالمية" : "Red Sea Global" },
+  ];
 
   return (
     <section ref={parallaxRef as any} className="py-16 md:py-24 bg-gradient-to-br from-primary via-primary to-blue-600 relative overflow-hidden" data-testid="section-partners">
@@ -29,10 +31,10 @@ export default function PartnersSection() {
           className={`text-center mb-12 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-white/70 font-semibold text-sm uppercase tracking-widest mb-4">
-            Strategic Partnerships
+            {language === "ar" ? "شراكات استراتيجية" : "Strategic Partnerships"}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Working With Industry Leaders
+            {language === "ar" ? "نعمل مع قادة الصناعة" : "Working With Industry Leaders"}
           </h2>
         </div>
 

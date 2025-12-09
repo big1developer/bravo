@@ -13,7 +13,7 @@ interface NavigationProps {
 }
 
 export default function Navigation({ isDark = false, onToggleTheme }: NavigationProps) {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, t, isRTL } = useLanguage();
   
   const navItems = [
     { label: t("nav.home"), href: "/" },
@@ -120,7 +120,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                 className={`relative overflow-hidden group transition-all duration-500 ${(!isScrolled && isHomePage) ? "glass border-white/30 text-white hover:bg-white/20" : "hover:shadow-lg hover:shadow-primary/20"}`}
                 data-testid="button-call"
               >
-                <Phone className="h-4 w-4 mr-2 transition-transform group-hover:rotate-12" />
+                <Phone className={`h-4 w-4 transition-transform group-hover:rotate-12 ${isRTL ? 'ml-2' : 'mr-2'}`} />
                 920003552
               </Button>
             </a>
@@ -168,8 +168,8 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                     </Button>
                     <a href="tel:920003552">
                       <Button variant="default" className="w-full group">
-                        <Phone className="h-4 w-4 mr-2 transition-transform group-hover:rotate-12" />
-                        Call Now: 920003552
+                        <Phone className={`h-4 w-4 transition-transform group-hover:rotate-12 ${isRTL ? 'ml-2' : 'mr-2'}`} />
+                        {language === "ar" ? "اتصل: 920003552" : "Call Now: 920003552"}
                       </Button>
                     </a>
                   </div>
