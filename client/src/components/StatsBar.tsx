@@ -49,11 +49,15 @@ function StatItem({ icon: Icon, value, suffix, label, delay = 0 }: StatItemProps
   }, [isVisible, value, delay]);
 
   return (
-    <div ref={ref} className="flex flex-col items-center text-center p-6" data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`}>
-      <div className="w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center mb-4">
-        <Icon className="h-7 w-7 text-accent" />
+    <div 
+      ref={ref} 
+      className="flex flex-col items-center text-center p-6 md:p-8 group transition-all duration-500 hover:bg-primary/5 rounded-lg" 
+      data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`}
+    >
+      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/5 backdrop-blur-sm border border-primary/10 flex items-center justify-center mb-4 transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20">
+        <Icon className="h-8 w-8 text-primary transition-transform duration-500 group-hover:scale-110" />
       </div>
-      <div className="font-display text-3xl md:text-4xl font-bold text-foreground mb-1">
+      <div className="font-display text-3xl md:text-4xl font-bold text-foreground mb-1 transition-all duration-300">
         {count}{suffix}
       </div>
       <div className="text-sm text-muted-foreground font-medium">{label}</div>
@@ -70,9 +74,10 @@ export default function StatsBar() {
   ];
 
   return (
-    <section className="bg-card border-y border-border" data-testid="section-stats">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-border">
+    <section className="relative bg-card/50 backdrop-blur-md border-y border-border/50" data-testid="section-stats">
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5" />
+      <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           {stats.map((stat, i) => (
             <StatItem key={stat.label} {...stat} delay={i * 200} />
           ))}

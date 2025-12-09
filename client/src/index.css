@@ -18,11 +18,11 @@
   --sidebar: 210 50% 20%;
   --sidebar-foreground: 210 20% 98%;
   --sidebar-border: 210 45% 25%;
-  --sidebar-primary: 25 95% 53%;
+  --sidebar-primary: 210 70% 45%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 210 45% 28%;
   --sidebar-accent-foreground: 210 20% 98%;
-  --sidebar-ring: 25 95% 53%;
+  --sidebar-ring: 210 70% 45%;
   --popover: 0 0% 100%;
   --popover-foreground: 210 50% 15%;
   --popover-border: 210 20% 90%;
@@ -32,7 +32,7 @@
   --secondary-foreground: 210 50% 20%;
   --muted: 210 15% 94%;
   --muted-foreground: 210 15% 40%;
-  --accent: 25 95% 53%;
+  --accent: 210 60% 50%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 20% 98%;
@@ -102,11 +102,11 @@
   --sidebar: 210 50% 10%;
   --sidebar-foreground: 210 20% 95%;
   --sidebar-border: 210 40% 15%;
-  --sidebar-primary: 25 95% 55%;
+  --sidebar-primary: 210 70% 55%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 210 40% 18%;
   --sidebar-accent-foreground: 210 20% 95%;
-  --sidebar-ring: 25 95% 55%;
+  --sidebar-ring: 210 70% 55%;
   --popover: 210 45% 14%;
   --popover-foreground: 210 20% 95%;
   --popover-border: 210 30% 20%;
@@ -116,7 +116,7 @@
   --secondary-foreground: 210 20% 92%;
   --muted: 210 25% 16%;
   --muted-foreground: 210 15% 60%;
-  --accent: 25 95% 55%;
+  --accent: 210 60% 55%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 72% 48%;
   --destructive-foreground: 0 15% 98%;
@@ -172,6 +172,72 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-lg;
+  }
+  
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+  
+  .glass-card {
+    @apply bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/30 dark:border-white/10 shadow-xl;
+  }
+  
+  .glass-hover {
+    @apply transition-all duration-500 hover:bg-white/20 hover:border-white/30;
+  }
+  
+  .animate-in {
+    animation: animate-in 0.6s ease-out forwards;
+  }
+  
+  .animate-in-delay-1 {
+    animation: animate-in 0.6s ease-out 0.1s forwards;
+    opacity: 0;
+  }
+  
+  .animate-in-delay-2 {
+    animation: animate-in 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+  
+  .animate-in-delay-3 {
+    animation: animate-in 0.6s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+}
+
+@keyframes animate-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.5);
   }
 }
 

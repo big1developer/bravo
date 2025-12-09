@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Phone, Mail, MapPin, Clock, Send, Building } from "lucide-react";
+import { Phone, MapPin, Clock, Send, Building } from "lucide-react";
 
 export default function ContactSection() {
   const { toast } = useToast();
@@ -42,10 +42,14 @@ export default function ContactSection() {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-muted/30" data-testid="section-contact">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    <section className="py-16 md:py-24 bg-muted/30 relative overflow-hidden" data-testid="section-contact">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-blue-500/5" />
+      <div className="absolute top-1/4 -left-32 w-64 h-64 rounded-full bg-primary/5 blur-3xl" />
+      <div className="absolute bottom-1/4 -right-32 w-64 h-64 rounded-full bg-blue-500/5 blur-3xl" />
+      
+      <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
         <div className="text-center mb-12">
-          <span className="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-3">
+          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
             Get In Touch
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
@@ -58,26 +62,33 @@ export default function ContactSection() {
 
         <div className="grid lg:grid-cols-5 gap-8">
           <div className="lg:col-span-2 space-y-6">
-            <Card className="p-6 bg-primary text-primary-foreground">
-              <Building className="h-10 w-10 mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Bravo Contracting</h3>
-              <p className="opacity-80 text-sm">
-                A Saudi company with more than 30 years of leadership in maintenance, operation, and contracting services.
-              </p>
+            <Card className="p-6 bg-gradient-to-br from-primary via-primary to-blue-600 text-primary-foreground overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent" />
+              <div className="relative">
+                <Building className="h-10 w-10 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">Bravo Contracting</h3>
+                <p className="opacity-80 text-sm">
+                  A Saudi company with more than 30 years of leadership in maintenance, operation, and contracting services.
+                </p>
+              </div>
             </Card>
 
             <div className="space-y-4">
-              {contactInfo.map((item) => (
-                <Card key={item.label} className="p-4 flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
-                    <item.icon className="h-5 w-5 text-accent" />
+              {contactInfo.map((item, index) => (
+                <Card 
+                  key={item.label} 
+                  className="p-4 flex items-start gap-4 bg-card/50 backdrop-blur-sm border-border/50 hover:bg-card hover:shadow-lg hover:shadow-primary/5 transition-all duration-500 group"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/10 flex items-center justify-center flex-shrink-0 transition-all duration-500 group-hover:scale-110">
+                    <item.icon className="h-5 w-5 text-primary" />
                   </div>
                   <div>
                     <span className="text-sm text-muted-foreground">{item.label}</span>
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="block font-medium text-foreground hover:text-primary transition-colors"
+                        className="block font-medium text-foreground hover:text-primary transition-colors duration-300"
                         data-testid={`link-contact-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                       >
                         {item.value}
@@ -91,7 +102,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <Card className="lg:col-span-3 p-6 md:p-8">
+          <Card className="lg:col-span-3 p-6 md:p-8 bg-card/50 backdrop-blur-sm border-border/50">
             <h3 className="text-xl font-semibold mb-6">Send Us a Message</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-4">
@@ -103,6 +114,7 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
+                    className="bg-background/50 backdrop-blur-sm border-border/50 focus:border-primary/50 transition-all duration-300"
                     data-testid="input-contact-name"
                   />
                 </div>
@@ -115,6 +127,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
+                    className="bg-background/50 backdrop-blur-sm border-border/50 focus:border-primary/50 transition-all duration-300"
                     data-testid="input-contact-email"
                   />
                 </div>
@@ -129,6 +142,7 @@ export default function ContactSection() {
                     placeholder="+966 5XX XXX XXXX"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="bg-background/50 backdrop-blur-sm border-border/50 focus:border-primary/50 transition-all duration-300"
                     data-testid="input-contact-phone"
                   />
                 </div>
@@ -140,6 +154,7 @@ export default function ContactSection() {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     required
+                    className="bg-background/50 backdrop-blur-sm border-border/50 focus:border-primary/50 transition-all duration-300"
                     data-testid="input-contact-subject"
                   />
                 </div>
@@ -154,6 +169,7 @@ export default function ContactSection() {
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={5}
                   required
+                  className="bg-background/50 backdrop-blur-sm border-border/50 focus:border-primary/50 transition-all duration-300"
                   data-testid="input-contact-message"
                 />
               </div>
@@ -161,7 +177,7 @@ export default function ContactSection() {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/20"
                 disabled={isSubmitting}
                 data-testid="button-send-message"
               >

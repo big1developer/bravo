@@ -18,10 +18,12 @@ const clients = [
 
 export default function ClientsSection() {
   return (
-    <section className="py-16 md:py-24 bg-muted/30" data-testid="section-clients">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    <section className="py-16 md:py-24 bg-muted/30 relative overflow-hidden" data-testid="section-clients">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+      
+      <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
         <div className="text-center mb-12">
-          <span className="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-3">
+          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
             Trusted By
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
@@ -33,16 +35,17 @@ export default function ClientsSection() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
-          {clients.map((client) => (
+          {clients.map((client, index) => (
             <div
               key={client.id}
-              className="group flex flex-col items-center justify-center p-6 rounded-lg bg-card border border-border hover:border-accent/50 transition-all cursor-pointer"
+              className="group flex flex-col items-center justify-center p-6 rounded-xl bg-card/30 backdrop-blur-sm border border-border/30 hover:bg-card hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all duration-500 cursor-pointer hover:-translate-y-1"
+              style={{ animationDelay: `${index * 50}ms` }}
               data-testid={`client-${client.id}`}
             >
-              <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-3 transition-all group-hover:bg-accent/10 group-hover:scale-110">
-                <client.icon className="h-8 w-8 text-muted-foreground group-hover:text-accent transition-colors" />
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-muted to-muted/50 backdrop-blur-sm border border-border/50 flex items-center justify-center mb-3 transition-all duration-500 group-hover:scale-110 group-hover:bg-primary/10 group-hover:border-primary/20">
+                <client.icon className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-all duration-500" />
               </div>
-              <span className="text-xs text-center text-muted-foreground group-hover:text-foreground transition-colors font-medium">
+              <span className="text-xs text-center text-muted-foreground group-hover:text-foreground transition-colors duration-300 font-medium">
                 {client.name}
               </span>
             </div>

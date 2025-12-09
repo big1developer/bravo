@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X, Phone, Moon, Sun } from "lucide-react";
+import { Menu, Phone, Moon, Sun } from "lucide-react";
 import logoImage from "@assets/logo_1765256619359.png";
 import logoWhite from "@assets/logo-white_1765256619360.png";
 
@@ -38,9 +38,9 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
+          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-black/5"
           : "bg-transparent"
       }`}
       data-testid="navigation-header"
@@ -51,7 +51,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
             <img
               src={isScrolled ? logoImage : logoWhite}
               alt="Bravo Contracting"
-              className="h-10 lg:h-12 w-auto transition-opacity duration-300"
+              className="h-10 lg:h-12 w-auto transition-all duration-500"
             />
           </Link>
 
@@ -61,12 +61,12 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={`font-medium transition-colors ${
+                  className={`font-medium transition-all duration-300 ${
                     isActive(item.href)
-                      ? "text-accent"
+                      ? "text-primary bg-primary/10"
                       : isScrolled
-                      ? "text-foreground"
-                      : "text-white/90 hover:text-white"
+                      ? "text-foreground hover:text-primary hover:bg-primary/5"
+                      : "text-white/80 hover:text-white hover:bg-white/10"
                   }`}
                   data-testid={`link-nav-${item.label.toLowerCase()}`}
                 >
@@ -81,7 +81,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
               variant="ghost"
               size="icon"
               onClick={onToggleTheme}
-              className={isScrolled ? "" : "text-white"}
+              className={`transition-all duration-300 ${isScrolled ? "hover:bg-primary/10" : "text-white hover:bg-white/10"}`}
               data-testid="button-theme-toggle"
             >
               {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
@@ -91,7 +91,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
               <Button
                 variant={isScrolled ? "default" : "outline"}
                 size="sm"
-                className={!isScrolled ? "border-white/30 text-white bg-white/10 backdrop-blur-sm" : ""}
+                className={`transition-all duration-300 ${!isScrolled ? "glass border-white/20 text-white hover:bg-white/20" : ""}`}
                 data-testid="button-call"
               >
                 <Phone className="h-4 w-4 mr-2" />
@@ -104,13 +104,13 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                 <Button
                   variant="ghost"
                   size="icon"
-                  className={isScrolled ? "" : "text-white"}
+                  className={`transition-all duration-300 ${isScrolled ? "" : "text-white hover:bg-white/10"}`}
                   data-testid="button-mobile-menu"
                 >
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-80 bg-sidebar">
+              <SheetContent side="right" className="w-80 bg-sidebar/95 backdrop-blur-xl border-l-white/10">
                 <div className="flex flex-col gap-6 pt-8">
                   <img src={logoWhite} alt="Bravo" className="h-10 w-auto" />
                   <nav className="flex flex-col gap-2">
@@ -118,10 +118,10 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                       <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)}>
                         <Button
                           variant="ghost"
-                          className={`w-full justify-start text-lg ${
+                          className={`w-full justify-start text-lg transition-all duration-300 ${
                             isActive(item.href)
-                              ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                              : "text-sidebar-foreground"
+                              ? "bg-white/10 text-white"
+                              : "text-sidebar-foreground/80 hover:text-white hover:bg-white/5"
                           }`}
                           data-testid={`link-mobile-${item.label.toLowerCase()}`}
                         >
@@ -130,9 +130,9 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                       </Link>
                     ))}
                   </nav>
-                  <div className="pt-4 border-t border-sidebar-border">
+                  <div className="pt-4 border-t border-sidebar-border/50">
                     <a href="tel:920003552">
-                      <Button variant="default" className="w-full bg-accent text-accent-foreground">
+                      <Button variant="default" className="w-full">
                         <Phone className="h-4 w-4 mr-2" />
                         Call Now: 920003552
                       </Button>

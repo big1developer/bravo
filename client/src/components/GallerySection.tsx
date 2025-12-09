@@ -54,10 +54,13 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
   };
 
   return (
-    <section className="py-16 md:py-24 bg-background" data-testid="section-gallery">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    <section className="py-16 md:py-24 bg-background relative overflow-hidden" data-testid="section-gallery">
+      <div className="absolute top-1/4 -right-32 w-64 h-64 rounded-full bg-primary/5 blur-3xl" />
+      <div className="absolute bottom-1/4 -left-32 w-64 h-64 rounded-full bg-blue-500/5 blur-3xl" />
+      
+      <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
         <div className="text-center mb-12">
-          <span className="inline-block text-accent font-semibold text-sm uppercase tracking-wider mb-3">
+          <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
             Our Work
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
@@ -76,6 +79,7 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
                 variant={activeFilter === cat.key ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveFilter(cat.key)}
+                className={`transition-all duration-300 ${activeFilter !== cat.key ? "bg-card/50 backdrop-blur-sm border-border/50 hover:bg-card" : ""}`}
                 data-testid={`button-gallery-filter-${cat.key}`}
               >
                 {cat.label}
@@ -88,7 +92,7 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
           {filteredImages.map((image, index) => (
             <div
               key={image.id}
-              className={`group relative overflow-hidden rounded-lg cursor-pointer ${
+              className={`group relative overflow-hidden rounded-xl cursor-pointer transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/10 ${
                 index === 0 ? "md:col-span-2 md:row-span-2" : ""
               }`}
               onClick={() => setSelectedImage(image.id)}
@@ -98,44 +102,46 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
                 <img
                   src={image.src}
                   alt={image.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                <span className="text-white font-medium">{image.title}</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-4 md:p-6">
+                <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <span className="text-white font-semibold text-lg">{image.title}</span>
+                </div>
               </div>
-              <div className="absolute inset-0 border-4 border-transparent group-hover:border-accent/50 transition-colors rounded-lg" />
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-white/20 transition-all duration-500 rounded-xl" />
             </div>
           ))}
         </div>
       </div>
 
       <Dialog open={selectedImage !== null} onOpenChange={() => setSelectedImage(null)}>
-        <DialogContent className="max-w-4xl p-0 bg-black/95 border-none">
+        <DialogContent className="max-w-5xl p-0 bg-black/95 backdrop-blur-xl border-white/10">
           <DialogTitle className="sr-only">Gallery Image View</DialogTitle>
           <button
             onClick={() => setSelectedImage(null)}
-            className="absolute top-4 right-4 z-50 text-white/80 hover:text-white"
+            className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
             data-testid="button-close-lightbox"
           >
-            <X className="h-6 w-6" />
+            <X className="h-5 w-5" />
           </button>
           
           {selectedImage !== null && (
             <>
               <button
                 onClick={() => navigateImage("prev")}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-50 text-white/80 hover:text-white"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
                 data-testid="button-prev-image"
               >
-                <ChevronLeft className="h-10 w-10" />
+                <ChevronLeft className="h-6 w-6" />
               </button>
               <button
                 onClick={() => navigateImage("next")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-50 text-white/80 hover:text-white"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300"
                 data-testid="button-next-image"
               >
-                <ChevronRight className="h-10 w-10" />
+                <ChevronRight className="h-6 w-6" />
               </button>
               
               <img
