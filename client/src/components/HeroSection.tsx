@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { useMousePosition } from "@/hooks/use-scroll-animation";
+import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@assets/3_1765259068712.jpg";
 
 interface HeroSectionProps {
@@ -11,6 +12,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onExploreServices, onViewProjects, onContact }: HeroSectionProps) {
   const mouse = useMousePosition();
+  const { t, isRTL } = useLanguage();
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden" data-testid="section-hero">
@@ -71,7 +73,7 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
               <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
               <span className="relative block w-2.5 h-2.5 rounded-full bg-emerald-400" />
             </span>
-            <span className="text-white/90 text-sm font-medium tracking-wide">Established 1991 — 30+ Years of Excellence</span>
+            <span className="text-white/90 text-sm font-medium tracking-wide">{t("hero.tagline")}</span>
           </div>
 
           <h1 
@@ -79,15 +81,13 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
             style={{ animationDelay: "0.2s" }}
             data-testid="text-hero-headline"
           >
-            <span className="animate-slide-up inline-block">Your Partner in Power,</span>
-            <br />
-            <span className="animate-slide-up inline-block" style={{ animationDelay: "0.3s" }}>Excellence, and</span>
+            <span className="animate-slide-up inline-block">{t("hero.title")}</span>
             <br />
             <span 
               className="animate-slide-up inline-block text-gradient bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 animate-gradient"
-              style={{ animationDelay: "0.4s" }}
+              style={{ animationDelay: "0.3s" }}
             >
-              Integrated Solutions
+              {t("hero.titleHighlight")}
             </span>
           </h1>
 
@@ -96,10 +96,10 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
             style={{ animationDelay: "0.5s" }}
             data-testid="text-hero-subheadline"
           >
-            A Saudi company with more than 30 years of leadership in maintenance, operation, contracting, and specialized technical services.
+            {t("hero.subtitle")}
           </p>
 
-          <div className="flex flex-wrap gap-4 animate-slide-up" style={{ animationDelay: "0.6s" }}>
+          <div className={`flex flex-wrap gap-4 animate-slide-up ${isRTL ? 'flex-row-reverse' : ''}`} style={{ animationDelay: "0.6s" }}>
             <Button
               size="lg"
               onClick={onExploreServices}
@@ -107,8 +107,8 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
               data-testid="button-explore-services"
             >
               <span className="relative z-10 flex items-center">
-                Explore Services
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                {t("hero.exploreServices")}
+                <ArrowRight className={`h-5 w-5 transition-transform group-hover:translate-x-1 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-blue-100 to-cyan-100 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </Button>
@@ -119,9 +119,9 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
               className="glass border-white/20 text-white hover:bg-white/20 hover:border-white/40 transition-all duration-500 group"
               data-testid="button-view-projects"
             >
-              Our Projects
-              <span className="ml-2 w-6 h-6 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-white/10 transition-all">
-                <ArrowRight className="h-3 w-3" />
+              {t("projects.title")}
+              <span className={`w-6 h-6 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-white/10 transition-all ${isRTL ? 'mr-2' : 'ml-2'}`}>
+                <ArrowRight className={`h-3 w-3 ${isRTL ? 'rotate-180' : ''}`} />
               </span>
             </Button>
             <Button
@@ -131,18 +131,18 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
               className="text-white/70 hover:text-white hover:bg-white/10 transition-all duration-500 group"
               data-testid="button-contact"
             >
-              <span className="relative mr-2">
+              <span className={`relative ${isRTL ? 'ml-2' : 'mr-2'}`}>
                 <span className="absolute inset-0 rounded-full bg-white/20 scale-150 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-500" />
                 <Play className="relative h-5 w-5" />
               </span>
-              Contact Us
+              {t("hero.contactUs")}
             </Button>
           </div>
         </div>
       </div>
 
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-slide-up" style={{ animationDelay: "0.8s" }}>
-        <span className="text-white/40 text-xs tracking-widest uppercase">Scroll to explore</span>
+        <span className="text-white/40 text-xs tracking-widest uppercase">{t("hero.scrollDown")}</span>
         <div className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-1.5">
           <div className="w-1 h-2 bg-white/60 rounded-full animate-bounce" />
         </div>

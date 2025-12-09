@@ -12,22 +12,22 @@ interface NavigationProps {
   onToggleTheme?: () => void;
 }
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Sectors", href: "/sectors" },
-  { label: "Projects", href: "/projects" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Careers", href: "/careers" },
-  { label: "Contact", href: "/contact" },
-];
-
 export default function Navigation({ isDark = false, onToggleTheme }: NavigationProps) {
+  const { language, setLanguage, t } = useLanguage();
+  
+  const navItems = [
+    { label: t("nav.home"), href: "/" },
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.sectors"), href: "/sectors" },
+    { label: t("nav.projects"), href: "/projects" },
+    { label: t("nav.gallery"), href: "/gallery" },
+    { label: t("nav.careers"), href: "/careers" },
+    { label: t("nav.contact"), href: "/contact" },
+  ];
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
-  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {

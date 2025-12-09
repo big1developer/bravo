@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation, useParallax, useMousePosition } from "@/hooks/use-scroll-animation";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { 
   Building2, Settings, Wrench, Zap, Shield, ArrowRight, CheckCircle,
   Users, Clock, Award, Target, Briefcase, HardHat, Lightbulb,
@@ -11,111 +12,6 @@ import {
 import { Link } from "wouter";
 import heroImage from "@assets/3_1765259068712.jpg";
 
-const sectors = [
-  {
-    id: "contracting",
-    icon: Building2,
-    title: "Contracting Sector",
-    shortDesc: "General contracting, construction, finishing, restoration, infrastructure, and roads.",
-    fullDesc: "Our Contracting Sector delivers comprehensive construction and infrastructure solutions. From ground-up development to complex restoration projects, we bring technical expertise and precision to every build.",
-    services: [
-      "General Construction & Building",
-      "Infrastructure Development",
-      "Road & Highway Construction",
-      "Finishing & Interior Works",
-      "Restoration & Renovation",
-      "Structural Engineering"
-    ],
-    stats: { projects: "200+", value: "SAR 2B+", team: "800+" },
-    clients: ["Ministry of Housing", "NEOM", "Red Sea Global"]
-  },
-  {
-    id: "facilities",
-    icon: Settings,
-    title: "Facilities Management",
-    shortDesc: "Global-standard operational models and FM strategies for optimal building performance.",
-    fullDesc: "Our Facilities Management division provides world-class operational models that maximize building performance, reduce costs, and ensure seamless day-to-day operations for complex facilities.",
-    services: [
-      "Integrated FM Solutions",
-      "Building Operations Management",
-      "Space & Asset Management",
-      "Energy Management",
-      "Cleaning & Housekeeping",
-      "Help Desk & Support Services"
-    ],
-    stats: { sqm: "5M+", buildings: "150+", team: "1200+" },
-    clients: ["Princess Noura University", "King Saud University", "KAIA Airport"]
-  },
-  {
-    id: "maintenance",
-    icon: Wrench,
-    title: "Maintenance & Operation",
-    shortDesc: "Electrical, mechanical, civil, agriculture, landscaping, and pest control services.",
-    fullDesc: "Our Maintenance & Operation sector ensures your facilities run at peak efficiency through preventive and corrective maintenance programs covering all technical disciplines.",
-    services: [
-      "Electrical Systems Maintenance",
-      "Mechanical & HVAC Services",
-      "Civil Works & Repairs",
-      "Landscaping & Agriculture",
-      "Plumbing & Water Systems",
-      "Pest Control Services"
-    ],
-    stats: { contracts: "100+", uptime: "99.9%", response: "<2hrs" },
-    clients: ["Ministry of Interior", "Saudi Aramco", "SABIC"]
-  },
-  {
-    id: "specialized",
-    icon: Zap,
-    title: "Specialized Projects",
-    shortDesc: "High-technical projects: central A/C, power stations, electricity distribution rooms.",
-    fullDesc: "Our Specialized Projects division handles technically complex installations requiring expert engineering and precision execution, from power infrastructure to advanced climate control systems.",
-    services: [
-      "Central A/C Systems",
-      "Power Station Installation",
-      "Electrical Distribution",
-      "Generator Systems",
-      "Water Treatment Plants",
-      "Industrial Equipment"
-    ],
-    stats: { mw: "500+", installations: "300+", team: "400+" },
-    clients: ["Saudi Electricity Company", "Ma'aden", "SWCC"]
-  },
-  {
-    id: "security",
-    icon: Shield,
-    title: "Private Security",
-    shortDesc: "Professional manpower and innovative security methods for complete protection.",
-    fullDesc: "Our Private Security sector provides comprehensive protection services with trained personnel, advanced surveillance systems, and integrated security solutions for high-value assets.",
-    services: [
-      "Manned Guarding Services",
-      "CCTV & Surveillance",
-      "Access Control Systems",
-      "Event Security",
-      "VIP Protection",
-      "Security Consulting"
-    ],
-    stats: { guards: "500+", sites: "80+", cameras: "2000+" },
-    clients: ["King Fahd Military City", "Government Facilities", "Corporate Offices"]
-  },
-];
-
-const clientTypes = [
-  { icon: Building, label: "Government", count: "50+" },
-  { icon: GraduationCap, label: "Education", count: "30+" },
-  { icon: Hospital, label: "Healthcare", count: "25+" },
-  { icon: Factory, label: "Industrial", count: "40+" },
-  { icon: Plane, label: "Aviation", count: "10+" },
-  { icon: Home, label: "Residential", count: "100+" },
-];
-
-const processSteps = [
-  { step: "01", title: "Consultation", description: "Understanding your specific requirements and objectives" },
-  { step: "02", title: "Assessment", description: "Site evaluation and technical feasibility analysis" },
-  { step: "03", title: "Proposal", description: "Detailed scope, timeline, and cost estimation" },
-  { step: "04", title: "Execution", description: "Professional implementation with quality control" },
-  { step: "05", title: "Handover", description: "Documentation, training, and ongoing support" },
-];
-
 export default function Sectors() {
   const { ref: heroRef, isVisible: heroVisible } = useScrollAnimation(0.1);
   const { ref: sectorsRef, isVisible: sectorsVisible } = useScrollAnimation(0.2);
@@ -123,6 +19,162 @@ export default function Sectors() {
   const { ref: parallaxRef, offset } = useParallax(0.08);
   const mouse = useMousePosition();
   const [expandedSector, setExpandedSector] = useState<string | null>(null);
+  const { t, isRTL } = useLanguage();
+
+  const sectors = [
+    {
+      id: "contracting",
+      icon: Building2,
+      title: t("sectors.contracting"),
+      shortDesc: t("sectors.contractingDesc"),
+      fullDesc: "Our Contracting Sector delivers comprehensive construction and infrastructure solutions. From ground-up development to complex restoration projects, we bring technical expertise and precision to every build.",
+      fullDescAr: "يقدم قطاع المقاولات لدينا حلول بناء وبنية تحتية شاملة. من التطوير الأساسي إلى مشاريع الترميم المعقدة، نقدم الخبرة الفنية والدقة في كل مشروع.",
+      services: [
+        "General Construction & Building",
+        "Infrastructure Development",
+        "Road & Highway Construction",
+        "Finishing & Interior Works",
+        "Restoration & Renovation",
+        "Structural Engineering"
+      ],
+      servicesAr: [
+        "البناء والإنشاءات العامة",
+        "تطوير البنية التحتية",
+        "بناء الطرق والطرق السريعة",
+        "أعمال التشطيب والديكور",
+        "الترميم والتجديد",
+        "الهندسة الإنشائية"
+      ],
+      stats: { projects: "200+", value: "SAR 2B+", team: "800+" },
+      clients: ["Ministry of Housing", "NEOM", "Red Sea Global"],
+      clientsAr: ["وزارة الإسكان", "نيوم", "البحر الأحمر العالمية"]
+    },
+    {
+      id: "facilities",
+      icon: Settings,
+      title: t("sectors.facilities"),
+      shortDesc: t("sectors.facilitiesDesc"),
+      fullDesc: "Our Facilities Management division provides world-class operational models that maximize building performance, reduce costs, and ensure seamless day-to-day operations for complex facilities.",
+      fullDescAr: "يوفر قسم إدارة المرافق لدينا نماذج تشغيلية عالمية المستوى تعزز أداء المباني وتخفض التكاليف وتضمن عمليات يومية سلسة للمرافق المعقدة.",
+      services: [
+        "Integrated FM Solutions",
+        "Building Operations Management",
+        "Space & Asset Management",
+        "Energy Management",
+        "Cleaning & Housekeeping",
+        "Help Desk & Support Services"
+      ],
+      servicesAr: [
+        "حلول إدارة المرافق المتكاملة",
+        "إدارة عمليات المباني",
+        "إدارة المساحات والأصول",
+        "إدارة الطاقة",
+        "التنظيف والتدبير المنزلي",
+        "خدمات الدعم ومكتب المساعدة"
+      ],
+      stats: { sqm: "5M+", buildings: "150+", team: "1200+" },
+      clients: ["Princess Noura University", "King Saud University", "KAIA Airport"],
+      clientsAr: ["جامعة الأميرة نورة", "جامعة الملك سعود", "مطار الملك عبدالعزيز"]
+    },
+    {
+      id: "maintenance",
+      icon: Wrench,
+      title: t("sectors.maintenance"),
+      shortDesc: t("sectors.maintenanceDesc"),
+      fullDesc: "Our Maintenance & Operation sector ensures your facilities run at peak efficiency through preventive and corrective maintenance programs covering all technical disciplines.",
+      fullDescAr: "يضمن قطاع الصيانة والتشغيل لدينا تشغيل مرافقك بأعلى كفاءة من خلال برامج الصيانة الوقائية والتصحيحية التي تغطي جميع التخصصات الفنية.",
+      services: [
+        "Electrical Systems Maintenance",
+        "Mechanical & HVAC Services",
+        "Civil Works & Repairs",
+        "Landscaping & Agriculture",
+        "Plumbing & Water Systems",
+        "Pest Control Services"
+      ],
+      servicesAr: [
+        "صيانة الأنظمة الكهربائية",
+        "الخدمات الميكانيكية والتكييف",
+        "الأعمال المدنية والإصلاحات",
+        "تنسيق الحدائق والزراعة",
+        "أنظمة السباكة والمياه",
+        "خدمات مكافحة الآفات"
+      ],
+      stats: { contracts: "100+", uptime: "99.9%", response: "<2hrs" },
+      clients: ["Ministry of Interior", "Saudi Aramco", "SABIC"],
+      clientsAr: ["وزارة الداخلية", "أرامكو السعودية", "سابك"]
+    },
+    {
+      id: "specialized",
+      icon: Zap,
+      title: t("sectors.specialized"),
+      shortDesc: t("sectors.specializedDesc"),
+      fullDesc: "Our Specialized Projects division handles technically complex installations requiring expert engineering and precision execution, from power infrastructure to advanced climate control systems.",
+      fullDescAr: "يتولى قسم المشاريع المتخصصة لدينا التركيبات المعقدة تقنياً التي تتطلب هندسة متخصصة وتنفيذاً دقيقاً، من البنية التحتية للطاقة إلى أنظمة التحكم المناخي المتقدمة.",
+      services: [
+        "Central A/C Systems",
+        "Power Station Installation",
+        "Electrical Distribution",
+        "Generator Systems",
+        "Water Treatment Plants",
+        "Industrial Equipment"
+      ],
+      servicesAr: [
+        "أنظمة التكييف المركزي",
+        "تركيب محطات الطاقة",
+        "التوزيع الكهربائي",
+        "أنظمة المولدات",
+        "محطات معالجة المياه",
+        "المعدات الصناعية"
+      ],
+      stats: { mw: "500+", installations: "300+", team: "400+" },
+      clients: ["Saudi Electricity Company", "Ma'aden", "SWCC"],
+      clientsAr: ["الشركة السعودية للكهرباء", "معادن", "المؤسسة العامة لتحلية المياه"]
+    },
+    {
+      id: "security",
+      icon: Shield,
+      title: t("sectors.security"),
+      shortDesc: t("sectors.securityDesc"),
+      fullDesc: "Our Private Security sector provides comprehensive protection services with trained personnel, advanced surveillance systems, and integrated security solutions for high-value assets.",
+      fullDescAr: "يوفر قطاع الأمن الخاص لدينا خدمات حماية شاملة مع موظفين مدربين وأنظمة مراقبة متقدمة وحلول أمنية متكاملة للأصول عالية القيمة.",
+      services: [
+        "Manned Guarding Services",
+        "CCTV & Surveillance",
+        "Access Control Systems",
+        "Event Security",
+        "VIP Protection",
+        "Security Consulting"
+      ],
+      servicesAr: [
+        "خدمات الحراسة المأهولة",
+        "كاميرات المراقبة والرصد",
+        "أنظمة التحكم في الوصول",
+        "أمن الفعاليات",
+        "حماية كبار الشخصيات",
+        "الاستشارات الأمنية"
+      ],
+      stats: { guards: "500+", sites: "80+", cameras: "2000+" },
+      clients: ["King Fahd Military City", "Government Facilities", "Corporate Offices"],
+      clientsAr: ["مدينة الملك فهد العسكرية", "المرافق الحكومية", "المكاتب التجارية"]
+    },
+  ];
+
+  const clientTypes = [
+    { icon: Building, label: t("clients.government"), count: "50+" },
+    { icon: GraduationCap, label: t("clients.education"), count: "30+" },
+    { icon: Hospital, label: t("clients.healthcare"), count: "25+" },
+    { icon: Factory, label: t("clients.industrial"), count: "40+" },
+    { icon: Plane, label: t("clients.aviation"), count: "10+" },
+    { icon: Home, label: t("clients.residential"), count: "100+" },
+  ];
+
+  const processSteps = [
+    { step: "01", title: t("process.consultation"), description: t("process.consultationDesc") },
+    { step: "02", title: t("process.assessment"), description: t("process.assessmentDesc") },
+    { step: "03", title: t("process.proposal"), description: t("process.proposalDesc") },
+    { step: "04", title: t("process.execution"), description: t("process.executionDesc") },
+    { step: "05", title: t("process.handover"), description: t("process.handoverDesc") },
+  ];
 
   return (
     <main className="pt-20">
@@ -149,14 +201,13 @@ export default function Sectors() {
           className={`relative z-10 max-w-7xl mx-auto px-4 lg:px-8 text-center reveal-on-scroll ${heroVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Our Expertise
+            {t("sectors.expertise")}
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Five Core Sectors
+            {t("sectors.fiveCore")}
           </h1>
           <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto">
-            Comprehensive contracting and maintenance solutions across multiple industries, 
-            delivering excellence in every project we undertake.
+            {t("sectors.subtitle")}
           </p>
         </div>
       </section>
@@ -204,13 +255,13 @@ export default function Sectors() {
             className={`text-center mb-16 reveal-on-scroll ${sectorsVisible ? 'visible' : ''}`}
           >
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-              What We Do
+              {t("sectors.whatWeDo")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
-              Comprehensive Solutions
+              {t("sectors.comprehensiveSolutions")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Each sector is backed by dedicated teams, specialized equipment, and proven methodologies
+              {t("sectors.eachSector")}
             </p>
           </div>
 
@@ -226,19 +277,19 @@ export default function Sectors() {
                   onClick={() => setExpandedSector(expandedSector === sector.id ? null : sector.id)}
                   data-testid={`button-expand-sector-${sector.id}`}
                 >
-                  <div className="flex flex-col md:flex-row md:items-center gap-6">
+                  <div className={`flex flex-col md:flex-row md:items-center gap-6 ${isRTL ? 'md:flex-row-reverse' : ''}`}>
                     <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 transition-all duration-500 group-hover:scale-110 group-hover:bg-primary/20">
                       <sector.icon className="h-8 w-8 text-primary" />
                     </div>
                     
-                    <div className="flex-1">
+                    <div className={`flex-1 ${isRTL ? 'text-right' : ''}`}>
                       <h3 className="text-xl md:text-2xl font-bold mb-2 group-hover:text-primary transition-colors">
                         {sector.title}
                       </h3>
                       <p className="text-muted-foreground">{sector.shortDesc}</p>
                     </div>
                     
-                    <div className="flex items-center gap-4">
+                    <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
                       <div className="hidden lg:flex gap-6">
                         {Object.entries(sector.stats).slice(0, 2).map(([key, value]) => (
                           <div key={key} className="text-center">
@@ -257,21 +308,21 @@ export default function Sectors() {
                 {expandedSector === sector.id && (
                   <div className="px-6 md:px-8 pb-8 border-t border-border/30 pt-6 animate-slide-up">
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                      <div>
-                        <h4 className="font-semibold mb-4 flex items-center gap-2">
+                      <div className={isRTL ? 'text-right' : ''}>
+                        <h4 className={`font-semibold mb-4 flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
                           <Briefcase className="h-4 w-4 text-primary" />
-                          Overview
+                          {t("sectors.overview")}
                         </h4>
                         <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                          {sector.fullDesc}
+                          {isRTL ? sector.fullDescAr : sector.fullDesc}
                         </p>
                         
-                        <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <h4 className={`font-semibold mb-3 flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
                           <Award className="h-4 w-4 text-primary" />
-                          Key Clients
+                          {t("sectors.keyClients")}
                         </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {sector.clients.map((client) => (
+                        <div className={`flex flex-wrap gap-2 ${isRTL ? 'justify-end' : ''}`}>
+                          {(isRTL ? sector.clientsAr : sector.clients).map((client) => (
                             <span key={client} className="px-3 py-1 rounded-full bg-muted text-xs font-medium">
                               {client}
                             </span>
@@ -279,14 +330,14 @@ export default function Sectors() {
                         </div>
                       </div>
                       
-                      <div>
-                        <h4 className="font-semibold mb-4 flex items-center gap-2">
+                      <div className={isRTL ? 'text-right' : ''}>
+                        <h4 className={`font-semibold mb-4 flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
                           <CheckCircle className="h-4 w-4 text-primary" />
-                          Services
+                          {t("sectors.services")}
                         </h4>
                         <ul className="space-y-2">
-                          {sector.services.map((service) => (
-                            <li key={service} className="flex items-start gap-2 text-sm">
+                          {(isRTL ? sector.servicesAr : sector.services).map((service) => (
+                            <li key={service} className={`flex items-start gap-2 text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
                               <CheckCircle className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                               <span className="text-muted-foreground">{service}</span>
                             </li>
@@ -294,10 +345,10 @@ export default function Sectors() {
                         </ul>
                       </div>
                       
-                      <div>
-                        <h4 className="font-semibold mb-4 flex items-center gap-2">
+                      <div className={isRTL ? 'text-right' : ''}>
+                        <h4 className={`font-semibold mb-4 flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
                           <Target className="h-4 w-4 text-primary" />
-                          Performance
+                          {t("sectors.performance")}
                         </h4>
                         <div className="grid grid-cols-3 gap-4">
                           {Object.entries(sector.stats).map(([key, value]) => (
@@ -310,8 +361,8 @@ export default function Sectors() {
                         
                         <Link href="/contact">
                           <Button className="w-full mt-6 group" data-testid={`button-quote-${sector.id}`}>
-                            Request Quote
-                            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                            {t("sectors.requestQuote")}
+                            <ArrowRight className={`h-4 w-4 transition-transform group-hover:translate-x-1 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
                           </Button>
                         </Link>
                       </div>
@@ -331,13 +382,13 @@ export default function Sectors() {
         <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
           <div className="text-center mb-16">
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-              Who We Serve
+              {t("clients.whoWeServe")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
-              Diverse Clientele
+              {t("clients.diverseClientele")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Trusted by organizations across all sectors of the economy
+              {t("clients.trustedBy")}
             </p>
           </div>
 
@@ -368,23 +419,23 @@ export default function Sectors() {
             className={`text-center mb-16 reveal-on-scroll ${processVisible ? 'visible' : ''}`}
           >
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-              How We Work
+              {t("process.howWeWork")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
-              Our Process
+              {t("process.ourProcess")}
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A systematic approach ensuring quality delivery on every project
+              {t("process.systematicApproach")}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-5 gap-4">
+          <div className={`grid md:grid-cols-5 gap-4 ${isRTL ? 'direction-rtl' : ''}`}>
             {processSteps.map((step, index) => (
               <div 
                 key={step.step}
                 className={`relative group stagger-${index + 1}`}
               >
-                <Card className="p-6 glass-card hover:shadow-xl transition-all duration-500 group-hover:-translate-y-2 h-full">
+                <Card className={`p-6 glass-card hover:shadow-xl transition-all duration-500 group-hover:-translate-y-2 h-full ${isRTL ? 'text-right' : ''}`}>
                   <div className="text-4xl font-bold text-primary/20 mb-4 group-hover:text-primary/40 transition-colors">
                     {step.step}
                   </div>
@@ -393,7 +444,7 @@ export default function Sectors() {
                 </Card>
                 
                 {index < processSteps.length - 1 && (
-                  <div className="hidden md:block absolute top-1/2 -right-2 w-4 h-px bg-border z-10" />
+                  <div className={`hidden md:block absolute top-1/2 ${isRTL ? '-left-2' : '-right-2'} w-4 h-px bg-border z-10`} />
                 )}
               </div>
             ))}
@@ -410,27 +461,26 @@ export default function Sectors() {
         />
         
         <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+          <div className={`grid lg:grid-cols-2 gap-12 items-center ${isRTL ? 'direction-rtl' : ''}`}>
+            <div className={isRTL ? 'text-right' : ''}>
               <span className="inline-block text-white/70 font-semibold text-sm uppercase tracking-widest mb-4">
-                Why Bravo
+                {t("whyBravo.subtitle")}
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                The Bravo Advantage
+                {t("whyBravo.title")}
               </h2>
               <p className="text-lg text-white/80 mb-8">
-                When you partner with Bravo, you get more than a contractor. You get a dedicated 
-                team committed to your success, backed by 30+ years of experience.
+                {t("whyBravo.description")}
               </p>
               
               <div className="space-y-4">
                 {[
-                  { icon: Clock, text: "24/7 Emergency Response" },
-                  { icon: Users, text: "3000+ Skilled Professionals" },
-                  { icon: HardHat, text: "Zero-Incident Safety Record" },
-                  { icon: Lightbulb, text: "Innovative Solutions" },
+                  { icon: Clock, text: t("whyBravo.emergency") },
+                  { icon: Users, text: t("whyBravo.professionals") },
+                  { icon: HardHat, text: t("whyBravo.safety") },
+                  { icon: Lightbulb, text: t("whyBravo.innovative") },
                 ].map((item) => (
-                  <div key={item.text} className="flex items-center gap-3">
+                  <div key={item.text} className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
                     <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
                       <item.icon className="h-5 w-5 text-white" />
                     </div>
@@ -442,10 +492,10 @@ export default function Sectors() {
             
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "33+", label: "Years Experience" },
-                { value: "500+", label: "Projects Delivered" },
-                { value: "98%", label: "Client Retention" },
-                { value: "5", label: "Core Sectors" },
+                { value: "33+", label: t("whyBravo.yearsExp") },
+                { value: "500+", label: t("whyBravo.projectsDelivered") },
+                { value: "98%", label: t("whyBravo.clientRetention") },
+                { value: "5", label: t("whyBravo.coreSectors") },
               ].map((stat, index) => (
                 <Card 
                   key={stat.label}
@@ -471,25 +521,24 @@ export default function Sectors() {
         
         <div className="relative max-w-4xl mx-auto px-4 lg:px-8 text-center">
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            Get Started
+            {t("cta.getStarted")}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-            Ready to Discuss Your Project?
+            {t("cta.readyToStart")}
           </h2>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Our team is ready to help you find the right solution for your specific needs.
-            Contact us today for a free consultation.
+            {t("cta.description")}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/contact">
               <Button size="lg" className="group" data-testid="button-contact-sectors">
-                Contact Us
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                {t("cta.contactUs")}
+                <ArrowRight className={`h-5 w-5 transition-transform group-hover:translate-x-1 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
               </Button>
             </Link>
             <a href="tel:920003552">
               <Button size="lg" variant="outline" className="group" data-testid="button-call-sectors">
-                <Phone className="mr-2 h-5 w-5" />
+                <Phone className={`h-5 w-5 ${isRTL ? 'ml-2' : 'mr-2'}`} />
                 920003552
               </Button>
             </a>

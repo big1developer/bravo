@@ -4,29 +4,31 @@ import { Phone, MapPin, ArrowUp, ExternalLink } from "lucide-react";
 import { SiLinkedin, SiX, SiInstagram } from "react-icons/si";
 import logoWhite from "@assets/logo-white_1765256619360.png";
 import { useMousePosition } from "@/hooks/use-scroll-animation";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Footer() {
   const mouse = useMousePosition();
+  const { t } = useLanguage();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const quickLinks = [
-    { label: "About Us", href: "/about" },
-    { label: "Sectors", href: "/sectors" },
-    { label: "Projects", href: "/projects" },
-    { label: "Gallery", href: "/gallery" },
-    { label: "Careers", href: "/careers" },
-    { label: "Contact", href: "/contact" },
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.sectors"), href: "/sectors" },
+    { label: t("nav.projects"), href: "/projects" },
+    { label: t("nav.gallery"), href: "/gallery" },
+    { label: t("nav.careers"), href: "/careers" },
+    { label: t("nav.contact"), href: "/contact" },
   ];
 
   const sectors = [
-    "Contracting",
-    "Facilities Management",
-    "Maintenance & Operation",
-    "Specialized Projects",
-    "Private Security",
+    t("sectors.contracting"),
+    t("sectors.facilities"),
+    t("sectors.maintenance"),
+    t("sectors.specialized"),
+    t("sectors.security"),
   ];
 
   return (
@@ -46,7 +48,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <img src={logoWhite} alt="Bravo" className="h-12 w-auto mb-6 transition-transform hover:scale-105" />
             <p className="text-sidebar-foreground/60 text-sm leading-relaxed mb-6">
-              A Saudi company with more than 30 years of leadership in maintenance, operation, contracting, and specialized technical services.
+              {t("footer.description")}
             </p>
             <div className="flex items-center gap-2">
               {[
@@ -68,12 +70,12 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-5">Quick Links</h4>
+            <h4 className="font-semibold text-lg mb-5">{t("footer.quickLinks")}</h4>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={link.href} className={`stagger-${index + 1}`}>
                   <Link href={link.href}>
-                    <span className="group flex items-center text-sidebar-foreground/50 hover:text-sidebar-foreground transition-all duration-300 text-sm cursor-pointer" data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, "-")}`}>
+                    <span className="group flex items-center text-sidebar-foreground/50 hover:text-sidebar-foreground transition-all duration-300 text-sm cursor-pointer" data-testid={`link-footer-${link.href.slice(1)}`}>
                       <ExternalLink className="h-3 w-3 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                       {link.label}
                     </span>
@@ -84,7 +86,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-5">Our Sectors</h4>
+            <h4 className="font-semibold text-lg mb-5">{t("footer.ourSectors")}</h4>
             <ul className="space-y-3">
               {sectors.map((sector, index) => (
                 <li key={sector} className={`stagger-${index + 1}`}>
@@ -97,7 +99,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-5">Contact Info</h4>
+            <h4 className="font-semibold text-lg mb-5">{t("footer.contactInfo")}</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 group">
                 <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/10 group-hover:scale-110">
@@ -116,7 +118,7 @@ export default function Footer() {
                   <MapPin className="h-5 w-5 text-primary" />
                 </div>
                 <span className="text-sm text-sidebar-foreground/50">
-                  Riyadh, P.O Box 59611<br />Saudi Arabia 11535
+                  {t("footer.address")}<br />P.O Box 59611, 11535
                 </span>
               </li>
             </ul>
@@ -125,7 +127,7 @@ export default function Footer() {
 
         <div className="mt-16 pt-8 border-t border-sidebar-border/20 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-sidebar-foreground/40">
-            © {new Date().getFullYear()} Bravo Contracting & Maintenance. All rights reserved.
+            © {new Date().getFullYear()} Bravo Contracting & Maintenance. {t("footer.rights")}.
           </p>
           <Button
             variant="ghost"
@@ -135,7 +137,7 @@ export default function Footer() {
             data-testid="button-scroll-top"
           >
             <ArrowUp className="mr-2 h-4 w-4 transition-transform group-hover:-translate-y-1" />
-            Back to top
+            {t("common.back")}
           </Button>
         </div>
       </div>
