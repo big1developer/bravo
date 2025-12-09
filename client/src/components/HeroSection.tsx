@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Play, ChevronDown } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { useMousePosition } from "@/hooks/use-scroll-animation";
 import heroImage from "@assets/generated_images/riyadh_skyline_hero_image.png";
 
@@ -21,7 +21,7 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
           transform: `scale(1.1) translate(${mouse.x * -10}px, ${mouse.y * -10}px)`
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-[hsl(210,60%,8%)]/95 via-[hsl(210,50%,12%)]/85 to-[hsl(210,40%,18%)]/75" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[hsl(210,60%,8%)]/90 via-[hsl(210,50%,12%)]/80 to-[hsl(210,40%,18%)]/70" />
       
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div 
@@ -147,8 +147,6 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
           <div className="w-1 h-2 bg-white/60 rounded-full animate-bounce" />
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }

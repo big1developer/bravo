@@ -29,30 +29,32 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const isActive = (href: string) => location === href;
+  const isHomePage = location === "/";
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
         isScrolled
-          ? "bg-background/70 backdrop-blur-2xl border-b border-border/30 shadow-lg shadow-black/5"
-          : "bg-transparent"
+          ? "bg-background/80 backdrop-blur-2xl border-b border-border/50 shadow-xl shadow-black/5 py-2"
+          : "bg-transparent py-4"
       }`}
       data-testid="navigation-header"
     >
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20 gap-4">
+        <div className="flex items-center justify-between h-12 lg:h-14 gap-4">
           <Link href="/" data-testid="link-logo">
             <img
-              src={isScrolled ? logoImage : logoWhite}
+              src={(isScrolled || !isHomePage) ? logoImage : logoWhite}
               alt="Bravo Contracting"
-              className="h-10 lg:h-12 w-auto transition-all duration-700 hover:scale-105"
+              className="h-9 lg:h-11 w-auto transition-all duration-500 hover:scale-105"
             />
           </Link>
 
@@ -67,9 +69,9 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                   className={`relative font-medium transition-all duration-300 overflow-hidden ${
                     isActive(item.href)
                       ? "text-primary"
-                      : isScrolled
+                      : (isScrolled || !isHomePage)
                       ? "text-foreground hover:text-primary"
-                      : "text-white/80 hover:text-white"
+                      : "text-white/90 hover:text-white"
                   }`}
                   data-testid={`link-nav-${item.label.toLowerCase()}`}
                 >
@@ -90,7 +92,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
               variant="ghost"
               size="icon"
               onClick={onToggleTheme}
-              className={`relative transition-all duration-500 overflow-hidden ${isScrolled ? "hover:bg-primary/10" : "text-white hover:bg-white/10"}`}
+              className={`relative transition-all duration-500 ${(isScrolled || !isHomePage) ? "hover:bg-primary/10" : "text-white hover:bg-white/10"}`}
               data-testid="button-theme-toggle"
             >
               <div className="relative transition-transform duration-500" style={{ transform: isDark ? 'rotate(180deg)' : 'rotate(0deg)' }}>
@@ -100,9 +102,9 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
 
             <a href="tel:920003552" className="hidden md:block">
               <Button
-                variant={isScrolled ? "default" : "outline"}
+                variant={(isScrolled || !isHomePage) ? "default" : "outline"}
                 size="sm"
-                className={`relative overflow-hidden group transition-all duration-500 ${!isScrolled ? "glass border-white/20 text-white hover:bg-white/20" : "hover:shadow-lg hover:shadow-primary/20"}`}
+                className={`relative overflow-hidden group transition-all duration-500 ${(!isScrolled && isHomePage) ? "glass border-white/30 text-white hover:bg-white/20" : "hover:shadow-lg hover:shadow-primary/20"}`}
                 data-testid="button-call"
               >
                 <Phone className="h-4 w-4 mr-2 transition-transform group-hover:rotate-12" />
@@ -115,7 +117,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                 <Button
                   variant="ghost"
                   size="icon"
-                  className={`transition-all duration-300 ${isScrolled ? "" : "text-white hover:bg-white/10"}`}
+                  className={`transition-all duration-300 ${(isScrolled || !isHomePage) ? "" : "text-white hover:bg-white/10"}`}
                   data-testid="button-mobile-menu"
                 >
                   <Menu className="h-6 w-6" />
