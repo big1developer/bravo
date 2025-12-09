@@ -3,43 +3,46 @@ import { Button } from "@/components/ui/button";
 import SectorCard from "./SectorCard";
 import { Link } from "wouter";
 import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
-
-const sectors = [
-  {
-    icon: Building2,
-    title: "Contracting Sector",
-    description: "General contracting, construction, finishing, restoration, infrastructure, and roads.",
-  },
-  {
-    icon: Settings,
-    title: "Facilities Management",
-    description: "Global-standard operational models and FM strategies for optimal building performance.",
-  },
-  {
-    icon: Wrench,
-    title: "Maintenance & Operation",
-    description: "Electrical, mechanical, civil, agriculture, landscaping, and pest control services.",
-  },
-  {
-    icon: Zap,
-    title: "Specialized Projects",
-    description: "High-technical projects: central A/C, power stations, electricity distribution rooms.",
-  },
-  {
-    icon: Shield,
-    title: "Private Security",
-    description: "Professional manpower and innovative security methods for complete protection.",
-  },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface SectorsSectionProps {
   showAll?: boolean;
 }
 
 export default function SectorsSection({ showAll = false }: SectorsSectionProps) {
-  const displaySectors = showAll ? sectors : sectors.slice(0, 3);
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.1);
+  const { t, isRTL } = useLanguage();
+
+  const sectors = [
+    {
+      icon: Building2,
+      title: t("sectors.contracting"),
+      description: t("sectors.contractingDesc"),
+    },
+    {
+      icon: Settings,
+      title: t("sectors.facilities"),
+      description: t("sectors.facilitiesDesc"),
+    },
+    {
+      icon: Wrench,
+      title: t("sectors.maintenance"),
+      description: t("sectors.maintenanceDesc"),
+    },
+    {
+      icon: Zap,
+      title: t("sectors.specialized"),
+      description: t("sectors.specializedDesc"),
+    },
+    {
+      icon: Shield,
+      title: t("sectors.security"),
+      description: t("sectors.securityDesc"),
+    },
+  ];
+
+  const displaySectors = showAll ? sectors : sectors.slice(0, 3);
 
   return (
     <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-sectors">
@@ -58,13 +61,13 @@ export default function SectorsSection({ showAll = false }: SectorsSectionProps)
           className={`text-center mb-16 md:mb-20 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4 animate-slide-up">
-            What We Do
+            {t("sectors.whatWeDo")}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
-            Our <span className="text-gradient">Core Sectors</span>
+            {t("sectors.title")}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive contracting and maintenance solutions across multiple industries
+            {t("sectors.subtitle")}
           </p>
         </div>
 
@@ -88,8 +91,8 @@ export default function SectorsSection({ showAll = false }: SectorsSectionProps)
                 className="group glass border-border/50 hover:border-primary/50 hover:bg-primary/5 transition-all duration-500"
                 data-testid="button-view-all-sectors"
               >
-                View All Sectors
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                {t("common.viewMore")}
+                <ArrowRight className={`h-5 w-5 transition-transform group-hover:translate-x-1 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
               </Button>
             </Link>
           </div>

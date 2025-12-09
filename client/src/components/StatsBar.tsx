@@ -1,6 +1,7 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Building2, Users, Wallet, Layers } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface StatItemProps {
   icon: typeof Building2;
@@ -57,11 +58,13 @@ function StatItem({ icon: Icon, value, suffix, label, delay = 0, index }: StatIt
 }
 
 export default function StatsBar() {
+  const { t } = useLanguage();
+  
   const stats = [
-    { icon: Building2, value: 30, suffix: "+", label: "Years Experience" },
-    { icon: Wallet, value: 500, suffix: "M+", label: "SAR Revenue (5 Years)" },
-    { icon: Users, value: 3000, suffix: "+", label: "Employees" },
-    { icon: Layers, value: 5, suffix: "", label: "Core Sectors" },
+    { icon: Building2, value: 30, suffix: "+", label: t("stats.years") },
+    { icon: Wallet, value: 500, suffix: "M+", label: "SAR (5 Years)" },
+    { icon: Users, value: 3000, suffix: "+", label: t("stats.employees") },
+    { icon: Layers, value: 5, suffix: "", label: t("whyBravo.coreSectors") },
   ];
 
   return (

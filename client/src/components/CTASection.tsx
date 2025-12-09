@@ -2,11 +2,13 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone } from "lucide-react";
 import { Link } from "wouter";
 import { useMousePosition, useParallax } from "@/hooks/use-scroll-animation";
+import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@assets/generated_images/riyadh_skyline_hero_image.png";
 
 export default function CTASection() {
   const mouse = useMousePosition();
   const { ref: parallaxRef, offset } = useParallax(0.15);
+  const { t, isRTL } = useLanguage();
 
   return (
     <section
@@ -47,14 +49,10 @@ export default function CTASection() {
 
       <div className="relative max-w-4xl mx-auto px-4 lg:px-8 text-center">
         <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 leading-tight animate-slide-up">
-          Ready to Start Your <br className="hidden sm:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-cyan-200">
-            Next Project?
-          </span>
+          {t("cta.readyToStart")}
         </h2>
         <p className="text-lg md:text-xl text-white/60 mb-12 max-w-2xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: "0.2s" }}>
-          Partner with Bravo for reliable, innovative, and sustainable contracting solutions.
-          Let's build excellence together.
+          {t("cta.description")}
         </p>
         <div className="flex flex-wrap justify-center gap-4 animate-slide-up" style={{ animationDelay: "0.4s" }}>
           <Link href="/contact">
@@ -64,8 +62,8 @@ export default function CTASection() {
               data-testid="button-cta-contact"
             >
               <span className="relative z-10 flex items-center">
-                Get a Quote
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                {t("nav.getQuote")}
+                <ArrowRight className={`h-5 w-5 transition-transform group-hover:translate-x-1 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-blue-100 to-cyan-100 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </Button>
@@ -77,7 +75,7 @@ export default function CTASection() {
               className="glass border-white/20 text-white hover:bg-white/20 hover:border-white/40 transition-all duration-500 group"
               data-testid="button-cta-call"
             >
-              <Phone className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+              <Phone className={`h-5 w-5 transition-transform group-hover:scale-110 ${isRTL ? 'ml-2' : 'mr-2'}`} />
               920003552
             </Button>
           </a>
