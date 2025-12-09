@@ -1,0 +1,328 @@
+Create a world-class, animated, highly-professional corporate website for “Bravo Contracting & Maintenance Company”.
+The design must be modern, premium, and innovative with elegant micro-interactions, Lottie animations, parallax scroll, and a futuristic engineering look.
+Use Bravo’s brand essence: reliability, quality, innovation, sustainability, and leadership.
+Use color palette inspired by their branding: deep blue, white, gray, and construction-accent colors (orange, teal, green).
+
+🔵 WEBSITE STRUCTURE & CONTENT (USE EXACT TEXT PROVIDED)
+
+All content below is extracted from Bravo’s official profiles.
+
+1. HOME PAGE (Hero Section)
+Hero Headline:
+
+“Your Partner in Power, Excellence, and Integrated Contracting Solutions.”
+(from the cover of the 22-page profile 
+
+bravo company profile
+
+)
+
+Subheadline:
+
+“A Saudi company with more than 30 years of leadership in maintenance, operation, contracting, and specialized technical services.”
+
+Hero Visual Style
+
+Cinematic skyline of Riyadh
+
+Crane / construction motion graphics
+
+Light blueprint line-art animations
+
+Parallax depth between buildings and workers
+
+Buttons:
+
+Explore Services
+
+Our Projects
+
+Contact Us
+
+2. ABOUT US
+
+Use Bravo’s official company identity text:
+
+Who We Are
+
+Bravo Trading & Contracting Company was established in 1412 AH / 1991 AD, a leading Saudi national company operating in:
+
+Maintenance
+
+Operation
+
+Cleaning
+
+Contracting
+
+Private security services
+
+
+bravo company profile
+
+The scope includes civil, mechanical, electrical work, landscape development, generators, HVAC, sewage station work, water desalination, fencing, and more.
+
+
+Bravo profile
+
+Chairman’s Message
+
+Use the full official narrative describing Bravo’s journey, Vision 2030 alignment, commitment to high technical and ethical standards, and client partnership approach.
+
+
+bravo company profile
+
+Vision
+
+“Leadership and innovation in the service sector, qualitative operational works, and elevating the standards of the sector.”
+
+
+Bravo profile
+
+Mission
+
+“Empowering capabilities and talents to work on qualitative operational models that contribute to improving the quality of work in the sector, aligned with Vision 2030, and meeting client expectations.”
+
+
+Bravo profile
+
+Values
+
+Transparency & integrity
+
+Professionalism & teamwork
+
+Empowering creative minds
+
+Raising sector standards
+
+
+Bravo profile
+
+3. SECTORS & SERVICES
+
+Create animated service cards with icons + hover effects.
+Content comes directly from the “SECTORS” page.
+
+Contracting Sector
+
+General contracting, construction, finishing, restoration, infrastructure, and roads.
+
+
+bravo company profile
+
+Facilities Management Sector
+
+Global-standard operational models and FM strategies.
+
+
+bravo company profile
+
+Maintenance & Operation Sector
+
+Electrical, mechanical, civil, agriculture, landscaping, pest control.
+
+
+bravo company profile
+
+Specialized Projects Sector
+
+High-technical projects:
+
+central A/C installation
+
+power stations construction
+
+electricity distribution rooms
+
+
+bravo company profile
+
+Private Security Sector
+
+Professional manpower & innovative security methods.
+
+
+bravo company profile
+
+4. WHAT MAKES BRAVO UNIQUE
+
+Create an interactive animated grid:
+
+Professional Services
+
+Delivering highest quality within planned timelines.
+
+
+bravo company profile
+
+Innovative Solutions
+
+Exceptional unique solutions → Bravo is the best choice.
+
+
+bravo company profile
+
+Company Growth (visual widget)
+
+“Over the past 5 years → 500+ Million SAR”
+
+
+bravo company profile
+
+Human Capital Strength
+
+3,000+ employees including:
+
+Civil, mechanical, electrical, telecom engineers
+
+Project managers
+
+Technical specialists
+
+Supervisors
+
+
+bravo company profile
+
+Add animated circle-charts for distribution (Executive 4%, Site Engineers 10%, etc.).
+
+
+bravo company profile
+
+5. PROJECTS PAGE
+
+Create a dynamic filterable project gallery using the official completed project lists.
+
+Government Clients
+
+Projects with:
+
+Ministry of Interior
+
+Ministry of Defense
+
+Ministry of Justice
+
+Ministry of Higher Education
+
+Ministry of Finance
+
+Royal Saudi Air Force
+
+Universities
+
+
+bravo company profile
+
+Highlighted Projects (example cards):
+
+King Fahd Military City – Maintenance & Cleaning
+
+Princess Noura University – Operation & Maintenance
+
+King Abdulaziz Air Base – Infrastructure & Maintenance
+
+Al-Ruqi Customs Port – O&M
+
+Al-Nassr, Al-Hilal & Al-Riyadh Clubs – Maintenance & Cleaning
+All from pages 9–13 in the profile.
+
+
+bravo company profile
+
+6. GALLERY
+
+Use the diamond-shaped gallery style from pages 15–20.
+
+
+bravo company profile
+
+
+Include images of:
+
+Heavy equipment
+
+Lifting operations
+
+Electrical panels
+
+Landscaping machinery
+
+Sports facility works
+
+7. OUR CLIENTS
+
+Use logos from page 22.
+
+
+bravo company profile
+
+
+Add hovering grayscale→color animation.
+
+8. CAREERS PAGE
+
+A clean, modern hiring page with a form:
+
+Name
+
+Email
+
+Phone
+
+Position
+
+Upload CV
+Add illustration of engineers + light animations.
+
+9. CONTACT US
+
+Include:
+
+Phone: 4777536 / 2060703 (from profile)
+
+Unified No: 920003552
+
+Address: Riyadh, P.O Box 59611
+
+
+Bravo profile
+
+Add an interactive map with Bravo’s service regions.
+
+🔵 DESIGN & ANIMATION REQUIREMENTS
+
+Use floating geometric shapes inspired by Bravo’s diamond grid.
+
+Use parallax scrolling with buildings & engineering drawings.
+
+Include Lottie animations for:
+
+workers
+
+cranes
+
+gears
+
+power stations
+
+Use fade-up, slide-in, and micro hover interactions.
+
+Buttons should be rounded with subtle shadows.
+
+Entire website must feel premium, stable, and trustworthy.
+
+🔵 FINAL OUTPUT REQUIRED
+
+Generate a finished multi-page website with:
+
+All content sections populated
+
+All animations applied
+
+Branding based on provided PDFs
+
+Hero + About + Services + Sectors + Projects + Clients + Careers + Contact
+
+English language version only
