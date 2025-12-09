@@ -75,3 +75,35 @@ export function useSmoothScroll() {
 
   return scrollTo;
 }
+
+export function useCountUp(end: number, duration = 2000, startCounting = true) {
+  const [count, setCount] = useState(0);
+  const countRef = useRef(0);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    if (!startCounting || startedRef.current) return;
+    startedRef.current = true;
+
+    const startTime = Date.now();
+    const step = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(easeOut * end);
+      
+      setCount(current);
+      countRef.current = current;
+      
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        setCount(end);
+      }
+    };
+    
+    requestAnimationFrame(step);
+  }, [end, duration, startCounting]);
+
+  return count;
+}

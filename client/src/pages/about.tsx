@@ -62,6 +62,18 @@ const certifications = [
   "GACA Certified",
 ];
 
+function StatItem({ value, suffix, label, isVisible, index }: { value: number; suffix: string; label: string; isVisible: boolean; index: number }) {
+  const count = useCountUp(value, 2000, isVisible);
+  return (
+    <div className={`text-center stagger-${index + 1}`}>
+      <div className="text-4xl md:text-5xl font-bold text-white tabular-nums">
+        {count}{suffix}
+      </div>
+      <div className="text-white/70 mt-2 text-sm font-medium">{label}</div>
+    </div>
+  );
+}
+
 export default function About() {
   const { ref: heroRef, isVisible: heroVisible } = useScrollAnimation(0.1);
   const { ref: historyRef, isVisible: historyVisible } = useScrollAnimation(0.2);
@@ -121,17 +133,16 @@ export default function About() {
         
         <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => {
-              const count = useCountUp(stat.value, 2000, statsVisible);
-              return (
-                <div key={stat.label} className={`text-center stagger-${index + 1}`}>
-                  <div className="text-4xl md:text-5xl font-bold text-white tabular-nums">
-                    {count}{stat.suffix}
-                  </div>
-                  <div className="text-white/70 mt-2 text-sm font-medium">{stat.label}</div>
-                </div>
-              );
-            })}
+            {stats.map((stat, index) => (
+              <StatItem 
+                key={stat.label} 
+                value={stat.value} 
+                suffix={stat.suffix} 
+                label={stat.label} 
+                isVisible={statsVisible}
+                index={index}
+              />
+            ))}
           </div>
         </div>
       </section>
