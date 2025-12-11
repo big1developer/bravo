@@ -138,7 +138,7 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
               </SheetTrigger>
               <SheetContent side={isRTL ? "left" : "right"} className={`w-80 bg-sidebar/95 backdrop-blur-2xl ${isRTL ? 'border-r-white/10' : 'border-l-white/10'}`}>
                 <div className="flex flex-col gap-6 pt-8">
-                  <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className={`h-10 w-auto ${isRTL ? 'mr-auto' : ''}`} />
+                  <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className={`h-12 max-w-[180px] object-contain ${isRTL ? 'mr-auto' : ''}`} />
                   <nav className="flex flex-col gap-2">
                     {navItems.map((item, index) => (
                       <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)}>
