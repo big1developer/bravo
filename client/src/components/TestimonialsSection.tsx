@@ -1,146 +1,111 @@
-import { useState } from "react";
 import { useScrollAnimation, useParallax, useMousePosition } from "@/hooks/use-scroll-animation";
-import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Building2, GraduationCap, Hospital, Shield, Landmark, Factory } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function TestimonialsSection() {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation(0.2);
   const { ref: parallaxRef, offset } = useParallax(0.08);
   const mouse = useMousePosition();
-  const [currentIndex, setCurrentIndex] = useState(0);
   const { language, isRTL } = useLanguage();
 
-  const testimonials = [
+  const clientSectors = [
     {
-      id: 1,
-      quote: language === "ar" 
-        ? "برافو تقدم باستمرار جودة استثنائية في جميع مشاريع الصيانة لدينا. احترافيتهم واهتمامهم بالتفاصيل لا مثيل لهما."
-        : "Bravo has consistently delivered exceptional quality in all our maintenance projects. Their professionalism and attention to detail are unmatched.",
-      author: language === "ar" ? "وزارة الداخلية" : "Ministry of Interior",
-      role: language === "ar" ? "القطاع الحكومي" : "Government Sector",
-      rating: 5,
+      icon: Landmark,
+      title: language === "ar" ? "الجهات الحكومية" : "Government Entities",
+      description: language === "ar" 
+        ? "وزارة الداخلية، وزارة الدفاع، وزارة التعليم"
+        : "Ministry of Interior, Ministry of Defense, Ministry of Education",
     },
     {
-      id: 2,
-      quote: language === "ar"
-        ? "العمل مع برافو في مرافق الاستاد لدينا كان تجربة سلسة. إنهم يفهمون المتطلبات الفريدة للملاعب الرياضية."
-        : "Working with Bravo on our stadium facilities has been a seamless experience. They understand the unique demands of sports venues.",
-      author: language === "ar" ? "نادي النصر لكرة القدم" : "Al-Nassr Football Club",
-      role: language === "ar" ? "القطاع الرياضي" : "Sports Sector",
-      rating: 5,
+      icon: GraduationCap,
+      title: language === "ar" ? "المؤسسات التعليمية" : "Educational Institutions",
+      description: language === "ar"
+        ? "جامعة الأميرة نورة، جامعة الملك سعود، المدارس الحكومية"
+        : "Princess Noura University, King Saud University, Public Schools",
     },
     {
-      id: 3,
-      quote: language === "ar"
-        ? "نهجهم الشامل في إدارة المرافق حسّن بشكل كبير كفاءتنا التشغيلية عبر عدة حرم جامعية."
-        : "Their comprehensive approach to facilities management has significantly improved our operational efficiency across multiple campuses.",
-      author: language === "ar" ? "جامعة الأميرة نورة" : "Princess Noura University",
-      role: language === "ar" ? "قطاع التعليم" : "Education Sector",
-      rating: 5,
+      icon: Hospital,
+      title: language === "ar" ? "قطاع الرعاية الصحية" : "Healthcare Sector",
+      description: language === "ar"
+        ? "المستشفيات الحكومية، المراكز الطبية، العيادات التخصصية"
+        : "Government Hospitals, Medical Centers, Specialty Clinics",
     },
     {
-      id: 4,
-      quote: language === "ar"
-        ? "خدمات الأمن من برافو وفرت لنا راحة البال. فريقهم مدرب تدريباً عالياً وسريع الاستجابة."
-        : "Bravo's security services have provided us with peace of mind. Their team is highly trained and responsive.",
-      author: language === "ar" ? "مدينة الملك فهد العسكرية" : "King Fahd Military City",
-      role: language === "ar" ? "قطاع الدفاع" : "Defense Sector",
-      rating: 5,
+      icon: Shield,
+      title: language === "ar" ? "القطاع العسكري" : "Military Sector",
+      description: language === "ar"
+        ? "مدينة الملك فهد العسكرية، القواعد العسكرية، المنشآت الأمنية"
+        : "King Fahd Military City, Military Bases, Security Facilities",
+    },
+    {
+      icon: Building2,
+      title: language === "ar" ? "القطاع الرياضي" : "Sports Sector",
+      description: language === "ar"
+        ? "نادي النصر، الملاعب الرياضية، المنشآت الأولمبية"
+        : "Al-Nassr FC, Sports Stadiums, Olympic Facilities",
+    },
+    {
+      icon: Factory,
+      title: language === "ar" ? "القطاع الصناعي" : "Industrial Sector",
+      description: language === "ar"
+        ? "المصانع، المستودعات، المنشآت الصناعية الكبرى"
+        : "Factories, Warehouses, Major Industrial Facilities",
     },
   ];
 
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
   return (
-    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-muted/20 relative overflow-hidden" data-testid="section-testimonials">
+    <section 
+      ref={parallaxRef as any} 
+      className="py-12 md:py-20 lg:py-32 bg-muted/20 relative overflow-hidden"
+      data-testid="section-clients"
+    >
       <div 
-        className="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px]"
-        style={{ transform: `translate(${mouse.x * 20}px, ${mouse.y * 20}px)` }}
+        className="absolute top-1/4 -right-48 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px]"
+        style={{ transform: `translateY(${offset * 0.25}px)` }}
       />
       <div 
-        className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] rounded-full bg-blue-500/5 blur-[100px]"
-        style={{ transform: `translate(${mouse.x * -15}px, ${mouse.y * -15}px)` }}
+        className="absolute bottom-1/4 -left-32 w-[400px] h-[400px] rounded-full bg-blue-500/5 blur-[100px]"
+        style={{ transform: `translate(${mouse.x * 15}px, ${mouse.y * 15}px)` }}
       />
-      
+
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
         <div 
           ref={titleRef as any}
-          className={`text-center mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
+          className={`text-center mb-12 md:mb-16 reveal-on-scroll ${titleVisible ? 'visible' : ''}`}
         >
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
-            {language === "ar" ? "آراء العملاء" : "Client Feedback"}
+            {language === "ar" ? "شركاء النجاح" : "Partners in Success"}
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
-            {language === "ar" ? "ماذا يقول " : "What Our "}<span className="text-gradient">{language === "ar" ? "عملاؤنا" : "Clients Say"}</span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 md:mb-5">
+            {language === "ar" ? "عملاؤنا الكرام" : "Our Valued Clients"}
           </h2>
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+            {language === "ar" 
+              ? "نفخر بخدمة أبرز المؤسسات الحكومية والخاصة في المملكة العربية السعودية"
+              : "Proudly serving leading government and private institutions across Saudi Arabia"
+            }
+          </p>
         </div>
 
-        <div className="relative max-w-4xl mx-auto">
-          <div className={`glass-card p-8 md:p-12 rounded-3xl relative group ${isRTL ? 'text-right' : ''}`}>
-            <div className="absolute -inset-px rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            
-            <div className="relative">
-              <Quote className={`h-12 w-12 text-primary/30 mb-6 ${isRTL ? 'transform scale-x-[-1]' : ''}`} />
-              
-              <div className={`flex gap-1 mb-6 ${isRTL ? 'justify-end' : ''}`}>
-                {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-primary text-primary" />
-                ))}
-              </div>
-              
-              <blockquote className="text-xl md:text-2xl text-foreground leading-relaxed mb-8 font-medium">
-                "{testimonials[currentIndex].quote}"
-              </blockquote>
-              
-              <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
-                <div>
-                  <div className="font-semibold text-lg">{testimonials[currentIndex].author}</div>
-                  <div className="text-muted-foreground">{testimonials[currentIndex].role}</div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+          {clientSectors.map((sector, index) => (
+            <Card 
+              key={sector.title}
+              className={`p-5 md:p-6 bg-card/30 backdrop-blur-xl border-border/30 hover:bg-card/60 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 group hover:-translate-y-2 stagger-${(index % 5) + 1} ${isRTL ? 'text-right' : ''}`}
+              data-testid={`card-client-sector-${index}`}
+            >
+              <div className={`flex items-start gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/10 flex items-center justify-center shrink-0 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
+                  <sector.icon className="h-6 w-6 md:h-7 md:w-7 text-primary" />
                 </div>
-                
-                <div className={`flex gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={prevTestimonial}
-                    className="glass border-border/30 hover:bg-primary/10 hover:border-primary/30 transition-all duration-300"
-                    data-testid="button-prev-testimonial"
-                  >
-                    <ChevronLeft className={`h-5 w-5 ${isRTL ? 'rotate-180' : ''}`} />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={nextTestimonial}
-                    className="glass border-border/30 hover:bg-primary/10 hover:border-primary/30 transition-all duration-300"
-                    data-testid="button-next-testimonial"
-                  >
-                    <ChevronRight className={`h-5 w-5 ${isRTL ? 'rotate-180' : ''}`} />
-                  </Button>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-base md:text-lg font-semibold text-foreground mb-2">{sector.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{sector.description}</p>
                 </div>
               </div>
-            </div>
-          </div>
-          
-          <div className="flex justify-center gap-2 mt-6">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  index === currentIndex ? 'w-8 bg-primary' : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
-                }`}
-                data-testid={`dot-testimonial-${index}`}
-              />
-            ))}
-          </div>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
