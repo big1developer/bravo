@@ -1,17 +1,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import { Link } from "wouter";
 import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-import kingAbdulazizAirBase from "@assets/King-Abdulaziz-Air-Base-1666694818810_1765432670625.webp";
-import kingFaisalAirBase from "@assets/A_U.S._Marine_Corps_KC-130J_Hercules_aircraft_assigned_to_the__1765432670624.jpg";
-import ministryOfJustice from "@assets/Justice-Ministry-Launches-Unified-Translation-Services-via-e-L_1765432670625.jpg";
-import ministryOfInterior from "@assets/Ministry_of_Interior_Buildings_Cleaning_1765432912854.jpg";
-import alNassrClub from "@assets/Al-Nassr_Sports_Club_–_Riyadh_Region_1765432670625.webp";
-import ministryOfIndustry from "@assets/Ministry_of_Industry_and_Mineral_Resources_–_Riyadh_City_1765432670625.jpg";
+import { useQuery } from "@tanstack/react-query";
+import type { Project } from "@shared/schema";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface ProjectsSectionProps {
   showFilters?: boolean;
@@ -24,76 +20,23 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
   const { ref: parallaxRef, offset } = useParallax(0.08);
   const { language, isRTL } = useLanguage();
 
-  const projects = [
-    {
-      id: 1,
-      title: language === "ar" ? "قاعدة الملك عبدالعزيز الجوية - القطاع الشرقي" : "King Abdulaziz Air Base - Eastern Sector",
-      client: language === "ar" ? "وزارة الدفاع - القوات الجوية الملكية السعودية" : "Ministry of Defense - Royal Saudi Air Force",
-      category: language === "ar" ? "تشغيل وصيانة ونظافة" : "Operation, Maintenance & Cleaning",
-      location: language === "ar" ? "المنطقة الشرقية" : "Eastern Region",
-      image: kingAbdulazizAirBase,
-      type: "government",
-      value: "384,530,750",
-      workers: 870,
-    },
-    {
-      id: 2,
-      title: language === "ar" ? "قاعدة الملك فيصل الجوية - القطاع الشمالي" : "King Faisal Air Base - Northern Sector",
-      client: language === "ar" ? "وزارة الدفاع - القوات الجوية الملكية السعودية" : "Ministry of Defense - Royal Saudi Air Force",
-      category: language === "ar" ? "صيانة ونظافة" : "Maintenance & Cleaning",
-      location: language === "ar" ? "منطقة تبوك" : "Tabuk Region",
-      image: kingFaisalAirBase,
-      type: "government",
-      value: "124,998,761",
-      workers: 500,
-    },
-    {
-      id: 3,
-      title: language === "ar" ? "فرع وزارة العدل بمنطقة مكة المكرمة" : "Ministry of Justice Branch - Makkah Region",
-      client: language === "ar" ? "وزارة العدل" : "Ministry of Justice",
-      category: language === "ar" ? "صيانة ونظافة" : "Maintenance & Cleaning",
-      location: language === "ar" ? "منطقة مكة المكرمة" : "Makkah Region",
-      image: ministryOfJustice,
-      type: "government",
-      value: "42,238,161",
-      workers: 300,
-    },
-    {
-      id: 4,
-      title: language === "ar" ? "نظافة مباني وزارة الداخلية ومرافقها" : "Ministry of Interior Buildings Cleaning",
-      client: language === "ar" ? "وزارة الداخلية" : "Ministry of Interior",
-      category: language === "ar" ? "نظافة وإزالة مخلفات" : "Cleaning & Waste Removal",
-      location: language === "ar" ? "مدينة الرياض" : "Riyadh City",
-      image: ministryOfInterior,
-      type: "government",
-      value: "23,994,928",
-      workers: 70,
-    },
-    {
-      id: 5,
-      title: language === "ar" ? "نادي النصر الرياضي" : "Al-Nassr Sports Club",
-      client: language === "ar" ? "وزارة الرياضة" : "Ministry of Sports",
-      category: language === "ar" ? "تشغيل وصيانة ونظافة" : "Operation, Maintenance & Cleaning",
-      location: language === "ar" ? "منطقة الرياض" : "Riyadh Region",
-      image: alNassrClub,
-      type: "private",
-      value: "18,025,352",
-      workers: 300,
-    },
-    {
-      id: 6,
-      title: language === "ar" ? "وزارة الصناعة والثروة المعدنية" : "Ministry of Industry and Mineral Resources",
-      client: language === "ar" ? "وزارة الصناعة والثروة المعدنية" : "Ministry of Industry and Mineral Resources",
-      category: language === "ar" ? "تشغيل وصيانة ونظافة" : "Operation, Maintenance & Cleaning",
-      location: language === "ar" ? "مدينة الرياض" : "Riyadh City",
-      image: ministryOfIndustry,
-      type: "government",
-      value: "18,371,763",
-      workers: 100,
-    },
-  ];
+  const { data: projects = [], isLoading } = useQuery<Project[]>({
+    queryKey: ["/api/projects"],
+  });
+
+  const mappedProjects = projects.map((project) => ({
+    id: project.id,
+    title: language === "ar" ? project.titleAr : project.titleEn,
+    client: language === "ar" ? project.clientAr : project.clientEn,
+    category: language === "ar" ? project.categoryAr : project.categoryEn,
+    location: language === "ar" ? project.locationAr : project.locationEn,
+    image: project.imageUrl || "",
+    type: project.type || "government",
+    value: project.contractValue || "",
+    workers: project.workers || 0,
+  }));
   
-  const filteredProjects = projects.filter(
+  const filteredProjects = mappedProjects.filter(
     (p) => activeFilter === "all" || p.type === activeFilter
   );
   
@@ -156,18 +99,32 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {displayProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              {...project}
-              index={index}
-              onClick={() => console.log(`Project clicked: ${project.title}`)}
-            />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="rounded-lg overflow-hidden">
+                <Skeleton className="aspect-[4/3] w-full" />
+                <div className="p-4 space-y-2">
+                  <Skeleton className="h-5 w-3/4" />
+                  <Skeleton className="h-4 w-1/2" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {displayProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                {...project}
+                index={index}
+                onClick={() => console.log(`Project clicked: ${project.title}`)}
+              />
+            ))}
+          </div>
+        )}
 
-        {limit && (
+        {limit && !isLoading && displayProjects.length > 0 && (
           <div className="text-center mt-14">
             <Link href="/projects">
               <Button 

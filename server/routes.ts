@@ -63,6 +63,11 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/projects", async (req, res) => {
+    const projects = await storage.getProjects();
+    res.json(projects);
+  });
+
   app.get("/api/admin/careers", adminAuth, async (req, res) => {
     const requests = await storage.getCareerRequests();
     res.json(requests);
