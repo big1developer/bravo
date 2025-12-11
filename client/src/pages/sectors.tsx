@@ -494,7 +494,7 @@ export default function Sectors() {
               {[
                 { value: "33+", label: t("whyBravo.yearsExp") },
                 { value: "500+", label: t("whyBravo.projectsDelivered") },
-                { value: "98%", label: t("whyBravo.clientRetention") },
+                { value: "100%", label: t("whyBravo.clientRetention") },
                 { value: "5", label: t("whyBravo.coreSectors") },
               ].map((stat, index) => (
                 <Card 

@@ -70,7 +70,7 @@ export default function About() {
     { value: 33, suffix: "+", label: language === "ar" ? "سنوات من التميز" : "Years of Excellence" },
     { value: 3000, suffix: "+", label: language === "ar" ? "أعضاء الفريق" : "Team Members" },
     { value: 500, suffix: "+", label: language === "ar" ? "مشاريع مكتملة" : "Projects Completed" },
-    { value: 98, suffix: "%", label: language === "ar" ? "رضا العملاء" : "Client Satisfaction" },
+    { value: 100, suffix: "%", label: language === "ar" ? "رضا العملاء" : "Client Satisfaction" },
   ];
 
   const certifications = [
