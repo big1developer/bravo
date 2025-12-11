@@ -40,7 +40,7 @@ export default function NewsSection() {
   ];
 
   return (
-    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-news">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden" data-testid="section-news">
       <div 
         className="absolute top-1/4 -left-48 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px]"
         style={{ transform: `translateY(${offset * 0.2}px)` }}
@@ -55,7 +55,7 @@ export default function NewsSection() {
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
               {language === "ar" ? "آخر التحديثات" : "Latest Updates"}
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
               {language === "ar" ? "الأخبار و" : "News & "}<span className="text-gradient">{language === "ar" ? "المستجدات" : "Insights"}</span>
             </h2>
           </div>
@@ -65,7 +65,7 @@ export default function NewsSection() {
           </Button>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
           {news.map((item, index) => (
             <article
               key={item.id}
@@ -77,6 +77,7 @@ export default function NewsSection() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

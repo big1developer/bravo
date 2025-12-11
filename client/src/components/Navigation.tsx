@@ -136,15 +136,17 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-80 bg-sidebar/95 backdrop-blur-2xl border-l-white/10">
+              <SheetContent side={isRTL ? "left" : "right"} className={`w-80 bg-sidebar/95 backdrop-blur-2xl ${isRTL ? 'border-r-white/10' : 'border-l-white/10'}`}>
                 <div className="flex flex-col gap-6 pt-8">
-                  <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className="h-10 w-auto" />
+                  <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className={`h-10 w-auto ${isRTL ? 'mr-auto' : ''}`} />
                   <nav className="flex flex-col gap-2">
                     {navItems.map((item, index) => (
                       <Link key={item.href} href={item.href} onClick={() => setIsOpen(false)}>
                         <Button
                           variant="ghost"
-                          className={`w-full justify-start text-lg transition-all duration-500 stagger-${index + 1} ${
+                          className={`w-full text-lg transition-all duration-500 stagger-${index + 1} ${
+                            isRTL ? 'justify-end text-right' : 'justify-start'
+                          } ${
                             isActive(item.href)
                               ? "bg-white/10 text-white"
                               : "text-sidebar-foreground/70 hover:text-white hover:bg-white/5"
@@ -159,15 +161,15 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
                   <div className="pt-4 border-t border-sidebar-border/30 space-y-3">
                     <Button
                       variant="outline"
-                      className="w-full justify-start text-sidebar-foreground/70 hover:text-white border-white/20"
+                      className={`w-full text-sidebar-foreground/70 hover:text-white border-white/20 ${isRTL ? 'justify-end flex-row-reverse' : 'justify-start'}`}
                       onClick={() => setLanguage(language === "en" ? "ar" : "en")}
                       data-testid="button-mobile-language-toggle"
                     >
-                      <Languages className="h-4 w-4 mr-2" />
+                      <Languages className={`h-4 w-4 ${isRTL ? 'ml-2' : 'mr-2'}`} />
                       {language === "en" ? "العربية" : "English"}
                     </Button>
                     <a href="tel:920003552">
-                      <Button variant="default" className="w-full group">
+                      <Button variant="default" className={`w-full group ${isRTL ? 'flex-row-reverse' : ''}`}>
                         <Phone className={`h-4 w-4 transition-transform group-hover:rotate-12 ${isRTL ? 'ml-2' : 'mr-2'}`} />
                         {language === "ar" ? "اتصل: 920003552" : "Call Now: 920003552"}
                       </Button>

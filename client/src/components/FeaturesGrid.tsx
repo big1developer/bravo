@@ -22,7 +22,7 @@ export default function FeaturesGrid() {
   ];
 
   return (
-    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-muted/20 relative overflow-hidden content-auto" data-testid="section-features-grid">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-muted/20 relative overflow-hidden" data-testid="section-features-grid">
       <div 
         className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
       />

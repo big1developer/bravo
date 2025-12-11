@@ -66,8 +66,8 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
         <div className="absolute bottom-[35%] left-[25%] w-1 h-1 rounded-full bg-cyan-400/40 animate-pulse" style={{ animationDelay: "0.5s" }} />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-8 py-20 md:py-32">
-        <div className={`max-w-3xl ${isRTL ? 'mr-auto text-right' : 'ml-0'}`}>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 lg:px-8 py-16 sm:py-20 md:py-28 lg:py-32">
+        <div className={`max-w-3xl ${isRTL ? 'ml-auto text-right' : 'mr-auto'}`}>
           <div className={`inline-flex items-center gap-3 px-5 py-2.5 rounded-full glass border-white/20 mb-6 md:mb-8 animate-slide-up group cursor-default rtl-preserve ${isRTL ? 'flex-row-reverse' : ''}`}>
             <span className="relative w-2.5 h-2.5">
               <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
@@ -99,7 +99,7 @@ export default function HeroSection({ onExploreServices, onViewProjects, onConta
             {t("hero.subtitle")}
           </p>
 
-          <div className={`flex flex-wrap gap-3 md:gap-4 animate-slide-up rtl-preserve ${isRTL ? 'flex-row-reverse justify-end' : ''}`} style={{ animationDelay: "0.6s" }}>
+          <div className={`flex flex-wrap gap-3 md:gap-4 animate-slide-up ${isRTL ? 'flex-row-reverse' : ''}`} style={{ animationDelay: "0.6s" }}>
             <Button
               size="lg"
               onClick={onExploreServices}

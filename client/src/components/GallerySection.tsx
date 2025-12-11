@@ -59,7 +59,7 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
   };
 
   return (
-    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-gallery">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden" data-testid="section-gallery">
       <div 
         className="absolute top-1/4 -right-48 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[120px]"
         style={{ transform: `translateY(${offset * 0.25}px)` }}
@@ -77,7 +77,7 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
             {language === "ar" ? "أعمالنا" : "Our Work"}
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-5">
             {language === "ar" ? "معرض " : "Project "}<span className="text-gradient">{language === "ar" ? "المشاريع" : "Gallery"}</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -122,6 +122,7 @@ export default function GallerySection({ showFilters = true }: GallerySectionPro
                 <img
                   src={image.src}
                   alt={image.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-all duration-1000"
                   style={{
                     transform: hoveredImage === image.id ? 'scale(1.15)' : 'scale(1)',

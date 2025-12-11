@@ -46,6 +46,7 @@ export default function ProjectCard({ title, client, category, location, image, 
         <img
           src={image}
           alt={title}
+          loading="lazy"
           className="w-full h-full object-cover transition-all duration-1000"
           style={{
             transform: isHovered ? `scale(1.15) translate(${mousePosition.x * -2}px, ${mousePosition.y * -2}px)` : 'scale(1)',

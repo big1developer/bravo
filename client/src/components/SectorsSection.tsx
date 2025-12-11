@@ -45,7 +45,7 @@ export default function SectorsSection({ showAll = false }: SectorsSectionProps)
   const displaySectors = showAll ? sectors : sectors.slice(0, 3);
 
   return (
-    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden content-auto" data-testid="section-sectors">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden" data-testid="section-sectors">
       <div 
         className="absolute top-1/4 -right-32 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[100px]"
         style={{ transform: `translateY(${offset * 0.3}px)` }}

@@ -13,7 +13,7 @@ export default function CTASection() {
   return (
     <section
       ref={parallaxRef as any}
-      className="relative py-16 md:py-24 lg:py-36 overflow-hidden content-auto"
+      className="relative py-12 md:py-20 lg:py-32 overflow-hidden"
       data-testid="section-cta"
     >
       <div

@@ -42,7 +42,7 @@ export default function AboutSection({ showFull = false }: AboutSectionProps) {
   ];
 
   return (
-    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden content-auto" data-testid="section-about">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden" data-testid="section-about">
       <div 
         className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent"
         style={{ transform: `translateX(${offset * 0.1}px)` }}
