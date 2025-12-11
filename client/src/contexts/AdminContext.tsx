@@ -15,18 +15,30 @@ interface AdminContextType {
 
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
-export function AdminProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AdminUser | null>(null);
-  const [token, setToken] = useState<string | null>(null);
+function getInitialToken(): string | null {
+  if (typeof window !== 'undefined') {
+    return localStorage.getItem("adminToken");
+  }
+  return null;
+}
 
-  useEffect(() => {
-    const savedToken = localStorage.getItem("adminToken");
+function getInitialUser(): AdminUser | null {
+  if (typeof window !== 'undefined') {
     const savedUser = localStorage.getItem("adminUser");
-    if (savedToken && savedUser) {
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+    if (savedUser) {
+      try {
+        return JSON.parse(savedUser);
+      } catch {
+        return null;
+      }
     }
-  }, []);
+  }
+  return null;
+}
+
+export function AdminProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<AdminUser | null>(getInitialUser);
+  const [token, setToken] = useState<string | null>(getInitialToken);
 
   const login = async (username: string, password: string): Promise<boolean> => {
     try {

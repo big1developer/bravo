@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useLocation, Link, Route, Switch } from "wouter";
+import { useEffect, useState } from "react";
+import { useLocation, Link } from "wouter";
 import { useAdmin } from "@/contexts/AdminContext";
 import { Button } from "@/components/ui/button";
 import { 
@@ -13,7 +13,6 @@ import {
   Menu,
   X
 } from "lucide-react";
-import { useState } from "react";
 
 import AdminDashboard from "./dashboard";
 import AdminCareers from "./careers";
@@ -72,19 +71,19 @@ export default function AdminLayout() {
             {navItems.map((item) => {
               const isActive = location === item.path || (item.path !== "/admin" && location.startsWith(item.path));
               return (
-                <Link key={item.path} href={item.path}>
-                  <a
-                    className={`flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${
-                      isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover-elevate"
-                    }`}
-                    onClick={() => setSidebarOpen(false)}
-                    data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    <item.icon className="w-5 h-5" />
-                    <span>{item.label}</span>
-                  </a>
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className={`flex items-center gap-3 px-3 py-2 rounded-md transition-colors ${
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover-elevate"
+                  }`}
+                  onClick={() => setSidebarOpen(false)}
+                  data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  <item.icon className="w-5 h-5" />
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
@@ -105,14 +104,12 @@ export default function AdminLayout() {
 
       <main className="lg:pl-64 pt-16 lg:pt-0">
         <div className="p-6">
-          <Switch>
-            <Route path="/admin" component={AdminDashboard} />
-            <Route path="/admin/careers" component={AdminCareers} />
-            <Route path="/admin/contacts" component={AdminContacts} />
-            <Route path="/admin/projects" component={AdminProjects} />
-            <Route path="/admin/news" component={AdminNews} />
-            <Route path="/admin/settings" component={AdminSettings} />
-          </Switch>
+          {location === "/admin" && <AdminDashboard />}
+          {location === "/admin/careers" && <AdminCareers />}
+          {location === "/admin/contacts" && <AdminContacts />}
+          {location === "/admin/projects" && <AdminProjects />}
+          {location === "/admin/news" && <AdminNews />}
+          {location === "/admin/settings" && <AdminSettings />}
         </div>
       </main>
     </div>

@@ -66,6 +66,7 @@ function Router() {
     return (
       <Switch>
         <Route path="/admin/login" component={AdminLogin} />
+        <Route path="/admin" component={AdminLayout} />
         <Route path="/admin/:rest*" component={AdminLayout} />
       </Switch>
     );

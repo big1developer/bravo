@@ -24,7 +24,7 @@ export default function AdminLogin() {
     setLoading(false);
     
     if (success) {
-      setLocation("/admin");
+      window.location.href = "/admin";
     } else {
       setError("Invalid username or password");
     }
