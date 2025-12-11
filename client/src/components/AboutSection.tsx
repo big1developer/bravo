@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowRight, Target, Eye, Gem, Users, Award, TrendingUp } from "lucide-react";
+import { ArrowRight, Target, Eye, Gem, Users, Award, TrendingUp, Crown, Briefcase } from "lucide-react";
 import { Link } from "wouter";
 import { useScrollAnimation, useParallax, useMousePosition } from "@/hooks/use-scroll-animation";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -20,6 +20,25 @@ export default function AboutSection({ showFull = false }: AboutSectionProps) {
     { icon: Users, label: language === "ar" ? "الاحترافية والعمل الجماعي" : "Professionalism & Teamwork" },
     { icon: Award, label: language === "ar" ? "تمكين العقول المبدعة" : "Empowering Creative Minds" },
     { icon: TrendingUp, label: language === "ar" ? "رفع معايير القطاع" : "Raising Sector Standards" },
+  ];
+
+  const leadership = [
+    {
+      icon: Crown,
+      name: language === "ar" ? "سعد محمد المالكي" : "Saad Mohammed Al-Maliki",
+      role: language === "ar" ? "رئيس مجلس الإدارة" : "Chairman of the Board",
+      description: language === "ar" 
+        ? "يقود رؤية الشركة الاستراتيجية ويوجه مجلس الإدارة نحو تحقيق أهداف رؤية 2030"
+        : "Leads the company's strategic vision and guides the board towards achieving Vision 2030 goals"
+    },
+    {
+      icon: Briefcase,
+      name: language === "ar" ? "م. رضا محمد السيد جويلي" : "Eng. Reda Mohamed El Sayed Gewil",
+      role: language === "ar" ? "الرئيس التنفيذي" : "Chief Executive Officer",
+      description: language === "ar"
+        ? "يشرف على العمليات اليومية ويقود التميز التشغيلي عبر جميع قطاعات الأعمال"
+        : "Oversees daily operations and drives operational excellence across all business sectors"
+    },
   ];
 
   const visionMission = [
@@ -111,20 +130,42 @@ export default function AboutSection({ showFull = false }: AboutSectionProps) {
 
         {showFull && (
           <>
-            <div className="mt-20 pt-16 border-t border-border/30">
-              <h3 className="text-2xl font-bold text-foreground mb-10 text-center">
+            <div className="mt-16 md:mt-20 pt-12 md:pt-16 border-t border-border/30">
+              <h3 className="text-xl md:text-2xl font-bold text-foreground mb-8 md:mb-10 text-center">
+                {language === "ar" ? "القيادة التنفيذية" : "Executive Leadership"}
+              </h3>
+              <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                {leadership.map((leader, index) => (
+                  <Card 
+                    key={leader.name} 
+                    className={`p-6 md:p-8 bg-card/30 backdrop-blur-xl border-border/30 hover:bg-card/60 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 group hover:-translate-y-2 stagger-${index + 1} ${isRTL ? 'text-right' : ''}`}
+                    data-testid={`card-leader-${index}`}
+                  >
+                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/10 flex items-center justify-center mb-5 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 ${isRTL ? 'mr-0 ml-auto' : ''}`}>
+                      <leader.icon className="h-7 w-7 text-primary" />
+                    </div>
+                    <h4 className="text-lg font-bold text-foreground mb-1">{leader.name}</h4>
+                    <p className="text-primary font-semibold text-sm mb-3">{leader.role}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{leader.description}</p>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-16 md:mt-20 pt-12 md:pt-16 border-t border-border/30">
+              <h3 className="text-xl md:text-2xl font-bold text-foreground mb-8 md:mb-10 text-center">
                 {language === "ar" ? "قيمنا الأساسية" : "Our Core Values"}
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
                 {values.map((value, index) => (
                   <Card 
                     key={value.label} 
-                    className={`p-6 text-center bg-card/30 backdrop-blur-xl border-border/30 hover:bg-card/60 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 group hover:-translate-y-2 stagger-${index + 1}`}
+                    className={`p-4 md:p-6 text-center bg-card/30 backdrop-blur-xl border-border/30 hover:bg-card/60 hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 group hover:-translate-y-2 stagger-${index + 1}`}
                   >
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/10 flex items-center justify-center mx-auto mb-4 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
-                      <value.icon className="h-7 w-7 text-primary" />
+                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/10 flex items-center justify-center mx-auto mb-3 md:mb-4 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
+                      <value.icon className="h-6 w-6 md:h-7 md:w-7 text-primary" />
                     </div>
-                    <span className="text-sm font-medium text-foreground">{value.label}</span>
+                    <span className="text-xs md:text-sm font-medium text-foreground">{value.label}</span>
                   </Card>
                 ))}
               </div>
