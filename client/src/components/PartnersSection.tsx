@@ -9,12 +9,8 @@ export default function PartnersSection() {
   const { language } = useLanguage();
 
   const partners = [
-    { icon: Building2, name: language === "ar" ? "أرامكو السعودية" : "Saudi Aramco" },
-    { icon: Landmark, name: language === "ar" ? "سابك" : "SABIC" },
-    { icon: Factory, name: language === "ar" ? "معادن" : "Ma'aden" },
-    { icon: Globe, name: language === "ar" ? "نيوم" : "NEOM" },
-    { icon: Truck, name: language === "ar" ? "الخطوط الحديدية السعودية" : "Saudi Railways" },
-    { icon: Handshake, name: language === "ar" ? "البحر الأحمر العالمية" : "Red Sea Global" },
+    { icon: Globe, name: language === "ar" ? "مجموعة تشييد المطارات الصينية" : "China Airport Construction Group (CACC)" },
+    { icon: Handshake, name: language === "ar" ? "الشركة العربية القابضة" : "The Arab Holding Company (APH)" },
   ];
 
   return (
@@ -38,11 +34,11 @@ export default function PartnersSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="flex flex-wrap justify-center gap-6 max-w-2xl mx-auto">
           {partners.map((partner, index) => (
             <div
               key={partner.name}
-              className={`group flex flex-col items-center justify-center p-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-500 cursor-pointer hover:-translate-y-2 stagger-${(index % 5) + 1}`}
+              className={`group flex flex-col items-center justify-center p-8 min-w-[200px] rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-500 cursor-pointer hover:-translate-y-2 stagger-${(index % 5) + 1}`}
             >
               <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center mb-3 transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
                 <partner.icon className="h-7 w-7 text-white/80" />

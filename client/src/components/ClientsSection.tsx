@@ -10,18 +10,18 @@ export default function ClientsSection() {
   const { language } = useLanguage();
 
   const clients = [
-    { id: 1, name: language === "ar" ? "وزارة الداخلية" : "Ministry of Interior", icon: Shield },
-    { id: 2, name: language === "ar" ? "وزارة الدفاع" : "Ministry of Defense", icon: Shield },
-    { id: 3, name: language === "ar" ? "وزارة العدل" : "Ministry of Justice", icon: Scale },
-    { id: 4, name: language === "ar" ? "وزارة التعليم العالي" : "Ministry of Higher Education", icon: BookOpen },
+    { id: 1, name: language === "ar" ? "وزارة الدفاع" : "Ministry of Defense", icon: Shield },
+    { id: 2, name: language === "ar" ? "القوات الجوية الملكية السعودية" : "Royal Saudi Air Force", icon: Plane },
+    { id: 3, name: language === "ar" ? "وزارة الداخلية" : "Ministry of Interior", icon: Shield },
+    { id: 4, name: language === "ar" ? "وزارة العدل" : "Ministry of Justice", icon: Scale },
     { id: 5, name: language === "ar" ? "وزارة المالية" : "Ministry of Finance", icon: Landmark },
-    { id: 6, name: language === "ar" ? "القوات الجوية الملكية السعودية" : "Royal Saudi Air Force", icon: Plane },
-    { id: 7, name: language === "ar" ? "جامعة الملك سعود" : "King Saud University", icon: GraduationCap },
-    { id: 8, name: language === "ar" ? "نادي النصر" : "Al-Nassr FC", icon: Trophy },
-    { id: 9, name: language === "ar" ? "نادي الهلال" : "Al-Hilal FC", icon: Trophy },
-    { id: 10, name: language === "ar" ? "نادي الرياض" : "Al-Riyadh FC", icon: Trophy },
-    { id: 11, name: language === "ar" ? "جامعة الأميرة نورة" : "Princess Noura University", icon: GraduationCap },
-    { id: 12, name: language === "ar" ? "جامعة الملك عبدالعزيز" : "King Abdulaziz University", icon: GraduationCap },
+    { id: 6, name: language === "ar" ? "وزارة التعليم العالي" : "Ministry of Higher Education", icon: BookOpen },
+    { id: 7, name: language === "ar" ? "وزارة الرياضة" : "Ministry of Sports", icon: Trophy },
+    { id: 8, name: language === "ar" ? "الخطوط السعودية" : "Saudi Airlines", icon: Plane },
+    { id: 9, name: language === "ar" ? "جامعة الأميرة نورة" : "Princess Noura University", icon: GraduationCap },
+    { id: 10, name: language === "ar" ? "جامعة الملك عبدالعزيز" : "King Abdulaziz University", icon: GraduationCap },
+    { id: 11, name: language === "ar" ? "جامعة حائل" : "Hail University", icon: GraduationCap },
+    { id: 12, name: language === "ar" ? "جامعة جازان" : "Jazan University", icon: GraduationCap },
   ];
 
   return (
