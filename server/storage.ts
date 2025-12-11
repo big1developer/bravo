@@ -1,20 +1,78 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { 
+  type User, type InsertUser,
+  type CareerRequest, type InsertCareerRequest,
+  type ContactRequest, type InsertContactRequest,
+  type Project, type InsertProject,
+  type NewsArticle, type InsertNewsArticle,
+  type SiteSetting, type InsertSiteSetting
+} from "@shared/schema";
 import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+
+  getCareerRequests(): Promise<CareerRequest[]>;
+  getCareerRequest(id: string): Promise<CareerRequest | undefined>;
+  createCareerRequest(request: InsertCareerRequest): Promise<CareerRequest>;
+  updateCareerRequest(id: string, updates: Partial<CareerRequest>): Promise<CareerRequest | undefined>;
+  deleteCareerRequest(id: string): Promise<boolean>;
+
+  getContactRequests(): Promise<ContactRequest[]>;
+  getContactRequest(id: string): Promise<ContactRequest | undefined>;
+  createContactRequest(request: InsertContactRequest): Promise<ContactRequest>;
+  updateContactRequest(id: string, updates: Partial<ContactRequest>): Promise<ContactRequest | undefined>;
+  deleteContactRequest(id: string): Promise<boolean>;
+
+  getProjects(): Promise<Project[]>;
+  getProject(id: string): Promise<Project | undefined>;
+  createProject(project: InsertProject): Promise<Project>;
+  updateProject(id: string, updates: Partial<Project>): Promise<Project | undefined>;
+  deleteProject(id: string): Promise<boolean>;
+
+  getNewsArticles(): Promise<NewsArticle[]>;
+  getNewsArticle(id: string): Promise<NewsArticle | undefined>;
+  createNewsArticle(article: InsertNewsArticle): Promise<NewsArticle>;
+  updateNewsArticle(id: string, updates: Partial<NewsArticle>): Promise<NewsArticle | undefined>;
+  deleteNewsArticle(id: string): Promise<boolean>;
+
+  getSiteSettings(): Promise<SiteSetting[]>;
+  getSiteSetting(key: string): Promise<SiteSetting | undefined>;
+  upsertSiteSetting(setting: InsertSiteSetting): Promise<SiteSetting>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private careerRequests: Map<string, CareerRequest>;
+  private contactRequests: Map<string, ContactRequest>;
+  private projects: Map<string, Project>;
+  private newsArticles: Map<string, NewsArticle>;
+  private siteSettings: Map<string, SiteSetting>;
 
   constructor() {
     this.users = new Map();
+    this.careerRequests = new Map();
+    this.contactRequests = new Map();
+    this.projects = new Map();
+    this.newsArticles = new Map();
+    this.siteSettings = new Map();
+    
+    this.seedAdminUser();
+  }
+
+  private async seedAdminUser() {
+    const existingAdmin = await this.getUserByUsername("admin");
+    if (!existingAdmin) {
+      const id = randomUUID();
+      const admin: User = {
+        id,
+        username: "admin",
+        password: "admin123",
+        role: "admin"
+      };
+      this.users.set(id, admin);
+    }
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -29,9 +87,170 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { ...insertUser, id, role: "admin" };
     this.users.set(id, user);
     return user;
+  }
+
+  async getCareerRequests(): Promise<CareerRequest[]> {
+    return Array.from(this.careerRequests.values()).sort(
+      (a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
+  }
+
+  async getCareerRequest(id: string): Promise<CareerRequest | undefined> {
+    return this.careerRequests.get(id);
+  }
+
+  async createCareerRequest(request: InsertCareerRequest): Promise<CareerRequest> {
+    const id = randomUUID();
+    const careerRequest: CareerRequest = {
+      ...request,
+      id,
+      status: "new",
+      notes: null,
+      createdAt: new Date()
+    };
+    this.careerRequests.set(id, careerRequest);
+    return careerRequest;
+  }
+
+  async updateCareerRequest(id: string, updates: Partial<CareerRequest>): Promise<CareerRequest | undefined> {
+    const existing = this.careerRequests.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...updates };
+    this.careerRequests.set(id, updated);
+    return updated;
+  }
+
+  async deleteCareerRequest(id: string): Promise<boolean> {
+    return this.careerRequests.delete(id);
+  }
+
+  async getContactRequests(): Promise<ContactRequest[]> {
+    return Array.from(this.contactRequests.values()).sort(
+      (a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
+  }
+
+  async getContactRequest(id: string): Promise<ContactRequest | undefined> {
+    return this.contactRequests.get(id);
+  }
+
+  async createContactRequest(request: InsertContactRequest): Promise<ContactRequest> {
+    const id = randomUUID();
+    const contactRequest: ContactRequest = {
+      ...request,
+      id,
+      status: "new",
+      notes: null,
+      createdAt: new Date()
+    };
+    this.contactRequests.set(id, contactRequest);
+    return contactRequest;
+  }
+
+  async updateContactRequest(id: string, updates: Partial<ContactRequest>): Promise<ContactRequest | undefined> {
+    const existing = this.contactRequests.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...updates };
+    this.contactRequests.set(id, updated);
+    return updated;
+  }
+
+  async deleteContactRequest(id: string): Promise<boolean> {
+    return this.contactRequests.delete(id);
+  }
+
+  async getProjects(): Promise<Project[]> {
+    return Array.from(this.projects.values()).sort(
+      (a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
+  }
+
+  async getProject(id: string): Promise<Project | undefined> {
+    return this.projects.get(id);
+  }
+
+  async createProject(project: InsertProject): Promise<Project> {
+    const id = randomUUID();
+    const newProject: Project = {
+      ...project,
+      id,
+      createdAt: new Date()
+    };
+    this.projects.set(id, newProject);
+    return newProject;
+  }
+
+  async updateProject(id: string, updates: Partial<Project>): Promise<Project | undefined> {
+    const existing = this.projects.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...updates };
+    this.projects.set(id, updated);
+    return updated;
+  }
+
+  async deleteProject(id: string): Promise<boolean> {
+    return this.projects.delete(id);
+  }
+
+  async getNewsArticles(): Promise<NewsArticle[]> {
+    return Array.from(this.newsArticles.values()).sort(
+      (a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
+  }
+
+  async getNewsArticle(id: string): Promise<NewsArticle | undefined> {
+    return this.newsArticles.get(id);
+  }
+
+  async createNewsArticle(article: InsertNewsArticle): Promise<NewsArticle> {
+    const id = randomUUID();
+    const newArticle: NewsArticle = {
+      ...article,
+      id,
+      createdAt: new Date()
+    };
+    this.newsArticles.set(id, newArticle);
+    return newArticle;
+  }
+
+  async updateNewsArticle(id: string, updates: Partial<NewsArticle>): Promise<NewsArticle | undefined> {
+    const existing = this.newsArticles.get(id);
+    if (!existing) return undefined;
+    const updated = { ...existing, ...updates };
+    this.newsArticles.set(id, updated);
+    return updated;
+  }
+
+  async deleteNewsArticle(id: string): Promise<boolean> {
+    return this.newsArticles.delete(id);
+  }
+
+  async getSiteSettings(): Promise<SiteSetting[]> {
+    return Array.from(this.siteSettings.values());
+  }
+
+  async getSiteSetting(key: string): Promise<SiteSetting | undefined> {
+    return Array.from(this.siteSettings.values()).find(s => s.key === key);
+  }
+
+  async upsertSiteSetting(setting: InsertSiteSetting): Promise<SiteSetting> {
+    const existing = await this.getSiteSetting(setting.key);
+    if (existing) {
+      const updated: SiteSetting = { ...existing, ...setting, updatedAt: new Date() };
+      this.siteSettings.set(existing.id, updated);
+      return updated;
+    }
+    const id = randomUUID();
+    const newSetting: SiteSetting = {
+      ...setting,
+      id,
+      updatedAt: new Date()
+    };
+    this.siteSettings.set(id, newSetting);
+    return newSetting;
   }
 }
 
