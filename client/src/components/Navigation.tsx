@@ -2,17 +2,12 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Phone, Moon, Sun, Languages } from "lucide-react";
+import { Menu, Phone, Languages } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import logoImage from "@assets/logo_1765256619359.png";
 import logoWhite from "@assets/logo-white_1765256619360.png";
 
-interface NavigationProps {
-  isDark?: boolean;
-  onToggleTheme?: () => void;
-}
-
-export default function Navigation({ isDark = false, onToggleTheme }: NavigationProps) {
+export default function Navigation() {
   const { language, setLanguage, t, isRTL } = useLanguage();
   
   const navItems = [
@@ -90,18 +85,6 @@ export default function Navigation({ isDark = false, onToggleTheme }: Navigation
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onToggleTheme}
-              className={`relative transition-all duration-500 ${(isScrolled || !isHomePage) ? "hover:bg-primary/10" : "text-white hover:bg-white/10"}`}
-              data-testid="button-theme-toggle"
-            >
-              <div className="relative transition-transform duration-500" style={{ transform: isDark ? 'rotate(180deg)' : 'rotate(0deg)' }}>
-                {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-              </div>
-            </Button>
-
             <Button
               variant="ghost"
               size="icon"
