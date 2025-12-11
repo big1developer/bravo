@@ -116,9 +116,13 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
             {displayProjects.map((project, index) => (
               <ProjectCard
                 key={project.id}
-                {...project}
+                id={project.id}
+                title={project.title}
+                client={project.client}
+                category={project.category}
+                location={project.location}
+                image={project.image}
                 index={index}
-                onClick={() => console.log(`Project clicked: ${project.title}`)}
               />
             ))}
           </div>

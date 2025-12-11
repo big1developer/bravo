@@ -31,6 +31,34 @@ Preferred communication style: Simple, everyday language.
 - **API Pattern**: RESTful endpoints prefixed with `/api`
 - **Storage**: Abstract storage interface (IStorage) with in-memory implementation (MemStorage)
 - **Database Ready**: Drizzle ORM configured for PostgreSQL (schema in `shared/schema.ts`)
+- **File Uploads**: Multer for handling multipart/form-data (images stored in `attached_assets/`)
+
+### Admin Panel
+- **Access**: `/admin/login` with credentials (admin/admin123)
+- **Authentication**: Bearer token via Authorization header, stored in localStorage
+- **Features**:
+  - Dashboard with statistics overview
+  - Projects management (CRUD with image upload)
+  - Career requests management
+  - Contact requests management
+  - News articles management
+  - Site settings
+
+### API Endpoints
+**Public:**
+- `GET /api/projects` - List all projects
+- `GET /api/projects/:id` - Get single project details
+- `POST /api/contact` - Submit contact form
+- `POST /api/careers` - Submit career application
+
+**Admin (requires Bearer token):**
+- `POST /api/admin/login` - Authenticate admin
+- `POST /api/admin/upload` - Upload image file
+- `GET/POST/PATCH/DELETE /api/admin/projects` - Manage projects
+- `GET/PATCH/DELETE /api/admin/careers` - Manage career requests
+- `GET/PATCH/DELETE /api/admin/contacts` - Manage contact requests
+- `GET/POST/PATCH/DELETE /api/admin/news` - Manage news articles
+- `GET/PATCH /api/admin/settings` - Manage site settings
 
 ### Build System
 - **Development**: Vite with HMR for frontend, tsx for backend

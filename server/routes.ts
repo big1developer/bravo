@@ -1,6 +1,40 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
+import express from "express";
+import path from "path";
+import fs from "fs";
+import multer from "multer";
 import { storage } from "./storage";
+
+const uploadDir = path.resolve(process.cwd(), "attached_assets");
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const uploadStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    cb(null, uploadDir);
+  },
+  filename: (_req, file, cb) => {
+    const uniqueSuffix = `${Date.now()}_${Math.round(Math.random() * 1e9)}`;
+    const ext = path.extname(file.originalname);
+    const name = path.basename(file.originalname, ext).replace(/[^a-zA-Z0-9_-]/g, "_");
+    cb(null, `${name}_${uniqueSuffix}${ext}`);
+  },
+});
+
+const upload = multer({
+  storage: uploadStorage,
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+    if (allowed.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error("Invalid file type. Only JPEG, PNG, WebP, and GIF are allowed."));
+    }
+  },
+});
 import { 
   insertCareerRequestSchema, 
   insertContactRequestSchema,
@@ -33,6 +67,8 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
 
+  app.use("/attached_assets", express.static(path.resolve(process.cwd(), "attached_assets")));
+
   app.post("/api/admin/login", async (req, res) => {
     const { username, password } = req.body;
     const user = await storage.getUserByUsername(username);
@@ -41,6 +77,22 @@ export async function registerRoutes(
     }
     const token = Buffer.from(JSON.stringify({ id: user.id, username: user.username })).toString("base64");
     res.json({ token, user: { id: user.id, username: user.username } });
+  });
+
+  app.post("/api/admin/upload", adminAuth, (req: AuthRequest, res: Response, next: NextFunction) => {
+    upload.single("image")(req, res, (err: any) => {
+      if (err) {
+        if (err instanceof multer.MulterError) {
+          return res.status(400).json({ error: `Upload error: ${err.message}` });
+        }
+        return res.status(400).json({ error: err.message || "File upload failed" });
+      }
+      if (!req.file) {
+        return res.status(400).json({ error: "No file uploaded" });
+      }
+      const imageUrl = `/attached_assets/${req.file.filename}`;
+      res.json({ imageUrl, filename: req.file.filename });
+    });
   });
 
   app.post("/api/contact", async (req, res) => {
@@ -66,6 +118,12 @@ export async function registerRoutes(
   app.get("/api/projects", async (req, res) => {
     const projects = await storage.getProjects();
     res.json(projects);
+  });
+
+  app.get("/api/projects/:id", async (req, res) => {
+    const project = await storage.getProject(req.params.id);
+    if (!project) return res.status(404).json({ error: "Project not found" });
+    res.json(project);
   });
 
   app.get("/api/admin/careers", adminAuth, async (req, res) => {

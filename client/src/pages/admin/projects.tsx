@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAdmin, adminFetch } from "@/contexts/AdminContext";
 import { queryClient } from "@/lib/queryClient";
-import { Plus, Trash2, Edit, MapPin, Users } from "lucide-react";
-import { useState } from "react";
+import { Plus, Trash2, Edit, MapPin, Users, Upload, ImageIcon } from "lucide-react";
+import { useState, useRef } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,6 +18,9 @@ export default function AdminProjects() {
   const fetcher = adminFetch(token);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { data: projects = [], isLoading } = useQuery<Project[]>({
     queryKey: ["/api/admin/projects"],
@@ -70,7 +73,7 @@ export default function AdminProjects() {
       locationAr: formData.get("locationAr") as string,
       descriptionEn: formData.get("descriptionEn") as string || undefined,
       descriptionAr: formData.get("descriptionAr") as string || undefined,
-      imageUrl: formData.get("imageUrl") as string || undefined,
+      imageUrl: uploadedImageUrl || undefined,
       contractValue: formData.get("contractValue") as string || undefined,
       workers: parseInt(formData.get("workers") as string) || undefined,
       type: formData.get("type") as string || "government",
@@ -85,14 +88,44 @@ export default function AdminProjects() {
     }
   };
 
+  const handleFileUpload = async (file: File) => {
+    setIsUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      const response = await fetch("/api/admin/upload", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+      if (!response.ok) throw new Error("Upload failed");
+      const data = await response.json();
+      setUploadedImageUrl(data.imageUrl);
+    } catch (error) {
+      console.error("Upload error:", error);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   const openEditForm = (project: Project) => {
     setEditingProject(project);
+    setUploadedImageUrl(project.imageUrl || "");
+    setIsFormOpen(true);
+  };
+
+  const openNewForm = () => {
+    setEditingProject(null);
+    setUploadedImageUrl("");
     setIsFormOpen(true);
   };
 
   const closeForm = () => {
     setIsFormOpen(false);
     setEditingProject(null);
+    setUploadedImageUrl("");
   };
 
   return (
@@ -102,7 +135,7 @@ export default function AdminProjects() {
           <h1 className="text-3xl font-bold" data-testid="text-projects-title">Projects</h1>
           <p className="text-muted-foreground mt-1">Manage company projects</p>
         </div>
-        <Button onClick={() => setIsFormOpen(true)} data-testid="button-add-project">
+        <Button onClick={openNewForm} data-testid="button-add-project">
           <Plus className="w-4 h-4 mr-2" />
           Add Project
         </Button>
@@ -221,8 +254,43 @@ export default function AdminProjects() {
             </div>
 
             <div>
-              <Label htmlFor="imageUrl">Image URL</Label>
-              <Input id="imageUrl" name="imageUrl" defaultValue={editingProject?.imageUrl || ""} placeholder="https://..." data-testid="input-image-url" />
+              <Label>Project Image</Label>
+              <div className="mt-2 space-y-3">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleFileUpload(file);
+                  }}
+                  data-testid="input-image-file"
+                />
+                <div className="flex items-center gap-4">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isUploading}
+                    data-testid="button-upload-image"
+                  >
+                    <Upload className="w-4 h-4 mr-2" />
+                    {isUploading ? "Uploading..." : "Upload Image"}
+                  </Button>
+                  {uploadedImageUrl && (
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <ImageIcon className="w-4 h-4" />
+                      <span className="truncate max-w-[200px]">{uploadedImageUrl}</span>
+                    </div>
+                  )}
+                </div>
+                {uploadedImageUrl && (
+                  <div className="relative w-32 h-24 rounded-md overflow-hidden border">
+                    <img src={uploadedImageUrl} alt="Preview" className="w-full h-full object-cover" />
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="grid grid-cols-3 gap-4">

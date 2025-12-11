@@ -1,20 +1,21 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, ArrowUpRight } from "lucide-react";
+import { MapPin, ArrowUpRight, Building2 } from "lucide-react";
 import { useState, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Link } from "wouter";
 
 interface ProjectCardProps {
+  id: string;
   title: string;
   client: string;
   category: string;
   location: string;
   image: string;
-  onClick?: () => void;
   index?: number;
 }
 
-export default function ProjectCard({ title, client, category, location, image, onClick, index = 0 }: ProjectCardProps) {
+export default function ProjectCard({ id, title, client, category, location, image, index = 0 }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
@@ -30,28 +31,34 @@ export default function ProjectCard({ title, client, category, location, image, 
   };
 
   return (
-    <Card
-      ref={cardRef}
-      className={`group overflow-hidden cursor-pointer transition-all duration-700 bg-card/30 backdrop-blur-xl border-border/30 hover:border-primary/30 stagger-${(index % 5) + 1}`}
-      onClick={onClick}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => { setIsHovered(false); setMousePosition({ x: 0, y: 0 }); }}
-      onMouseMove={handleMouseMove}
-      style={{
-        transform: `perspective(1000px) rotateX(${-mousePosition.y}deg) rotateY(${mousePosition.x}deg)`,
-      }}
-      data-testid={`card-project-${title.toLowerCase().replace(/\s+/g, "-")}`}
-    >
+    <Link href={`/projects/${id}`}>
+      <Card
+        ref={cardRef}
+        className={`group overflow-hidden cursor-pointer transition-all duration-700 bg-card/30 backdrop-blur-xl border-border/30 hover:border-primary/30 stagger-${(index % 5) + 1}`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => { setIsHovered(false); setMousePosition({ x: 0, y: 0 }); }}
+        onMouseMove={handleMouseMove}
+        style={{
+          transform: `perspective(1000px) rotateX(${-mousePosition.y}deg) rotateY(${mousePosition.x}deg)`,
+        }}
+        data-testid={`card-project-${id}`}
+      >
       <div className="relative aspect-[4/3] overflow-hidden">
-        <img
-          src={image}
-          alt={title}
-          loading="lazy"
-          className="w-full h-full object-cover transition-all duration-1000"
-          style={{
-            transform: isHovered ? `scale(1.15) translate(${mousePosition.x * -2}px, ${mousePosition.y * -2}px)` : 'scale(1)',
-          }}
-        />
+        {image ? (
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            className="w-full h-full object-cover transition-all duration-1000"
+            style={{
+              transform: isHovered ? `scale(1.15) translate(${mousePosition.x * -2}px, ${mousePosition.y * -2}px)` : 'scale(1)',
+            }}
+          />
+        ) : (
+          <div className="w-full h-full bg-muted flex items-center justify-center">
+            <Building2 className="w-12 h-12 text-muted-foreground" />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-90 transition-all duration-500" />
         
         <div 
@@ -81,6 +88,7 @@ export default function ProjectCard({ title, client, category, location, image, 
           {location}
         </span>
       </div>
-    </Card>
+      </Card>
+    </Link>
   );
 }
