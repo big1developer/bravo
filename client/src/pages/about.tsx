@@ -55,10 +55,8 @@ export default function About() {
   ];
 
   const leadership = [
-    { name: language === "ar" ? "أحمد الراشد" : "Ahmed Al-Rashid", role: language === "ar" ? "رئيس مجلس الإدارة والرئيس التنفيذي" : "Chairman & CEO", description: language === "ar" ? "30+ سنة في صناعة المقاولات" : "30+ years in contracting industry" },
-    { name: language === "ar" ? "محمد الحربي" : "Mohammed Al-Harbi", role: language === "ar" ? "الرئيس التنفيذي للعمليات" : "Chief Operations Officer", description: language === "ar" ? "خبير في إدارة المرافق" : "Expert in facility management" },
-    { name: language === "ar" ? "خالد آل سعود" : "Khalid Al-Saud", role: language === "ar" ? "المدير المالي" : "Chief Financial Officer", description: language === "ar" ? "التخطيط المالي الاستراتيجي" : "Strategic financial planning" },
-    { name: language === "ar" ? "فهد العتيبي" : "Fahad Al-Otaibi", role: language === "ar" ? "رئيس المشاريع" : "Head of Projects", description: language === "ar" ? "تنفيذ المشاريع الكبيرة" : "Large-scale project execution" },
+    { name: language === "ar" ? "سعد محمد المالكي" : "Saad Mohammed Al-Maliki", role: language === "ar" ? "رئيس مجلس الإدارة" : "Chairman of the Board", description: language === "ar" ? "يقود رؤية الشركة الاستراتيجية ويوجه مجلس الإدارة نحو تحقيق أهداف رؤية 2030" : "Leads the company's strategic vision and guides the board towards Vision 2030 goals" },
+    { name: language === "ar" ? "م. رضا محمد السيد جويلي" : "Eng. Reda Mohamed El Sayed Gewil", role: language === "ar" ? "الرئيس التنفيذي" : "Chief Executive Officer", description: language === "ar" ? "يشرف على العمليات اليومية ويقود التميز التشغيلي عبر جميع قطاعات الأعمال" : "Oversees daily operations and drives operational excellence across all business sectors" },
   ];
 
   const locations = [
@@ -340,18 +338,19 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {leadership.map((leader, index) => (
               <Card 
                 key={leader.name}
-                className={`p-6 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2 text-center stagger-${index + 1}`}
+                className={`p-6 md:p-8 glass-card hover:shadow-xl transition-all duration-500 group hover:-translate-y-2 stagger-${index + 1} ${isRTL ? 'text-right' : 'text-center'}`}
+                data-testid={`card-leader-${index}`}
               >
-                <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5 transition-all duration-500 group-hover:scale-110">
+                <div className={`w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-5 transition-all duration-500 group-hover:scale-110 ${isRTL ? 'mr-0 ml-auto' : 'mx-auto'}`}>
                   <Users className="h-10 w-10 text-primary" />
                 </div>
-                <h3 className="font-semibold text-lg mb-1">{leader.name}</h3>
-                <p className="text-primary text-sm font-medium mb-2">{leader.role}</p>
-                <p className="text-sm text-muted-foreground">{leader.description}</p>
+                <h3 className="font-bold text-lg mb-1">{leader.name}</h3>
+                <p className="text-primary text-sm font-semibold mb-3">{leader.role}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{leader.description}</p>
               </Card>
             ))}
           </div>
