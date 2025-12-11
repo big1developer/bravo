@@ -6,11 +6,12 @@ import { Link } from "wouter";
 import { useScrollAnimation, useParallax } from "@/hooks/use-scroll-animation";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-import constructionImage from "@assets/generated_images/construction_equipment_action_shot.png";
-import electricalImage from "@assets/generated_images/electrical_panel_installation.png";
-import landscapingImage from "@assets/generated_images/landscaping_project_showcase.png";
-import sportsImage from "@assets/generated_images/sports_facility_maintenance.png";
-import hvacImage from "@assets/generated_images/hvac_installation_project.png";
+import kingAbdulazizAirBase from "@assets/King-Abdulaziz-Air-Base-1666694818810_1765432670625.webp";
+import kingFaisalAirBase from "@assets/A_U.S._Marine_Corps_KC-130J_Hercules_aircraft_assigned_to_the__1765432670624.jpg";
+import ministryOfJustice from "@assets/Justice-Ministry-Launches-Unified-Translation-Services-via-e-L_1765432670625.jpg";
+import ministryOfInterior from "@assets/generated_images/landscaping_project_showcase.png";
+import alNassrClub from "@assets/Al-Nassr_Sports_Club_–_Riyadh_Region_1765432670625.webp";
+import ministryOfIndustry from "@assets/Ministry_of_Industry_and_Mineral_Resources_–_Riyadh_City_1765432670625.jpg";
 
 interface ProjectsSectionProps {
   showFilters?: boolean;
@@ -30,7 +31,7 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
       client: language === "ar" ? "وزارة الدفاع - القوات الجوية الملكية السعودية" : "Ministry of Defense - Royal Saudi Air Force",
       category: language === "ar" ? "تشغيل وصيانة ونظافة" : "Operation, Maintenance & Cleaning",
       location: language === "ar" ? "المنطقة الشرقية" : "Eastern Region",
-      image: constructionImage,
+      image: kingAbdulazizAirBase,
       type: "government",
       value: "384,530,750",
       workers: 870,
@@ -41,7 +42,7 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
       client: language === "ar" ? "وزارة الدفاع - القوات الجوية الملكية السعودية" : "Ministry of Defense - Royal Saudi Air Force",
       category: language === "ar" ? "صيانة ونظافة" : "Maintenance & Cleaning",
       location: language === "ar" ? "منطقة تبوك" : "Tabuk Region",
-      image: electricalImage,
+      image: kingFaisalAirBase,
       type: "government",
       value: "124,998,761",
       workers: 500,
@@ -52,7 +53,7 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
       client: language === "ar" ? "وزارة العدل" : "Ministry of Justice",
       category: language === "ar" ? "صيانة ونظافة" : "Maintenance & Cleaning",
       location: language === "ar" ? "منطقة مكة المكرمة" : "Makkah Region",
-      image: hvacImage,
+      image: ministryOfJustice,
       type: "government",
       value: "42,238,161",
       workers: 300,
@@ -63,7 +64,7 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
       client: language === "ar" ? "وزارة الداخلية" : "Ministry of Interior",
       category: language === "ar" ? "نظافة وإزالة مخلفات" : "Cleaning & Waste Removal",
       location: language === "ar" ? "مدينة الرياض" : "Riyadh City",
-      image: landscapingImage,
+      image: ministryOfInterior,
       type: "government",
       value: "23,994,928",
       workers: 70,
@@ -74,7 +75,7 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
       client: language === "ar" ? "وزارة الرياضة" : "Ministry of Sports",
       category: language === "ar" ? "تشغيل وصيانة ونظافة" : "Operation, Maintenance & Cleaning",
       location: language === "ar" ? "منطقة الرياض" : "Riyadh Region",
-      image: sportsImage,
+      image: alNassrClub,
       type: "private",
       value: "18,025,352",
       workers: 300,
@@ -85,7 +86,7 @@ export default function ProjectsSection({ showFilters = false, limit }: Projects
       client: language === "ar" ? "وزارة الصناعة والثروة المعدنية" : "Ministry of Industry and Mineral Resources",
       category: language === "ar" ? "تشغيل وصيانة ونظافة" : "Operation, Maintenance & Cleaning",
       location: language === "ar" ? "مدينة الرياض" : "Riyadh City",
-      image: constructionImage,
+      image: ministryOfIndustry,
       type: "government",
       value: "18,371,763",
       workers: 100,
