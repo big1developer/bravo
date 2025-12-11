@@ -105,8 +105,15 @@ export class MemStorage implements IStorage {
   async createCareerRequest(request: InsertCareerRequest): Promise<CareerRequest> {
     const id = randomUUID();
     const careerRequest: CareerRequest = {
-      ...request,
       id,
+      fullName: request.fullName,
+      email: request.email,
+      phone: request.phone,
+      position: request.position,
+      experience: request.experience ?? null,
+      education: request.education ?? null,
+      message: request.message ?? null,
+      resumeUrl: request.resumeUrl ?? null,
       status: "new",
       notes: null,
       createdAt: new Date()
@@ -140,8 +147,13 @@ export class MemStorage implements IStorage {
   async createContactRequest(request: InsertContactRequest): Promise<ContactRequest> {
     const id = randomUUID();
     const contactRequest: ContactRequest = {
-      ...request,
       id,
+      fullName: request.fullName,
+      email: request.email,
+      phone: request.phone ?? null,
+      company: request.company ?? null,
+      subject: request.subject,
+      message: request.message,
       status: "new",
       notes: null,
       createdAt: new Date()
@@ -175,8 +187,23 @@ export class MemStorage implements IStorage {
   async createProject(project: InsertProject): Promise<Project> {
     const id = randomUUID();
     const newProject: Project = {
-      ...project,
       id,
+      titleEn: project.titleEn,
+      titleAr: project.titleAr,
+      clientEn: project.clientEn,
+      clientAr: project.clientAr,
+      categoryEn: project.categoryEn,
+      categoryAr: project.categoryAr,
+      locationEn: project.locationEn,
+      locationAr: project.locationAr,
+      descriptionEn: project.descriptionEn ?? null,
+      descriptionAr: project.descriptionAr ?? null,
+      imageUrl: project.imageUrl ?? null,
+      contractValue: project.contractValue ?? null,
+      workers: project.workers ?? null,
+      type: project.type ?? "government",
+      status: project.status ?? "active",
+      featured: project.featured ?? false,
       createdAt: new Date()
     };
     this.projects.set(id, newProject);
@@ -208,8 +235,18 @@ export class MemStorage implements IStorage {
   async createNewsArticle(article: InsertNewsArticle): Promise<NewsArticle> {
     const id = randomUUID();
     const newArticle: NewsArticle = {
-      ...article,
       id,
+      titleEn: article.titleEn,
+      titleAr: article.titleAr,
+      excerptEn: article.excerptEn ?? null,
+      excerptAr: article.excerptAr ?? null,
+      contentEn: article.contentEn ?? null,
+      contentAr: article.contentAr ?? null,
+      imageUrl: article.imageUrl ?? null,
+      category: article.category ?? null,
+      isDraft: article.isDraft ?? true,
+      featured: article.featured ?? false,
+      publishDate: article.publishDate ?? null,
       createdAt: new Date()
     };
     this.newsArticles.set(id, newArticle);
@@ -239,14 +276,22 @@ export class MemStorage implements IStorage {
   async upsertSiteSetting(setting: InsertSiteSetting): Promise<SiteSetting> {
     const existing = await this.getSiteSetting(setting.key);
     if (existing) {
-      const updated: SiteSetting = { ...existing, ...setting, updatedAt: new Date() };
+      const updated: SiteSetting = {
+        id: existing.id,
+        key: setting.key,
+        valueEn: setting.valueEn ?? null,
+        valueAr: setting.valueAr ?? null,
+        updatedAt: new Date()
+      };
       this.siteSettings.set(existing.id, updated);
       return updated;
     }
     const id = randomUUID();
     const newSetting: SiteSetting = {
-      ...setting,
       id,
+      key: setting.key,
+      valueEn: setting.valueEn ?? null,
+      valueAr: setting.valueAr ?? null,
       updatedAt: new Date()
     };
     this.siteSettings.set(id, newSetting);
