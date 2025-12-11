@@ -24,14 +24,35 @@ export default function ContactSection() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.name,
+          email: formData.email,
+          phone: formData.phone || undefined,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+      
+      if (!response.ok) throw new Error("Failed to submit");
+      
+      toast({
+        title: language === "ar" ? "تم إرسال الرسالة!" : "Message Sent!",
+        description: language === "ar" ? "شكراً لتواصلك معنا. سنرد عليك قريباً." : "Thank you for contacting us. We'll respond shortly.",
+      });
+      
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+    } catch (error) {
+      toast({
+        title: language === "ar" ? "خطأ" : "Error",
+        description: language === "ar" ? "فشل إرسال الرسالة. حاول مرة أخرى." : "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    }
     
-    toast({
-      title: language === "ar" ? "تم إرسال الرسالة!" : "Message Sent!",
-      description: language === "ar" ? "شكراً لتواصلك معنا. سنرد عليك قريباً." : "Thank you for contacting us. We'll respond shortly.",
-    });
-    
-    setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     setIsSubmitting(false);
   };
 

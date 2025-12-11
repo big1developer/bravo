@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { AdminProvider } from "@/contexts/AdminContext";
 import { useState, useEffect, useRef } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -15,6 +16,8 @@ import Gallery from "@/pages/gallery";
 import Careers from "@/pages/careers";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
+import AdminLogin from "@/pages/admin/login";
+import AdminLayout from "@/pages/admin/index";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -56,6 +59,18 @@ function PageTransition({ children }: { children: React.ReactNode }) {
 }
 
 function Router() {
+  const [location] = useLocation();
+  const isAdminRoute = location.startsWith("/admin");
+
+  if (isAdminRoute) {
+    return (
+      <Switch>
+        <Route path="/admin/login" component={AdminLogin} />
+        <Route path="/admin/:rest*" component={AdminLayout} />
+      </Switch>
+    );
+  }
+
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -71,20 +86,29 @@ function Router() {
 }
 
 function App() {
+  const [location] = useLocation();
+  const isAdminRoute = location.startsWith("/admin");
+
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <TooltipProvider>
-          <ScrollToTop />
-          <div className="min-h-screen bg-background text-foreground">
-            <Navigation />
-            <PageTransition>
+        <AdminProvider>
+          <TooltipProvider>
+            <ScrollToTop />
+            {isAdminRoute ? (
               <Router />
-            </PageTransition>
-            <Footer />
-          </div>
-          <Toaster />
-        </TooltipProvider>
+            ) : (
+              <div className="min-h-screen bg-background text-foreground">
+                <Navigation />
+                <PageTransition>
+                  <Router />
+                </PageTransition>
+                <Footer />
+              </div>
+            )}
+            <Toaster />
+          </TooltipProvider>
+        </AdminProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );

@@ -26,15 +26,36 @@ export default function CareersSection() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch("/api/careers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          position: formData.position,
+          message: formData.message || undefined,
+        }),
+      });
+      
+      if (!response.ok) throw new Error("Failed to submit");
+      
+      toast({
+        title: language === "ar" ? "تم تقديم الطلب!" : "Application Submitted!",
+        description: language === "ar" ? "شكراً لاهتمامك. سيراجع فريق الموارد البشرية طلبك." : "Thank you for your interest. Our HR team will review your application.",
+      });
+      
+      setFormData({ name: "", email: "", phone: "", position: "", message: "" });
+      setFileName("");
+    } catch (error) {
+      toast({
+        title: language === "ar" ? "خطأ" : "Error",
+        description: language === "ar" ? "فشل إرسال الطلب. حاول مرة أخرى." : "Failed to submit application. Please try again.",
+        variant: "destructive",
+      });
+    }
     
-    toast({
-      title: language === "ar" ? "تم تقديم الطلب!" : "Application Submitted!",
-      description: language === "ar" ? "شكراً لاهتمامك. سيراجع فريق الموارد البشرية طلبك." : "Thank you for your interest. Our HR team will review your application.",
-    });
-    
-    setFormData({ name: "", email: "", phone: "", position: "", message: "" });
-    setFileName("");
     setIsSubmitting(false);
   };
 
