@@ -43,10 +43,10 @@ export default function Footer() {
         style={{ transform: `translate(${mouse.x * -20}px, ${mouse.y * -20}px)` }}
       />
       
-      <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-16 md:py-20">
-        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 ${isRTL ? 'text-right' : ''}`}>
-          <div className="lg:col-span-1">
-            <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className="h-12 w-auto mb-6 transition-transform hover:scale-105" />
+      <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-10 md:py-16 lg:py-20">
+        <div className={`grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-12 ${isRTL ? 'text-right' : ''}`}>
+          <div className="col-span-2 lg:col-span-1">
+            <img src={logoWhite} alt={language === "ar" ? "برافو للمقاولات" : "Bravo Contracting"} className="h-10 md:h-12 w-auto mb-4 md:mb-6 transition-transform hover:scale-105" />
             <p className="text-sidebar-foreground/60 text-sm leading-relaxed mb-6">
               {t("footer.description")}
             </p>
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-5">{t("footer.quickLinks")}</h4>
+            <h4 className="font-semibold text-base md:text-lg mb-3 md:mb-5">{t("footer.quickLinks")}</h4>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={link.href} className={`stagger-${index + 1}`}>
@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-5">{t("footer.ourSectors")}</h4>
+            <h4 className="font-semibold text-base md:text-lg mb-3 md:mb-5">{t("footer.ourSectors")}</h4>
             <ul className="space-y-3">
               {sectors.map((sector, index) => (
                 <li key={sector} className={`stagger-${index + 1}`}>
@@ -98,8 +98,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-lg mb-5">{t("footer.contactInfo")}</h4>
+          <div className="col-span-2 sm:col-span-1">
+            <h4 className="font-semibold text-base md:text-lg mb-3 md:mb-5">{t("footer.contactInfo")}</h4>
             <ul className="space-y-4">
               <li className={`flex items-start gap-3 group ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:bg-primary/10 group-hover:scale-110">
@@ -125,7 +125,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-sidebar-border/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-10 md:mt-16 pt-6 md:pt-8 border-t border-sidebar-border/20 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-sidebar-foreground/40">
             © {new Date().getFullYear()} {language === "ar" ? "شركة برافو للمقاولات والصيانة" : "Bravo Contracting & Maintenance"}. {t("footer.rights")}.
           </p>

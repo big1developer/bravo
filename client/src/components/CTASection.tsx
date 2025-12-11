@@ -13,7 +13,7 @@ export default function CTASection() {
   return (
     <section
       ref={parallaxRef as any}
-      className="relative py-24 md:py-36 overflow-hidden"
+      className="relative py-16 md:py-24 lg:py-36 overflow-hidden content-auto"
       data-testid="section-cta"
     >
       <div
@@ -48,13 +48,13 @@ export default function CTASection() {
       </div>
 
       <div className="relative max-w-4xl mx-auto px-4 lg:px-8 text-center">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 leading-tight animate-slide-up">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight animate-slide-up">
           {t("cta.readyToStart")}
         </h2>
-        <p className="text-lg md:text-xl text-white/60 mb-12 max-w-2xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: "0.2s" }}>
+        <p className="text-base md:text-lg lg:text-xl text-white/60 mb-8 md:mb-12 max-w-2xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: "0.2s" }}>
           {t("cta.description")}
         </p>
-        <div className="flex flex-wrap justify-center gap-4 animate-slide-up" style={{ animationDelay: "0.4s" }}>
+        <div className={`flex flex-wrap justify-center gap-3 md:gap-4 animate-slide-up rtl-preserve ${isRTL ? 'flex-row-reverse' : ''}`} style={{ animationDelay: "0.4s" }}>
           <Link href="/contact">
             <Button
               size="lg"

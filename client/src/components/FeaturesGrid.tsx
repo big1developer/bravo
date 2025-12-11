@@ -22,7 +22,7 @@ export default function FeaturesGrid() {
   ];
 
   return (
-    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-muted/20 relative overflow-hidden" data-testid="section-features-grid">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-muted/20 relative overflow-hidden content-auto" data-testid="section-features-grid">
       <div 
         className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
       />
@@ -39,12 +39,12 @@ export default function FeaturesGrid() {
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
             {language === "ar" ? "لماذا برافو" : "Why Bravo"}
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-5">
             {language === "ar" ? "ميزتنا " : "Our "}<span className="text-gradient">{language === "ar" ? "التنافسية" : "Competitive Edge"}</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 lg:gap-6">
           {features.map((feature, index) => (
             <div
               key={feature.title}

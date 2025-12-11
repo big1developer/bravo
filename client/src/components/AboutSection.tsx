@@ -42,7 +42,7 @@ export default function AboutSection({ showFull = false }: AboutSectionProps) {
   ];
 
   return (
-    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-about">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden content-auto" data-testid="section-about">
       <div 
         className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent"
         style={{ transform: `translateX(${offset * 0.1}px)` }}
@@ -53,7 +53,7 @@ export default function AboutSection({ showFull = false }: AboutSectionProps) {
       />
       
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
-        <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${isRTL ? 'lg:grid-flow-dense' : ''}`}>
+        <div className={`grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-20 items-center ${isRTL ? 'lg:grid-flow-dense' : ''}`}>
           <div 
             ref={titleRef as any}
             className={`reveal-on-scroll ${titleVisible ? 'visible' : ''} ${isRTL ? 'text-right lg:col-start-2' : ''}`}
@@ -61,7 +61,7 @@ export default function AboutSection({ showFull = false }: AboutSectionProps) {
             <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4">
               {language === "ar" ? "من نحن" : "Who We Are"}
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-6 leading-tight">
               {t("hero.tagline")}
             </h2>
             <div className="space-y-5 text-muted-foreground">

@@ -45,7 +45,7 @@ export default function SectorsSection({ showAll = false }: SectorsSectionProps)
   const displaySectors = showAll ? sectors : sectors.slice(0, 3);
 
   return (
-    <section ref={parallaxRef as any} className="py-20 md:py-32 bg-background relative overflow-hidden" data-testid="section-sectors">
+    <section ref={parallaxRef as any} className="py-12 md:py-20 lg:py-32 bg-background relative overflow-hidden content-auto" data-testid="section-sectors">
       <div 
         className="absolute top-1/4 -right-32 w-[500px] h-[500px] rounded-full bg-primary/5 blur-[100px]"
         style={{ transform: `translateY(${offset * 0.3}px)` }}
@@ -63,7 +63,7 @@ export default function SectorsSection({ showAll = false }: SectorsSectionProps)
           <span className="inline-block text-primary font-semibold text-sm uppercase tracking-widest mb-4 animate-slide-up">
             {t("sectors.whatWeDo")}
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 md:mb-5">
             {t("sectors.title")}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -71,7 +71,7 @@ export default function SectorsSection({ showAll = false }: SectorsSectionProps)
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
           {displaySectors.map((sector, index) => (
             <SectorCard
               key={sector.title}

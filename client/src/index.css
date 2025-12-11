@@ -493,6 +493,120 @@
  * Even without handling focused or not, this is six possible combinations that
  * need to be distinguished from eachother visually.
  */
+/* RTL Support - Global alignment fixes */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-center {
+  text-align: center;
+}
+
+/* RTL flex direction fixes */
+[dir="rtl"] .flex-row:not(.rtl-preserve) {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .items-start {
+  align-items: flex-start;
+}
+
+/* RTL margin/padding adjustments */
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+/* RTL icon positioning */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Mobile-first optimizations */
+@media (max-width: 640px) {
+  .text-4xl, .text-5xl, .text-6xl, .text-7xl {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    line-height: 1.2;
+  }
+  
+  .px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .py-20, .py-32 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  
+  /* Improve touch targets */
+  button, a, [role="button"] {
+    min-height: 44px;
+  }
+  
+  /* Reduce animation complexity on mobile */
+  .animate-morph,
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
+  }
+  
+  /* Improve performance by hiding decorative elements */
+  .pointer-events-none .absolute {
+    content-visibility: auto;
+  }
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-morph,
+  .animate-float,
+  .animate-float-slow,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-gradient {
+    animation: none !important;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
 @layer utilities {
 
   /* Hide ugly search cancel button in Chrome until we can style it properly */

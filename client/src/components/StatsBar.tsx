@@ -40,7 +40,7 @@ function StatItem({ icon: Icon, value, suffix, label, delay = 0, index }: StatIt
   return (
     <div 
       ref={ref as any}
-      className={`flex flex-col items-center text-center p-6 md:p-8 group transition-all duration-700 hover:bg-primary/5 rounded-2xl reveal-on-scroll ${isVisible ? 'visible' : ''} stagger-${index + 1}`}
+      className={`flex flex-col items-center text-center p-4 md:p-6 lg:p-8 group transition-all duration-700 hover:bg-primary/5 rounded-2xl reveal-on-scroll ${isVisible ? 'visible' : ''} stagger-${index + 1}`}
       data-testid={`stat-${label.toLowerCase().replace(/\s+/g, "-")}`}
     >
       <div className="relative w-18 h-18 mb-4">
@@ -49,7 +49,7 @@ function StatItem({ icon: Icon, value, suffix, label, delay = 0, index }: StatIt
           <Icon className="h-8 w-8 text-primary transition-all duration-500 group-hover:scale-110" />
         </div>
       </div>
-      <div className="font-display text-4xl md:text-5xl font-bold text-foreground mb-2 transition-all duration-300 group-hover:text-primary">
+      <div className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-1 md:mb-2 transition-all duration-300 group-hover:text-primary">
         <span className="tabular-nums">{count}</span>{suffix}
       </div>
       <div className="text-sm text-muted-foreground font-medium tracking-wide">{label}</div>
@@ -68,12 +68,12 @@ export default function StatsBar() {
   ];
 
   return (
-    <section className="relative py-8 bg-card/30 backdrop-blur-xl border-y border-border/30" data-testid="section-stats">
+    <section className="relative py-6 md:py-8 bg-card/30 backdrop-blur-xl border-y border-border/30" data-testid="section-stats">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-blue-500/5" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
       
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-1 md:gap-2">
           {stats.map((stat, i) => (
             <StatItem key={stat.label} {...stat} delay={i * 150} index={i} />
           ))}
