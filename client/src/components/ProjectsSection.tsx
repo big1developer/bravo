@@ -9,7 +9,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import kingAbdulazizAirBase from "@assets/King-Abdulaziz-Air-Base-1666694818810_1765432670625.webp";
 import kingFaisalAirBase from "@assets/A_U.S._Marine_Corps_KC-130J_Hercules_aircraft_assigned_to_the__1765432670624.jpg";
 import ministryOfJustice from "@assets/Justice-Ministry-Launches-Unified-Translation-Services-via-e-L_1765432670625.jpg";
-import ministryOfInterior from "@assets/generated_images/landscaping_project_showcase.png";
+import ministryOfInterior from "@assets/Ministry_of_Interior_Buildings_Cleaning_1765432912854.jpg";
 import alNassrClub from "@assets/Al-Nassr_Sports_Club_–_Riyadh_Region_1765432670625.webp";
 import ministryOfIndustry from "@assets/Ministry_of_Industry_and_Mineral_Resources_–_Riyadh_City_1765432670625.jpg";
 
